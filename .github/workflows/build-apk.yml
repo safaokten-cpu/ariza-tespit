@@ -13,6 +13,15 @@ jobs:
       - name: Depoyu indir
         uses: actions/checkout@v4
 
+      - name: Disk alanını temizle
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf "/usr/local/share/boost"
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY/CodeQL"
+          sudo docker image prune --all --force
+          df -h
+
       - name: Java 17 kur
         uses: actions/setup-java@v4
         with:
