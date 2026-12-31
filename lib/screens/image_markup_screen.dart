@@ -211,7 +211,7 @@ class _ImageMarkupScreenState extends State<ImageMarkupScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : img == null
-              ? const Center(
+              ? Center(
                   child: Text(
                     AppStrings.t('photo_open_err'),
                     style: const TextStyle(color: Colors.white70),
