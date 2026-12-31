@@ -246,7 +246,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
                     const SizedBox(height: 8),
                     Expanded(
                       child: _guides.isEmpty
-                          ? const Center(
+                          ? Center(
                               child: Text(AppStrings.t('no_matching_guide')),
                             )
                           : ListView.separated(
