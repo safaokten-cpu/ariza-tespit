@@ -15,7 +15,7 @@ import '../theme/app_theme.dart';
 import '../widgets/media_picker_section.dart';
 import 'data_packs_screen.dart';
 import 'hands_free_screen.dart';
-import 'login_screen.dart';
+import 'settings_screen.dart';
 
 class CaseChecklistScreen extends StatefulWidget {
   const CaseChecklistScreen({
@@ -472,16 +472,12 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                 Navigator.of(ctx).pop();
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => LoginScreen(
-                      settings: widget.settings,
-                      auth: widget.auth,
-                      isModal: true,
-                    ),
+                    builder: (_) => SettingsScreen(settings: widget.settings, auth: widget.auth),
                   ),
                 );
               },
-              icon: const Icon(Icons.login_rounded, size: 18),
-              label: const Text('Google ile Giriş'),
+              icon: const Icon(Icons.key_rounded, size: 18),
+              label: const Text('Anahtar Ekle'),
             ),
           ],
         ),

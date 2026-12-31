@@ -6,6 +6,7 @@ import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import 'data_packs_screen.dart';
 import 'home_shell.dart';
+import 'settings_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -55,14 +56,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Future<void> _handleGoogleSignIn() async {
-    final ok = await widget.auth.signIn();
-    if (!mounted) return;
-    if (ok) {
-      await _goToApp();
-    }
-  }
-
   Future<void> _openDataPacks() async {
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const DataPacksScreen()),
@@ -80,7 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (context, _) {
         return Scaffold(
           appBar: widget.isModal
-              ? AppBar(title: const Text('Google ile Giriş'))
+              ? AppBar(title: const Text('Arıza Tespit'))
               : null,
           body: SafeArea(
             child: Center(
@@ -130,127 +123,37 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 28),
 
-                      // Google ile Giriş Kartı (Gemini AI)
+                      // Yapay zeka anahtarı kartı
                       Card(
                         child: Padding(
                           padding: const EdgeInsets.all(18),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.auto_awesome_rounded,
-                                    color: scheme.primary,
-                                    size: 20,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Gemini AI Destekli Analiz',
-                                    style:
-                                        theme.textTheme.titleSmall?.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
+                              Text(
+                                'Gemini AI Destekli Analiz',
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'Fotoğraf ve ses kayıtlarını çevrimiçi Gemini AI ile analiz etmek için Google hesabınızla giriş yapın. Giriş yaptığınız hesabın kendi OAuth yetkisi kullanılır.',
+                                'Fotoğraf ve ses analizi için bir Gemini API anahtarı ekleyin. Nasıl alınacağı ekranda anlatılıyor.',
                                 style: theme.textTheme.bodySmall,
                               ),
-                              const SizedBox(height: 16),
-                              if (widget.auth.isSignedIn) ...[
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.successGreen
-                                        .withValues(alpha: 0.12),
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: AppTheme.successGreen
-                                          .withValues(alpha: 0.4),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.verified_user_outlined,
-                                        color: AppTheme.successGreen,
-                                      ),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              widget.auth.displayName,
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                            Text(
-                                              widget.auth.email,
-                                              style: theme.textTheme.bodySmall,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                FilledButton(
-                                  onPressed: _goToApp,
-                                  child: const Text('Uygulamaya Devam Et'),
-                                ),
-                              ] else ...[
-                                SizedBox(
-                                  height: 50,
-                                  child: FilledButton.icon(
-                                    onPressed: widget.auth.isLoading
-                                        ? null
-                                        : _handleGoogleSignIn,
-                                    icon: widget.auth.isLoading
-                                        ? const SizedBox(
-                                            width: 18,
-                                            height: 18,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                            ),
-                                          )
-                                        : const Icon(
-                                            Icons.login_rounded,
-                                            size: 20,
-                                          ),
-                                    label: Text(
-                                      widget.auth.isLoading
-                                          ? 'Giriş yapılıyor...'
-                                          : 'Google ile Giriş Yap',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 15,
-                                      ),
-                                    ),
-                                    style: FilledButton.styleFrom(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
+                              const SizedBox(height: 14),
+                              FilledButton.icon(
+                                onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => SettingsScreen(
+                                      settings: widget.settings,
+                                      auth: widget.auth,
                                     ),
                                   ),
                                 ),
-                              ],
-                              if (widget.auth.lastError != null) ...[
-                                const SizedBox(height: 10),
-                                Text(
-                                  widget.auth.lastError!,
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: AppTheme.dangerRed,
-                                  ),
-                                ),
-                              ],
+                                icon: const Icon(Icons.key_rounded, size: 20),
+                                label: const Text('API Anahtarı Ekle'),
+                              ),
                             ],
                           ),
                         ),
@@ -274,7 +177,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      'Giriş Yapmadan Çevrimdışı Çalış',
+                                      'İnternetsiz Çalış',
                                       style:
                                           theme.textTheme.titleSmall?.copyWith(
                                         fontWeight: FontWeight.w700,

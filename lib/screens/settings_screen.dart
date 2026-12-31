@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../services/auth_service.dart';
 import '../services/database_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import 'data_packs_screen.dart';
-import 'login_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -30,7 +31,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    _keyController = TextEditingController(text: widget.settings.apiKey);
+    _keyController = TextEditingController(text: widget.settings.userApiKey);
     _modelController = TextEditingController(text: widget.settings.geminiModel);
     _loadStats();
   }
@@ -47,6 +48,66 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (mounted) {
       setState(() => _stats = s);
     }
+  }
+
+  static const _keyUrl = 'https://aistudio.google.com/apikey';
+
+  Future<void> _openKeyPage() async {
+    var ok = false;
+    try {
+      ok = await launchUrl(Uri.parse(_keyUrl),
+          mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (!ok) await _copyKeyUrl();
+  }
+
+  Future<void> _copyKeyUrl() async {
+    await Clipboard.setData(const ClipboardData(text: _keyUrl));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Bağlantı kopyalandı.')),
+    );
+  }
+
+  Widget _keyHelp() {
+    const steps = [
+      'Aşağıdaki “Anahtar sayfasını aç” düğmesine basın.',
+      'Google (Gmail) hesabınızla giriş yapın. 18 yaşından büyük olmalısınız.',
+      'Kullanım koşulları çıkarsa okuyup onaylayın.',
+      '“Create API key” (API anahtarı oluştur) yazısına basın. Proje sorarsa hazır olanı seçin veya yeni proje oluşturun.',
+      'Oluşan uzun yazının yanındaki kopyala simgesine basın.',
+      'Uygulamaya dönün, “Gemini API Anahtarı” kutusuna yapıştırıp Kaydet’e basın.',
+    ];
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: const EdgeInsets.only(bottom: 8),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      leading: const Icon(Icons.help_outline_rounded),
+      title: const Text('Yeni Gemini API anahtarı almak için tıkla'),
+      children: [
+        const Text(
+          'API anahtarı, uygulamanın yapay zekayı sizin adınıza kullanmasını sağlayan şifre gibi bir yazıdır.',
+        ),
+        for (var i = 0; i < steps.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text('${i + 1}. ${steps[i]}'),
+          ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: _openKeyPage,
+          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+          label: const Text('Anahtar sayfasını aç'),
+        ),
+        TextButton(
+          onPressed: _copyKeyUrl,
+          child: const Text('Bağlantıyı kopyala'),
+        ),
+        const Text(
+          'Ücretsiz kullanımın sınırı vardır. Ücretsiz katmanda gönderdikleriniz Google tarafından ürünlerini geliştirmek için kullanılabilir; özel bilgi göndermeyin. Kart bilgisi eklemeyin, anahtarınızı kimseyle paylaşmayın.',
+        ),
+      ],
+    );
   }
 
   Future<void> _saveAiSettings() async {
@@ -71,94 +132,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // Google Hesabı (Birincil Gemini OAuth Girişi)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.account_circle_outlined,
-                              color: scheme.primary),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Google Hesabı (Gemini AI)',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const Spacer(),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: (widget.auth.isSignedIn
-                                      ? AppTheme.successGreen
-                                      : AppTheme.safetyAmber)
-                                  .withValues(alpha: 0.16),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              widget.auth.isSignedIn ? 'Bağlı' : 'Kapalı',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: widget.auth.isSignedIn
-                                    ? AppTheme.successGreen
-                                    : AppTheme.safetyAmber,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      if (widget.auth.isSignedIn) ...[
-                        Text(
-                          widget.auth.displayName,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        Text(
-                          widget.auth.email,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: 12),
-                        OutlinedButton.icon(
-                          onPressed: widget.auth.isLoading
-                              ? null
-                              : () => widget.auth.signOut(),
-                          icon: const Icon(Icons.logout_rounded, size: 18),
-                          label: const Text('Çıkış Yap'),
-                        ),
-                      ] else ...[
-                        Text(
-                          'Herhangi bir Google hesabıyla giriş yaparak hesabın kendi OAuth yetkisiyle Gemini AI analizi kullanabilirsiniz.',
-                          style: theme.textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: 12),
-                        FilledButton.icon(
-                          onPressed: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => LoginScreen(
-                                settings: widget.settings,
-                                auth: widget.auth,
-                                isModal: true,
-                              ),
-                            ),
-                          ),
-                          icon: const Icon(Icons.login_rounded, size: 18),
-                          label: const Text('Google ile Giriş Yap'),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-
               // Çevrimdışı Veri Paketleri
               Card(
                 child: ListTile(
@@ -199,7 +172,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: scheme.primary),
                           const SizedBox(width: 8),
                           Text(
-                            'Gemini Model & Yedek Anahtar',
+                            'Gemini Yapay Zeka',
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -208,7 +181,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Birincil olarak Google OAuth oturumu kullanılır. İsterseniz yedek olarak manuel Gemini API anahtarı da tanımlayabilirsiniz.',
+                        'Online analiz için kendi Gemini API anahtarınızı yapıştırıp Kaydet’e basın.',
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(height: 12),
@@ -224,8 +197,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         controller: _keyController,
                         obscureText: _obscureKey,
                         decoration: InputDecoration(
-                          labelText: 'Yedek API Anahtarı (İsteğe Bağlı)',
-                          hintText: 'AIza...',
+                          labelText: 'Gemini API Anahtarı',
+                          hintText: 'Anahtarı buraya yapıştırın',
                           suffixIcon: IconButton(
                             onPressed: () =>
                                 setState(() => _obscureKey = !_obscureKey),
@@ -247,7 +220,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               label: const Text('Kaydet'),
                             ),
                           ),
-                          if (widget.settings.hasApiKey) ...[
+                          if (widget.settings.hasUserApiKey) ...[
                             const SizedBox(width: 10),
                             OutlinedButton(
                               onPressed: () async {
@@ -259,6 +232,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ],
                         ],
                       ),
+                      const SizedBox(height: 8),
+                      _keyHelp(),
                     ],
                   ),
                 ),

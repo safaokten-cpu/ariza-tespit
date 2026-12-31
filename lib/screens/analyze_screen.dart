@@ -9,7 +9,6 @@ import '../theme/app_theme.dart';
 import '../widgets/media_picker_section.dart';
 import 'case_checklist_screen.dart';
 import 'data_packs_screen.dart';
-import 'login_screen.dart';
 import 'settings_screen.dart';
 
 class AnalyzeScreen extends StatefulWidget {
@@ -71,11 +70,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
   Future<void> _openLogin() async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => LoginScreen(
-          settings: widget.settings,
-          auth: widget.auth,
-          isModal: true,
-        ),
+        builder: (_) => SettingsScreen(settings: widget.settings, auth: widget.auth),
       ),
     );
     await _refreshStatus();
@@ -115,8 +110,8 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
               Navigator.of(ctx).pop();
               _openLogin();
             },
-            icon: const Icon(Icons.login_rounded, size: 18),
-            label: const Text('Google ile Giriş'),
+            icon: const Icon(Icons.key_rounded, size: 18),
+            label: const Text('Anahtar Ekle'),
           ),
         ],
       ),
@@ -275,7 +270,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                               ? Icons.auto_awesome_rounded
                               : _installedPackCount > 0
                                   ? Icons.offline_pin_rounded
-                                  : Icons.login_rounded,
+                                  : Icons.key_rounded,
                           size: 14,
                           color: hasOnlineAi
                               ? AppTheme.successGreen
@@ -495,7 +490,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Online Gemini AI yardımı için Google hesabınızla giriş yapın ya da internetsiz kullanım için kategori veri paketlerini yükleyin.',
+                        'Online Gemini AI yardımı için Ayarlar’dan API anahtarı ekleyin ya da internetsiz kullanım için kategori veri paketlerini yükleyin.',
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(height: 10),
@@ -504,8 +499,8 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                           Expanded(
                             child: FilledButton.tonalIcon(
                               onPressed: _openLogin,
-                              icon: const Icon(Icons.login_rounded, size: 18),
-                              label: const Text('Google Girişi'),
+                              icon: const Icon(Icons.key_rounded, size: 18),
+                              label: const Text('Anahtar Ekle'),
                             ),
                           ),
                           const SizedBox(width: 8),
