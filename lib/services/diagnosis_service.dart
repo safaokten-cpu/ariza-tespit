@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:mime/mime.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/troubleshooting_case.dart';
 import 'auth_service.dart';
 import 'database_service.dart';
@@ -54,10 +55,10 @@ class DiagnosisService {
             oauthHeaders: authHeaders,
           );
         } catch (e) {
-          onlineError = 'Gemini (Google OAuth) hatası: ${_shortError(e)}';
+          onlineError = AppStrings.t('diag_oauth_err', {'e': _shortError(e)});
         }
       } else {
-        onlineError = 'Google hesabından Gemini OAuth yetkisi alınamadı.';
+        onlineError = AppStrings.t('diag_oauth_unauth');
       }
     }
 
@@ -74,7 +75,7 @@ class DiagnosisService {
           apiKey: _settings.apiKey,
         );
       } catch (e) {
-        onlineError = 'Gemini API anahtarı hatası: ${_shortError(e)}';
+        onlineError = AppStrings.t('diag_apikey_err', {'e': _shortError(e)});
       }
     }
 
@@ -88,15 +89,15 @@ class DiagnosisService {
         followUpFeedback: followUpFeedback,
         previousSteps: previousSteps,
         reasonNote: onlineError ??
-            'Çevrimdışı yüklü veri paketleri ile analiz edildi.',
+            AppStrings.t('diag_offline_note'),
       );
     }
 
     // 4) Neither Gemini access nor offline data pack is available
     throw AuthOrPackRequiredException(
       onlineError != null
-          ? '$onlineError\nÇevrimdışı analiz için de yüklü veri paketi bulunamadı.'
-          : 'Telefonda yüklü çevrimdışı arıza veri paketi yok. Çevrimiçi Gemini AI yardımı için Ayarlar’dan API anahtarı ekleyin veya önce bir kategori veri paketi yükleyin.',
+          ? AppStrings.t('diag_no_pack_with_err', {'e': onlineError})
+          : AppStrings.t('diag_no_pack_msg'),
     );
   }
 
@@ -209,7 +210,7 @@ class DiagnosisService {
       return ChecklistStepItem(
         id: 'g_r${round}_${i + 1}_$stamp',
         round: round,
-        title: item['title']?.toString() ?? 'Kontrol adımı ${i + 1}',
+        title: item['title']?.toString() ?? AppStrings.t('diag_step_fallback', {'n': i + 1}),
         instruction: item['instruction']?.toString() ?? '',
         expectedValue: item['expectedValue']?.toString() ?? '',
         warning: item['warning']?.toString(),
@@ -225,11 +226,11 @@ class DiagnosisService {
         .toList();
 
     return AnalysisPayload(
-      title: parsed['title']?.toString() ?? 'AI Arıza Analizi',
-      probableFault: parsed['probableFault']?.toString() ?? 'Belirlenemedi',
-      riskLevel: parsed['riskLevel']?.toString() ?? 'Orta',
+      title: parsed['title']?.toString() ?? AppStrings.t('diag_default_title'),
+      probableFault: parsed['probableFault']?.toString() ?? AppStrings.t('diag_unknown'),
+      riskLevel: parsed['riskLevel']?.toString() ?? AppStrings.t('sev_medium'),
       safetyAlert: parsed['safetyAlert']?.toString() ??
-          'Müdahale öncesi enerjiyi kesin ve KKD kullanın.',
+          AppStrings.t('diag_default_safety'),
       summary: parsed['summary']?.toString() ?? '',
       mediaNotes: parsed['mediaNotes']?.toString() ?? '',
       steps: steps,
@@ -253,7 +254,7 @@ class DiagnosisService {
       ..writeln(
         'Saha ekibine, verilen arıza açıklamasını ve ekli görselleri/ses kaydını analiz ederek doğrudan uygulanabilir, kısa ve net ADIM ADIM kontrol listesi (her biri onay kutucuğu olacak) çıkar.',
       )
-      ..writeln('Yanıtı SADECE aşağıdaki JSON şemasında ve TÜRKÇE ver:')
+      ..writeln('Yanıtı SADECE aşağıdaki JSON şemasında ve ${AppStrings.current.promptName} dilinde ver (Response MUST be ONLY valid JSON written in ${AppStrings.current.promptName}):')
       ..writeln('''
 {
   "title": "Kısa arıza başlığı",

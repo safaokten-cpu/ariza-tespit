@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
+
 enum FaultCategory {
   powerSupply(
     id: 'power_supply',
@@ -53,19 +55,25 @@ enum FaultCategory {
 
   const FaultCategory({
     required this.id,
-    required this.label,
-    required this.shortLabel,
-    required this.description,
+    required String label,
+    required String shortLabel,
+    required String description,
     required this.icon,
     required this.color,
-  });
+  })  : _label = label,
+        _shortLabel = shortLabel,
+        _description = description;
 
   final String id;
-  final String label;
-  final String shortLabel;
-  final String description;
+  final String _label;
+  final String _shortLabel;
+  final String _description;
   final IconData icon;
   final Color color;
+
+  String get label => AppStrings.t('cat_$id').isNotEmpty ? AppStrings.t('cat_$id') : _label;
+  String get shortLabel => AppStrings.t('cat_${id}_short').isNotEmpty ? AppStrings.t('cat_${id}_short') : _shortLabel;
+  String get description => AppStrings.t('cat_${id}_desc').isNotEmpty ? AppStrings.t('cat_${id}_desc') : _description;
 
   static FaultCategory fromId(String id) {
     return FaultCategory.values.firstWhere(
@@ -83,13 +91,15 @@ enum FaultSeverity {
 
   const FaultSeverity({
     required this.id,
-    required this.label,
+    required String label,
     required this.color,
-  });
+  }) : _label = label;
 
   final String id;
-  final String label;
+  final String _label;
   final Color color;
+
+  String get label => AppStrings.t('sev_$id').isNotEmpty ? AppStrings.t('sev_$id') : _label;
 
   static FaultSeverity fromId(String id) {
     return FaultSeverity.values.firstWhere(
@@ -105,10 +115,12 @@ enum VoltageLevel {
   ac380(id: 'ac_380', label: '400V Trifaze'),
   mixed(id: 'mixed', label: 'Karma (AC/DC)');
 
-  const VoltageLevel({required this.id, required this.label});
+  const VoltageLevel({required this.id, required String label}) : _label = label;
 
   final String id;
-  final String label;
+  final String _label;
+
+  String get label => AppStrings.t('volt_$id').isNotEmpty ? AppStrings.t('volt_$id') : _label;
 
   static VoltageLevel fromId(String id) {
     return VoltageLevel.values.firstWhere(

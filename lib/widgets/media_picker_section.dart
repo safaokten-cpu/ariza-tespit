@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
+import '../l10n/app_strings.dart';
 import '../screens/image_markup_screen.dart';
 import '../theme/app_theme.dart';
 
@@ -92,7 +93,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
       final saved = await _persistFile(file.path, 'img');
       widget.onImagesChanged([...widget.imagePaths, saved]);
     } catch (e) {
-      _showError('Kamera açılamadı: $e');
+      _showError(AppStrings.t('cam_err', {'e': e}));
     }
   }
 
@@ -109,7 +110,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
       }
       widget.onImagesChanged([...widget.imagePaths, ...savedList]);
     } catch (e) {
-      _showError('Galeri açılamadı: $e');
+      _showError(AppStrings.t('gal_err', {'e': e}));
     }
   }
 
@@ -125,7 +126,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
     try {
       final allowed = await _recorder.hasPermission();
       if (!allowed) {
-        _showError('Mikrofon izni verilmedi.');
+        _showError(AppStrings.t('mic_denied'));
         return;
       }
       final appDir = await getApplicationDocumentsDirectory();
@@ -152,7 +153,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
         }
       });
     } catch (e) {
-      _showError('Ses kaydı başlatılamadı: $e');
+      _showError(AppStrings.t('rec_start_err', {'e': e}));
     }
   }
 
@@ -170,7 +171,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
       if (mounted) {
         setState(() => _isRecording = false);
       }
-      _showError('Ses kaydı durdurulamadı: $e');
+      _showError(AppStrings.t('rec_stop_err', {'e': e}));
     }
   }
 
@@ -183,7 +184,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
       final saved = await _persistFile(picked.path!, 'aud');
       widget.onAudioChanged(saved);
     } catch (e) {
-      _showError('Ses dosyası seçilemedi: $e');
+      _showError(AppStrings.t('aud_pick_err', {'e': e}));
     }
   }
 
@@ -197,7 +198,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
         await _player.play(DeviceFileSource(path));
       }
     } catch (e) {
-      _showError('Ses oynatılamadı: $e');
+      _showError(AppStrings.t('aud_play_err', {'e': e}));
     }
   }
 
@@ -291,8 +292,8 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                     child: Text(
                       widget.imagePaths.isEmpty
                           ? (widget.photoTitle ??
-                              'Görsel Ekle (Motor etiketi, pano, kart...)')
-                          : 'Eklenen Görseller (${widget.imagePaths.length})',
+                              AppStrings.t('add_photo_title'))
+                          : AppStrings.t('added_photos', {'n': widget.imagePaths.length}),
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
@@ -386,7 +387,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                     child: OutlinedButton.icon(
                       onPressed: _pickFromCamera,
                       icon: const Icon(Icons.camera_alt_outlined, size: 18),
-                      label: const Text('Kamera'),
+                      label: Text(AppStrings.t('camera')),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
@@ -400,7 +401,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                     child: OutlinedButton.icon(
                       onPressed: _pickFromGallery,
                       icon: const Icon(Icons.photo_library_outlined, size: 18),
-                      label: const Text('Galeri'),
+                      label: Text(AppStrings.t('gallery')),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
@@ -447,7 +448,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Ses notu eklendi',
+                              AppStrings.t('audio_added'),
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
@@ -467,7 +468,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                           widget.onAudioChanged(null);
                         },
                         icon: const Icon(Icons.delete_outline),
-                        tooltip: 'Sesi kaldır',
+                        tooltip: AppStrings.t('remove_audio'),
                       ),
                     ],
                   )
@@ -484,8 +485,8 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                       Expanded(
                         child: Text(
                           _isRecording
-                              ? 'Kaydediliyor... ${_formatDuration(_recordSeconds)}'
-                              : 'Ses notu (isteğe bağlı)',
+                              ? AppStrings.t('recording', {'t': _formatDuration(_recordSeconds)})
+                              : AppStrings.t('audio_optional'),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: _isRecording ? AppTheme.dangerRed : null,
                             fontWeight: _isRecording ? FontWeight.w700 : null,
@@ -496,7 +497,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                         IconButton(
                           onPressed: _pickAudioFile,
                           icon: const Icon(Icons.attach_file, size: 20),
-                          tooltip: 'Ses dosyası seç',
+                          tooltip: AppStrings.t('pick_audio'),
                         ),
                       TextButton.icon(
                         onPressed: _toggleRecording,
@@ -508,7 +509,7 @@ class _MediaPickerSectionState extends State<MediaPickerSection> {
                           color:
                               _isRecording ? AppTheme.dangerRed : scheme.primary,
                         ),
-                        label: Text(_isRecording ? 'Durdur' : 'Kaydet'),
+                        label: Text(_isRecording ? AppStrings.t('stop_btn') : AppStrings.t('record_btn')),
                       ),
                     ],
                   ),

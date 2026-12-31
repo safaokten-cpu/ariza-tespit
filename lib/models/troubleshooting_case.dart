@@ -1,12 +1,18 @@
 import 'dart:convert';
 
+import '../l10n/app_strings.dart';
+
 enum CaseStatus {
   open(id: 'open', label: 'Devam Ediyor'),
   resolved(id: 'resolved', label: 'Çözüldü');
 
-  const CaseStatus({required this.id, required this.label});
+  const CaseStatus({required this.id, required String label}) : _label = label;
   final String id;
-  final String label;
+  final String _label;
+
+  String get label => AppStrings.t(id == 'resolved' ? 'resolved_status' : 'open_status').isNotEmpty
+      ? AppStrings.t(id == 'resolved' ? 'resolved_status' : 'open_status')
+      : _label;
 
   static CaseStatus fromId(String id) =>
       id == 'resolved' ? CaseStatus.resolved : CaseStatus.open;
@@ -322,53 +328,57 @@ class TroubleshootingCase {
 
   String toShareText() {
     final buffer = StringBuffer()
-      ..writeln('⚡ ARIZA TESPİT — ${title.toUpperCase()}');
+      ..writeln('⚡ ${AppStrings.t('app_title').toUpperCase()} — ${title.toUpperCase()}');
     if (equipmentTag.trim().isNotEmpty) {
-      buffer.writeln('Makine / Pano: ${equipmentTag.trim()}');
+      buffer.writeln('${AppStrings.t('pdf_machine')}: ${equipmentTag.trim()}');
     }
     buffer
       ..writeln(
-        'Durum: ${status.label} | Risk: $riskLevel | Mod: ${mode == 'gemini' ? 'Gemini AI' : 'Çevrimdışı Motor'}',
+        AppStrings.t('share_status_line', {
+          's': status.label,
+          'r': riskLevel,
+          'm': mode == 'gemini' ? 'Gemini AI' : AppStrings.t('offline_engine'),
+        }),
       )
-      ..writeln('İlerleme: $checkedCount / $totalCount adım')
+      ..writeln(AppStrings.t('share_progress', {'c': checkedCount, 't': totalCount}))
       ..writeln()
-      ..writeln('Bildirilen Sorun: $userDescription')
-      ..writeln('Muhtemel Arıza: $probableFault');
+      ..writeln(AppStrings.t('share_issue', {'v': userDescription}))
+      ..writeln(AppStrings.t('share_probable', {'v': probableFault}));
     if (recommendedTools.isNotEmpty) {
-      buffer.writeln('Gerekli Aletler: ${recommendedTools.join(', ')}');
+      buffer.writeln(AppStrings.t('share_tools', {'v': recommendedTools.join(', ')}));
     }
     buffer
       ..writeln()
-      ..writeln('⚠️ Güvenlik: $safetyAlert')
+      ..writeln('⚠️ ${AppStrings.t('share_safety', {'v': safetyAlert})}')
       ..writeln()
-      ..writeln('Kontrol Adımları:');
+      ..writeln(AppStrings.t('share_steps'));
 
     int? lastRound;
     for (final step in steps) {
       if (step.round != lastRound && currentRound > 1) {
-        buffer.writeln('--- ${step.round}. Tur ---');
+        buffer.writeln(AppStrings.t('share_round', {'n': step.round}));
         lastRound = step.round;
       }
       final box = step.isChecked ? '[✓]' : '[ ]';
-      final issueTag = step.foundIssue ? ' (SORUN BURADA)' : '';
+      final issueTag = step.foundIssue ? ' ${AppStrings.t('issue_here_tag')}' : '';
       buffer.writeln('$box ${step.title}$issueTag');
       buffer.writeln('    ${step.instruction}');
       if (step.expectedValue.isNotEmpty) {
-        buffer.writeln('    Beklenen: ${step.expectedValue}');
+        buffer.writeln('    ${AppStrings.t('expected_prefix', {'v': step.expectedValue})}');
       }
       if (step.userNote.trim().isNotEmpty) {
-        buffer.writeln('    Not: ${step.userNote.trim()}');
+        buffer.writeln('    ${AppStrings.t('note_prefix', {'v': step.userNote.trim()})}');
       }
     }
 
     if (resolutionNote.trim().isNotEmpty) {
       buffer
         ..writeln()
-        ..writeln('✅ Çözüm Notu: ${resolutionNote.trim()}');
+        ..writeln('✅ ${AppStrings.t('share_resolution', {'v': resolutionNote.trim()})}');
     }
     buffer
       ..writeln()
-      ..write('Arıza Tespit uygulaması ile paylaşıldı.');
+      ..write(AppStrings.t('shared_footer'));
     return buffer.toString();
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/troubleshooting_case.dart';
 import '../services/auth_service.dart';
 import '../services/database_service.dart';
@@ -68,17 +69,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Kaydı Sil'),
-        content: Text('"${item.title}" kaydı silinsin mi?'),
+        title: Text(AppStrings.t('delete_case_title')),
+        content: Text(AppStrings.t('delete_case_confirm', {'t': item.title})),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('İptal'),
+            child: Text(AppStrings.t('cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(backgroundColor: AppTheme.dangerRed),
-            child: const Text('Sil'),
+            child: Text(AppStrings.t('delete')),
           ),
         ],
       ),
@@ -95,7 +96,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final dateFmt = DateFormat('dd.MM.yyyy HH:mm');
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Geçmiş Kayıtlar')),
+      appBar: AppBar(title: Text(AppStrings.t('history_title'))),
       body: Column(
         children: [
           Padding(
@@ -104,7 +105,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               controller: _searchCtrl,
               onChanged: (_) => _loadCases(),
               decoration: InputDecoration(
-                hintText: 'Makine/pano etiketi, arıza veya çözüm notu ara...',
+                hintText: AppStrings.t('history_search_hint'),
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _searchCtrl.text.isEmpty
                     ? null
@@ -122,11 +123,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
             child: Row(
               children: [
-                _filterChip('Tümü', null),
+                _filterChip(AppStrings.t('all'), null),
                 const SizedBox(width: 8),
-                _filterChip('Devam Ediyor', CaseStatus.open),
+                _filterChip(AppStrings.t('open_status'), CaseStatus.open),
                 const SizedBox(width: 8),
-                _filterChip('Çözüldü', CaseStatus.resolved),
+                _filterChip(AppStrings.t('resolved_status'), CaseStatus.resolved),
               ],
             ),
           ),
@@ -148,15 +149,15 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               const SizedBox(height: 12),
                               Text(
                                 _searchCtrl.text.trim().isEmpty
-                                    ? 'Henüz arıza kaydı yok'
-                                    : 'Aramanızla eşleşen kayıt yok',
+                                    ? AppStrings.t('history_empty')
+                                    : AppStrings.t('history_no_match'),
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Analiz sekmesinden ilk görselli arıza kaydınızı oluşturabilirsiniz.',
+                                AppStrings.t('history_empty_hint'),
                                 textAlign: TextAlign.center,
                                 style: theme.textTheme.bodySmall,
                               ),
@@ -302,9 +303,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                                   borderRadius:
                                                       BorderRadius.circular(6),
                                                 ),
-                                                child: const Text(
-                                                  'EKİP PAKETİNDE',
-                                                  style: TextStyle(
+                                                child: Text(
+                                                  AppStrings.t('in_team_pack'),
+                                                  style: const TextStyle(
                                                     fontSize: 10,
                                                     fontWeight: FontWeight.w800,
                                                     color: AppTheme.safetyAmber,
@@ -349,7 +350,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                           ),
                                           const SizedBox(width: 10),
                                           Text(
-                                            '${item.checkedCount}/${item.totalCount} adım',
+                                            AppStrings.t('steps_progress', {'c': item.checkedCount, 't': item.totalCount}),
                                             style: theme.textTheme.labelSmall
                                                 ?.copyWith(
                                               fontWeight: FontWeight.w700,

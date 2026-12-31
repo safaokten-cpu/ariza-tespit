@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'l10n/app_strings.dart';
 import 'screens/home_shell.dart';
 import 'screens/login_screen.dart';
 import 'services/auth_service.dart';
@@ -34,7 +35,7 @@ class ArizaTespitApp extends StatelessWidget {
             ? HomeShell(settings: settings, auth: auth)
             : LoginScreen(settings: settings, auth: auth);
         return MaterialApp(
-          title: 'Arıza Tespit',
+          title: AppStrings.t('app_title'),
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../services/auth_service.dart';
 import '../services/database_service.dart';
 import '../services/settings_service.dart';
@@ -69,11 +70,11 @@ class _LoginScreenState extends State<LoginScreen> {
     final scheme = theme.colorScheme;
 
     return ListenableBuilder(
-      listenable: widget.auth,
+      listenable: Listenable.merge([widget.auth, widget.settings]),
       builder: (context, _) {
         return Scaffold(
           appBar: widget.isModal
-              ? AppBar(title: const Text('Arıza Tespit'))
+              ? AppBar(title: Text(AppStrings.t('app_title')))
               : null,
           body: SafeArea(
             child: Center(
@@ -106,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 18),
                       Text(
-                        'Arıza Tespit',
+                        AppStrings.t('app_title'),
                         textAlign: TextAlign.center,
                         style: theme.textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.w800,
@@ -115,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Elektrik & elektronik arızalarda görsel, ses ve metinle adım adım yönlendirme.',
+                        AppStrings.t('login_tagline'),
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: scheme.onSurfaceVariant,
@@ -131,14 +132,14 @@ class _LoginScreenState extends State<LoginScreen> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Text(
-                                'Gemini AI Destekli Analiz',
+                                AppStrings.t('login_ai_title'),
                                 style: theme.textTheme.titleSmall?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'Fotoğraf ve ses analizi için bir Gemini API anahtarı ekleyin. Nasıl alınacağı ekranda anlatılıyor.',
+                                AppStrings.t('login_ai_desc'),
                                 style: theme.textTheme.bodySmall,
                               ),
                               const SizedBox(height: 14),
@@ -152,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 ),
                                 icon: const Icon(Icons.key_rounded, size: 20),
-                                label: const Text('API Anahtarı Ekle'),
+                                label: Text(AppStrings.t('login_add_api_key')),
                               ),
                             ],
                           ),
@@ -177,7 +178,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      'İnternetsiz Çalış',
+                                      AppStrings.t('login_offline_title'),
                                       style:
                                           theme.textTheme.titleSmall?.copyWith(
                                         fontWeight: FontWeight.w700,
@@ -189,8 +190,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               const SizedBox(height: 6),
                               Text(
                                 _installedPackCount > 0
-                                    ? 'Telefonda $_installedPackCount kategori veri paketi yüklü.'
-                                    : 'Henüz çevrimdışı veri paketi yüklü değil. İnternetsiz kullanım için kategori paketlerini indirebilirsiniz.',
+                                    ? AppStrings.t('login_offline_installed', {'n': _installedPackCount})
+                                    : AppStrings.t('login_offline_none'),
                                 style: theme.textTheme.bodySmall,
                               ),
                               const SizedBox(height: 12),
@@ -202,14 +203,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 label: Text(
                                   _installedPackCount > 0
-                                      ? 'Veri Paketlerini Yönet'
-                                      : 'Veri Paketlerini Yükle',
+                                      ? AppStrings.t('login_manage_packs')
+                                      : AppStrings.t('login_install_packs'),
                                 ),
                               ),
                               const SizedBox(height: 8),
                               TextButton(
                                 onPressed: _goToApp,
-                                child: const Text('Şimdilik Atla ve Başla'),
+                                child: Text(AppStrings.t('login_skip')),
                               ),
                             ],
                           ),

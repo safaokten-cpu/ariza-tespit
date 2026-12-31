@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../l10n/app_strings.dart';
 import '../services/auth_service.dart';
 import '../services/database_service.dart';
 import '../services/settings_service.dart';
@@ -65,29 +66,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await Clipboard.setData(const ClipboardData(text: _keyUrl));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Bağlantı kopyalandı.')),
+      SnackBar(content: Text(AppStrings.t('link_copied'))),
     );
   }
 
   Widget _keyHelp() {
-    const steps = [
-      'Aşağıdaki “Anahtar sayfasını aç” düğmesine basın.',
-      'Google (Gmail) hesabınızla giriş yapın. 18 yaşından büyük olmalısınız.',
-      'Kullanım koşulları çıkarsa okuyup onaylayın.',
-      '“Create API key” (API anahtarı oluştur) yazısına basın. Proje sorarsa hazır olanı seçin veya yeni proje oluşturun.',
-      'Oluşan uzun yazının yanındaki kopyala simgesine basın.',
-      'Uygulamaya dönün, “Gemini API Anahtarı” kutusuna yapıştırıp Kaydet’e basın.',
+    final steps = [
+      AppStrings.t('key_step_1'),
+      AppStrings.t('key_step_2'),
+      AppStrings.t('key_step_3'),
+      AppStrings.t('key_step_4'),
+      AppStrings.t('key_step_5'),
+      AppStrings.t('key_step_6'),
     ];
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       childrenPadding: const EdgeInsets.only(bottom: 8),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
       leading: const Icon(Icons.help_outline_rounded),
-      title: const Text('Yeni Gemini API anahtarı almak için tıkla'),
+      title: Text(AppStrings.t('key_help_title')),
       children: [
-        const Text(
-          'API anahtarı, uygulamanın yapay zekayı sizin adınıza kullanmasını sağlayan şifre gibi bir yazıdır.',
-        ),
+        Text(AppStrings.t('key_help_intro')),
         for (var i = 0; i < steps.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
@@ -97,15 +96,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         FilledButton.icon(
           onPressed: _openKeyPage,
           icon: const Icon(Icons.open_in_new_rounded, size: 18),
-          label: const Text('Anahtar sayfasını aç'),
+          label: Text(AppStrings.t('open_key_page')),
         ),
         TextButton(
           onPressed: _copyKeyUrl,
-          child: const Text('Bağlantıyı kopyala'),
+          child: Text(AppStrings.t('copy_link')),
         ),
-        const Text(
-          'Ücretsiz kullanımın sınırı vardır. Ücretsiz katmanda gönderdikleriniz Google tarafından ürünlerini geliştirmek için kullanılabilir; özel bilgi göndermeyin. Kart bilgisi eklemeyin, anahtarınızı kimseyle paylaşmayın.',
-        ),
+        Text(AppStrings.t('key_privacy_note')),
       ],
     );
   }
@@ -115,7 +112,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await widget.settings.setGeminiModel(_modelController.text);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Gemini ayarları kaydedildi.')),
+      SnackBar(content: Text(AppStrings.t('gemini_saved'))),
     );
   }
 
@@ -128,7 +125,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       listenable: Listenable.merge([widget.auth, widget.settings]),
       builder: (context, _) {
         return Scaffold(
-          appBar: AppBar(title: const Text('Ayarlar')),
+          appBar: AppBar(title: Text(AppStrings.t('settings'))),
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -139,12 +136,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Icons.download_for_offline_outlined,
                     color: scheme.primary,
                   ),
-                  title: const Text(
-                    'Çevrimdışı Veri Paketleri',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                  title: Text(
+                    AppStrings.t('offline_packs_card'),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Text(
-                    'Yüklü rehber sayısı: ${_stats['guides']}',
+                    AppStrings.t('installed_guides_count', {'n': _stats['guides'] ?? 0}),
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () async {
@@ -172,7 +169,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: scheme.primary),
                           const SizedBox(width: 8),
                           Text(
-                            'Gemini Yapay Zeka',
+                            AppStrings.t('gemini_ai_title'),
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -181,14 +178,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Online analiz için kendi Gemini API anahtarınızı yapıştırıp Kaydet’e basın.',
+                        AppStrings.t('gemini_ai_desc'),
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(height: 12),
                       TextField(
                         controller: _modelController,
-                        decoration: const InputDecoration(
-                          labelText: 'Model Adı',
+                        decoration: InputDecoration(
+                          labelText: AppStrings.t('model_name_label'),
                           hintText: SettingsService.defaultModel,
                         ),
                       ),
@@ -197,8 +194,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         controller: _keyController,
                         obscureText: _obscureKey,
                         decoration: InputDecoration(
-                          labelText: 'Gemini API Anahtarı',
-                          hintText: 'Anahtarı buraya yapıştırın',
+                          labelText: AppStrings.t('api_key_label'),
+                          hintText: AppStrings.t('api_key_hint'),
                           suffixIcon: IconButton(
                             onPressed: () =>
                                 setState(() => _obscureKey = !_obscureKey),
@@ -217,7 +214,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             child: FilledButton.icon(
                               onPressed: _saveAiSettings,
                               icon: const Icon(Icons.save_outlined, size: 18),
-                              label: const Text('Kaydet'),
+                              label: Text(AppStrings.t('save')),
                             ),
                           ),
                           if (widget.settings.hasUserApiKey) ...[
@@ -227,13 +224,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 _keyController.clear();
                                 await _saveAiSettings();
                               },
-                              child: const Text('Sil'),
+                              child: Text(AppStrings.t('delete')),
                             ),
                           ],
                         ],
                       ),
                       const SizedBox(height: 8),
                       _keyHelp(),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Dil Seçimi / Language
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.language_rounded, color: scheme.primary),
+                          const SizedBox(width: 8),
+                          Text(
+                            AppStrings.t('language'),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        AppStrings.t('language_subtitle'),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<AppLanguage>(
+                        initialValue: widget.settings.language,
+                        decoration: const InputDecoration(
+                          prefixIcon: Icon(Icons.translate_rounded),
+                        ),
+                        items: AppLanguage.values
+                            .map(
+                              (lang) => DropdownMenuItem<AppLanguage>(
+                                value: lang,
+                                child: Text('${lang.flag}  ${lang.nativeName}'),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (lang) async {
+                          if (lang != null) {
+                            await widget.settings.setLanguage(lang);
+                          }
+                        },
+                      ),
                     ],
                   ),
                 ),
@@ -252,7 +299,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Icon(Icons.palette_outlined, color: scheme.primary),
                           const SizedBox(width: 8),
                           Text(
-                            'Görünüm',
+                            AppStrings.t('appearance'),
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -261,21 +308,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       const SizedBox(height: 12),
                       SegmentedButton<ThemeMode>(
-                        segments: const [
+                        segments: [
                           ButtonSegment(
                             value: ThemeMode.dark,
-                            label: Text('Koyu'),
-                            icon: Icon(Icons.dark_mode_outlined),
+                            label: Text(AppStrings.t('theme_dark')),
+                            icon: const Icon(Icons.dark_mode_outlined),
                           ),
                           ButtonSegment(
                             value: ThemeMode.light,
-                            label: Text('Açık'),
-                            icon: Icon(Icons.light_mode_outlined),
+                            label: Text(AppStrings.t('theme_light')),
+                            icon: const Icon(Icons.light_mode_outlined),
                           ),
                           ButtonSegment(
                             value: ThemeMode.system,
-                            label: Text('Sistem'),
-                            icon: Icon(Icons.brightness_auto_outlined),
+                            label: Text(AppStrings.t('theme_system')),
+                            icon: const Icon(Icons.brightness_auto_outlined),
                           ),
                         ],
                         selected: {widget.settings.themeMode},
@@ -301,7 +348,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Icon(Icons.storage_rounded, color: scheme.primary),
                           const SizedBox(width: 8),
                           Text(
-                            'Yerel Veritabanı',
+                            AppStrings.t('local_db'),
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -311,11 +358,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       const SizedBox(height: 12),
                       Row(
                         children: [
-                          _statBox(context, '${_stats['cases']}', 'Kayıt'),
+                          _statBox(context, '${_stats['cases']}', AppStrings.t('stat_cases')),
                           const SizedBox(width: 8),
-                          _statBox(context, '${_stats['resolved']}', 'Çözülen'),
+                          _statBox(context, '${_stats['resolved']}', AppStrings.t('stat_resolved')),
                           const SizedBox(width: 8),
-                          _statBox(context, '${_stats['guides']}', 'Rehber'),
+                          _statBox(context, '${_stats['guides']}', AppStrings.t('stat_guides')),
                         ],
                       ),
                     ],
@@ -343,7 +390,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Bu uygulama teknik ön teşhis ve kontrol listesi desteği sunar. Elektrik ve yüksek gerilim müdahaleleri yalnızca yetkili personel tarafından ve uygun KKD/LOTO prosedürleriyle yapılmalıdır.',
+                        AppStrings.t('safety_disclaimer'),
                         style: theme.textTheme.bodySmall,
                       ),
                     ),

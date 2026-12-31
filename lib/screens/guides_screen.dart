@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/fault_guide.dart';
 import '../models/troubleshooting_case.dart';
 import '../services/auth_service.dart';
@@ -91,7 +92,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
       safetyAlert: guide.safetyWarning,
       summary: guide.summary,
       mediaNotes: '',
-      userDescription: 'Hazır rehberden başlatıldı (${guide.code})',
+      userDescription: AppStrings.t('started_from_guide', {'code': guide.code}),
       imagePaths: const [],
       mode: 'local',
       status: CaseStatus.open,
@@ -135,12 +136,12 @@ class _GuidesScreenState extends State<GuidesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Çevrimdışı Rehberler'),
+        title: Text(AppStrings.t('guides_title')),
         actions: [
           TextButton.icon(
             onPressed: _openDataPacks,
             icon: const Icon(Icons.download_for_offline_outlined, size: 18),
-            label: const Text('Paketler'),
+            label: Text(AppStrings.t('packs_short')),
           ),
         ],
       ),
@@ -160,14 +161,14 @@ class _GuidesScreenState extends State<GuidesScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'Yüklü Veri Paketi Yok',
+                          AppStrings.t('no_packs_title'),
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'İnternetsiz arıza tespiti için kategori halinde veri paketlerini telefona yükleyin.',
+                          AppStrings.t('no_packs_desc'),
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodySmall,
                         ),
@@ -175,7 +176,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
                         FilledButton.icon(
                           onPressed: _openDataPacks,
                           icon: const Icon(Icons.download_for_offline_outlined),
-                          label: const Text('Veri Paketlerini Yükle'),
+                          label: Text(AppStrings.t('login_install_packs')),
                         ),
                       ],
                     ),
@@ -190,7 +191,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
                         onChanged: (_) => _loadGuides(),
                         decoration: InputDecoration(
                           hintText:
-                              'Motor, yıldız/üçgen, kontaktör, SMPS, RCD...',
+                              AppStrings.t('guides_search_hint'),
                           prefixIcon: const Icon(Icons.search_rounded),
                           suffixIcon: _searchController.text.isEmpty
                               ? null
@@ -213,7 +214,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
                           Padding(
                             padding: const EdgeInsets.only(right: 8),
                             child: ChoiceChip(
-                              label: const Text('Tümü'),
+                              label: Text(AppStrings.t('all')),
                               selected: _selectedCategory == null,
                               onSelected: (_) {
                                 setState(() => _selectedCategory = null);
@@ -246,7 +247,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
                     Expanded(
                       child: _guides.isEmpty
                           ? const Center(
-                              child: Text('Eşleşen rehber bulunamadı.'),
+                              child: Text(AppStrings.t('no_matching_guide')),
                             )
                           : ListView.separated(
                               padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
@@ -294,9 +295,9 @@ class _GuidesScreenState extends State<GuidesScreen> {
                                               borderRadius:
                                                   BorderRadius.circular(6),
                                             ),
-                                            child: const Text(
-                                              'EKİP',
-                                              style: TextStyle(
+                                            child: Text(
+                                              AppStrings.t('team_badge'),
+                                              style: const TextStyle(
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w800,
                                                 color: Color(0xFFF59E0B),
@@ -308,7 +309,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
                                     subtitle: Padding(
                                       padding: const EdgeInsets.only(top: 4),
                                       child: Text(
-                                        '${guide.code} • ${guide.steps.length} kontrol adımı • ${guide.voltageLevel.label}',
+                                        AppStrings.t('guide_subtitle', {'code': guide.code, 'n': guide.steps.length, 'v': guide.voltageLevel.label}),
                                         style: theme.textTheme.bodySmall,
                                       ),
                                     ),

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../l10n/app_strings.dart';
+
 enum _MarkupTool { circle, arrow, freehand }
 
 class _MarkupShape {
@@ -69,7 +71,7 @@ class _ImageMarkupScreenState extends State<ImageMarkupScreen> {
       if (mounted) {
         setState(() => _loading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Fotoğraf yüklenemedi: $e')),
+          SnackBar(content: Text(AppStrings.t('photo_load_err', {'e': e}))),
         );
       }
     }
@@ -160,7 +162,7 @@ class _ImageMarkupScreenState extends State<ImageMarkupScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Kaydedilemedi: $e')),
+        SnackBar(content: Text(AppStrings.t('save_err', {'e': e}))),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -176,20 +178,20 @@ class _ImageMarkupScreenState extends State<ImageMarkupScreen> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('Fotoğrafı İşaretle'),
+        title: Text(AppStrings.t('markup_title')),
         actions: [
           IconButton(
             onPressed: _shapes.isEmpty
                 ? null
                 : () => setState(() => _shapes.removeLast()),
             icon: const Icon(Icons.undo_rounded),
-            tooltip: 'Geri Al',
+            tooltip: AppStrings.t('undo'),
           ),
           IconButton(
             onPressed:
                 _shapes.isEmpty ? null : () => setState(() => _shapes.clear()),
             icon: const Icon(Icons.delete_sweep_outlined),
-            tooltip: 'Temizle',
+            tooltip: AppStrings.t('clear'),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 8),
@@ -201,7 +203,7 @@ class _ImageMarkupScreenState extends State<ImageMarkupScreen> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Kaydet'),
+                  : Text(AppStrings.t('save')),
             ),
           ),
         ],
@@ -211,8 +213,8 @@ class _ImageMarkupScreenState extends State<ImageMarkupScreen> {
           : img == null
               ? const Center(
                   child: Text(
-                    'Fotoğraf açılamadı',
-                    style: TextStyle(color: Colors.white70),
+                    AppStrings.t('photo_open_err'),
+                    style: const TextStyle(color: Colors.white70),
                   ),
                 )
               : Column(
@@ -268,19 +270,19 @@ class _ImageMarkupScreenState extends State<ImageMarkupScreen> {
                                 _toolChip(
                                   _MarkupTool.circle,
                                   Icons.circle_outlined,
-                                  'Daire',
+                                  AppStrings.t('tool_circle'),
                                 ),
                                 const SizedBox(width: 8),
                                 _toolChip(
                                   _MarkupTool.arrow,
                                   Icons.north_east_rounded,
-                                  'Ok',
+                                  AppStrings.t('tool_arrow'),
                                 ),
                                 const SizedBox(width: 8),
                                 _toolChip(
                                   _MarkupTool.freehand,
                                   Icons.gesture_rounded,
-                                  'Çiz',
+                                  AppStrings.t('tool_draw'),
                                 ),
                               ],
                             ),

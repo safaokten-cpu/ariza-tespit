@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/troubleshooting_case.dart';
 import '../services/auth_service.dart';
 import '../services/database_service.dart';
@@ -36,12 +37,12 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
   bool _isAnalyzing = false;
   int _installedPackCount = 0;
 
-  static const _quickExamples = [
-    '3 fazlı asenkron yıldız/üçgen bağlantılı motor çalışmıyor',
-    '3 faz motor çok amper çekiyor, termik röle atıyor',
-    'Kontaktör A2 ucu kontrol, bobin çekmiyor veya zırıldıyor',
-    'Kaçak akım rölesi (RCD) kaldırınca hemen atıyor',
-  ];
+  List<String> get _quickExamples => [
+        AppStrings.t('quick_ex_1'),
+        AppStrings.t('quick_ex_2'),
+        AppStrings.t('quick_ex_3'),
+        AppStrings.t('quick_ex_4'),
+      ];
 
   @override
   void initState() {
@@ -89,11 +90,11 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.cloud_off_rounded, color: AppTheme.safetyAmber),
-            SizedBox(width: 8),
-            Expanded(child: Text('Veri Paketi veya Giriş Gerekli')),
+            const Icon(Icons.cloud_off_rounded, color: AppTheme.safetyAmber),
+            const SizedBox(width: 8),
+            Expanded(child: Text(AppStrings.t('auth_or_pack_title'))),
           ],
         ),
         content: Text(message),
@@ -103,7 +104,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
               Navigator.of(ctx).pop();
               _openDataPacks();
             },
-            child: const Text('Veri Paketi Yükle'),
+            child: Text(AppStrings.t('install_data_pack')),
           ),
           FilledButton.icon(
             onPressed: () {
@@ -111,7 +112,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
               _openLogin();
             },
             icon: const Icon(Icons.key_rounded, size: 18),
-            label: const Text('Anahtar Ekle'),
+            label: Text(AppStrings.t('add_key')),
           ),
         ],
       ),
@@ -122,9 +123,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
     final text = _descController.text.trim();
     if (text.isEmpty && _imagePaths.isEmpty && _audioPath == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Lütfen bir görsel ekleyin veya arıza durumunu yazın.'),
-        ),
+        SnackBar(content: Text(AppStrings.t('input_required'))),
       );
       return;
     }
@@ -135,7 +134,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
     try {
       final service = DiagnosisService(widget.settings, widget.auth);
       final effectiveText =
-          text.isEmpty ? 'Eklenen görsel/ses üzerinden arıza tespiti' : text;
+          text.isEmpty ? AppStrings.t('default_media_desc') : text;
       final payload = await service.analyzeIssue(
         description: effectiveText,
         imagePaths: _imagePaths,
@@ -196,7 +195,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Analiz sırasında hata oluştu: $e')),
+        SnackBar(content: Text(AppStrings.t('analyze_error', {'e': e}))),
       );
     } finally {
       if (mounted) {
@@ -241,7 +240,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                       Icon(Icons.bolt_rounded, color: scheme.primary, size: 22),
                 ),
                 const SizedBox(width: 10),
-                const Text('Arıza Tespit'),
+                Text(AppStrings.t('app_title')),
               ],
             ),
             actions: [
@@ -283,8 +282,8 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                           hasOnlineAi
                               ? 'Gemini AI'
                               : _installedPackCount > 0
-                                  ? '$_installedPackCount Paket'
-                                  : 'Giriş Yap',
+                                  ? AppStrings.t('n_packs', {'n': _installedPackCount})
+                                  : AppStrings.t('sign_in'),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -313,7 +312,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                   await _refreshStatus();
                 },
                 icon: const Icon(Icons.settings_outlined),
-                tooltip: 'Ayarlar',
+                tooltip: AppStrings.t('settings'),
               ),
             ],
           ),
@@ -321,7 +320,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
             children: [
               Text(
-                'Görseli yükle (üzerinde kırmızı daire/ok çizebilirsin), arıza durumunu yaz. Onay kutucuklu çözüm listesini çıkarayım.',
+                AppStrings.t('analyze_intro'),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -340,10 +339,10 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
               TextField(
                 controller: _tagController,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(
-                  labelText: 'Makine / Pano Etiketi (isteğe bağlı)',
-                  hintText: 'Örn: Kompresör-2, Fırın Panosu, Pompa-1',
-                  prefixIcon: Icon(Icons.label_outline_rounded),
+                decoration: InputDecoration(
+                  labelText: AppStrings.t('equipment_tag_label'),
+                  hintText: AppStrings.t('equipment_tag_hint'),
+                  prefixIcon: const Icon(Icons.label_outline_rounded),
                 ),
               ),
               if (_recentTags.isNotEmpty) ...[
@@ -376,7 +375,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
               const SizedBox(height: 14),
 
               Text(
-                'Arıza Durumu',
+                AppStrings.t('fault_description_label'),
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -388,9 +387,8 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                 minLines: 3,
                 textInputAction: TextInputAction.newline,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(
-                  hintText:
-                      'Örn: 3 fazlı asenkron yıldız/üçgen bağlantılı motor çalışmıyor veya çok amper çekiyor...',
+                decoration: InputDecoration(
+                  hintText: AppStrings.t('fault_description_hint'),
                 ),
               ),
               const SizedBox(height: 10),
@@ -433,8 +431,8 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                       : const Icon(Icons.troubleshoot_rounded, size: 22),
                   label: Text(
                     _isAnalyzing
-                        ? 'Analiz ediliyor...'
-                        : 'Analiz Et ve Adımları Oluştur',
+                        ? AppStrings.t('analyzing')
+                        : AppStrings.t('analyze_button'),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -453,7 +451,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                   child: TextButton.icon(
                     onPressed: _clearForm,
                     icon: const Icon(Icons.clear_all_rounded, size: 18),
-                    label: const Text('Formu temizle'),
+                    label: Text(AppStrings.t('clear_form')),
                   ),
                 ),
               ],
@@ -472,25 +470,25 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(
+                      Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.info_outline_rounded,
                             size: 18,
                             color: AppTheme.safetyAmber,
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Çevrimdışı veri paketi yüklü değil',
-                              style: TextStyle(fontWeight: FontWeight.w700),
+                              AppStrings.t('no_offline_pack_title'),
+                              style: const TextStyle(fontWeight: FontWeight.w700),
                             ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Online Gemini AI yardımı için Ayarlar’dan API anahtarı ekleyin ya da internetsiz kullanım için kategori veri paketlerini yükleyin.',
+                        AppStrings.t('no_offline_pack_desc'),
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(height: 10),
@@ -500,7 +498,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                             child: FilledButton.tonalIcon(
                               onPressed: _openLogin,
                               icon: const Icon(Icons.key_rounded, size: 18),
-                              label: const Text('Anahtar Ekle'),
+                              label: Text(AppStrings.t('add_key')),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -511,7 +509,7 @@ class _AnalyzeScreenState extends State<AnalyzeScreen> {
                                 Icons.download_for_offline_outlined,
                                 size: 18,
                               ),
-                              label: const Text('Veri Paketleri'),
+                              label: Text(AppStrings.t('data_packs')),
                             ),
                           ),
                         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 
 class ReferenceCardView extends StatelessWidget {
@@ -21,14 +22,14 @@ class ReferenceCardView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Motor Klemens Şeması (Yıldız / Üçgen)',
+                  AppStrings.t('ref_motor_title'),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '400V şebeke için etiket 230Δ / 400Y ise YILDIZ; 400Δ / 690Y ise ÜÇGEN veya yıldız-üçgen yol verme kullanılır.',
+                  AppStrings.t('ref_motor_desc'),
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 14),
@@ -37,8 +38,8 @@ class ReferenceCardView extends StatelessWidget {
                     Expanded(
                       child: _diagramBox(
                         context,
-                        title: 'Yıldız (Y)',
-                        subtitle: 'Üst 3 uç köprülü',
+                        title: AppStrings.t('ref_star'),
+                        subtitle: AppStrings.t('ref_star_sub'),
                         isDelta: false,
                       ),
                     ),
@@ -46,8 +47,8 @@ class ReferenceCardView extends StatelessWidget {
                     Expanded(
                       child: _diagramBox(
                         context,
-                        title: 'Üçgen (Δ)',
-                        subtitle: '3 dikey köprü',
+                        title: AppStrings.t('ref_delta'),
+                        subtitle: AppStrings.t('ref_delta_sub'),
                         isDelta: true,
                       ),
                     ),
@@ -60,9 +61,9 @@ class ReferenceCardView extends StatelessWidget {
                     color: AppTheme.safetyAmber.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Text(
-                    'Yıldız–Üçgen pano bağlantısında motor klemensinde sabit pirinç köprü TAKILMAZ; 6 uç panoya ayrı çıkarılır.',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  child: Text(
+                    AppStrings.t('ref_motor_warn'),
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                 ),
               ],
@@ -79,18 +80,18 @@ class ReferenceCardView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Kontaktör & Termik Uç Numaraları',
+                  AppStrings.t('ref_contactor_title'),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 10),
-                _refRow('A1 – A2', 'Bobin besleme uçları (24V DC / 230V AC)'),
-                _refRow('L1-L2-L3 / T1-T2-T3', 'Ana güç kontak giriş / çıkış (1-3-5 / 2-4-6)'),
-                _refRow('13 – 14', 'Yardımcı açık kontak (NO — mühürleme)'),
-                _refRow('21 – 22', 'Yardımcı kapalı kontak (NC — kilitleme)'),
-                _refRow('95 – 96', 'Termik röle kapalı kontak (NC — kumanda durdurma)'),
-                _refRow('97 – 98', 'Termik röle açık kontak (NO — arıza lambası)'),
+                _refRow('A1 – A2', AppStrings.t('ref_a1a2')),
+                _refRow('L1-L2-L3 / T1-T2-T3', AppStrings.t('ref_power_contacts')),
+                _refRow('13 – 14', AppStrings.t('ref_no_aux')),
+                _refRow('21 – 22', AppStrings.t('ref_nc_aux')),
+                _refRow('95 – 96', AppStrings.t('ref_9596')),
+                _refRow('97 – 98', AppStrings.t('ref_9798')),
               ],
             ),
           ),
@@ -105,18 +106,18 @@ class ReferenceCardView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Kablo Renk Standartları (IEC / TR)',
+                  AppStrings.t('ref_wire_title'),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 10),
-                _colorRow('L1 (Faz 1)', 'Kahverengi', const Color(0xFF78350F)),
-                _colorRow('L2 (Faz 2)', 'Siyah', const Color(0xFF111827)),
-                _colorRow('L3 (Faz 3)', 'Gri', const Color(0xFF6B7280)),
-                _colorRow('N (Nötr)', 'Mavi', const Color(0xFF2563EB)),
-                _colorRow('PE (Toprak)', 'Sarı – Yeşil', const Color(0xFF16A34A)),
-                _colorRow('DC 24V / 0V', 'Kırmızı / Mavi (veya Kahve / Mavi)', const Color(0xFFDC2626)),
+                _colorRow(AppStrings.t('ref_l1'), AppStrings.t('color_brown'), const Color(0xFF78350F)),
+                _colorRow(AppStrings.t('ref_l2'), AppStrings.t('color_black'), const Color(0xFF111827)),
+                _colorRow(AppStrings.t('ref_l3'), AppStrings.t('color_grey'), const Color(0xFF6B7280)),
+                _colorRow(AppStrings.t('ref_n'), AppStrings.t('color_blue'), const Color(0xFF2563EB)),
+                _colorRow(AppStrings.t('ref_pe'), AppStrings.t('color_yellow_green'), const Color(0xFF16A34A)),
+                _colorRow('DC 24V / 0V', AppStrings.t('color_dc'), const Color(0xFFDC2626)),
               ],
             ),
           ),
@@ -135,7 +136,7 @@ class ReferenceCardView extends StatelessWidget {
                     Icon(Icons.speed_rounded, color: scheme.primary),
                     const SizedBox(width: 8),
                     Text(
-                      'Multimetre Hızlı Referans',
+                      AppStrings.t('ref_dmm_title'),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -143,11 +144,11 @@ class ReferenceCardView extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 10),
-                _refRow('V~ (AC)', 'Şebeke / pano faz-faz (~400V) ve faz-nötr (~230V)'),
-                _refRow('V⎓ (DC)', 'SMPS, PLC 24V, kart rayları (5V/3.3V) ve DC bara'),
-                _refRow('Ω (Direnç)', 'Enerjisiz sargı, bobin ve direnç ölçümü'),
-                _refRow('Diyot (▶|)', 'Si diyot ~0.5–0.7V | Schottky ~0.15–0.4V | Kısa: ~0.00V'),
-                _refRow('İzolasyon', 'Sargı–gövde (PE) arası > 1 MΩ (tercihen meger)'),
+                _refRow('V~ (AC)', AppStrings.t('ref_dmm_ac')),
+                _refRow('V⎓ (DC)', AppStrings.t('ref_dmm_dc')),
+                _refRow(AppStrings.t('ref_dmm_ohm'), AppStrings.t('ref_dmm_ohm_desc')),
+                _refRow(AppStrings.t('ref_dmm_diode'), AppStrings.t('ref_dmm_diode_desc')),
+                _refRow(AppStrings.t('ref_dmm_ins'), AppStrings.t('ref_dmm_ins_desc')),
               ],
             ),
           ),

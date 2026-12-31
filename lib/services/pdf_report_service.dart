@@ -8,6 +8,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/troubleshooting_case.dart';
 
 class PdfReportService {
@@ -51,7 +52,7 @@ class PdfReportService {
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
                     pw.Text(
-                      'ARIZA TESPİT SERVİS RAPORU',
+                      AppStrings.t('pdf_header'),
                       style: pw.TextStyle(
                         color: PdfColors.white,
                         fontSize: 15,
@@ -105,30 +106,30 @@ class PdfReportService {
             ),
             children: [
               _metaRow(
-                'Makine / Pano',
+                AppStrings.t('pdf_machine'),
                 item.equipmentTag.trim().isEmpty ? '-' : item.equipmentTag,
-                'Risk Seviyesi',
+                AppStrings.t('pdf_risk'),
                 item.riskLevel,
               ),
               _metaRow(
-                'Analiz Modu',
-                item.mode == 'gemini' ? 'Gemini AI' : 'Çevrimdışı Motor',
-                'İlerleme',
-                '${item.checkedCount} / ${item.totalCount} adım',
+                AppStrings.t('pdf_mode'),
+                item.mode == 'gemini' ? 'Gemini AI' : AppStrings.t('offline_engine'),
+                AppStrings.t('pdf_progress'),
+                AppStrings.t('steps_progress_spaced', {'c': item.checkedCount, 't': item.totalCount}),
               ),
             ],
           ),
           pw.SizedBox(height: 10),
 
           pw.Text(
-            'Bildirilen Sorun',
+            AppStrings.t('pdf_issue'),
             style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
           ),
           pw.SizedBox(height: 2),
           pw.Text(item.userDescription, style: const pw.TextStyle(fontSize: 9.5)),
           pw.SizedBox(height: 6),
           pw.Text(
-            'Muhtemel Arıza Sebebi',
+            AppStrings.t('pdf_probable'),
             style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
           ),
           pw.SizedBox(height: 2),
@@ -144,7 +145,7 @@ class PdfReportService {
                 borderRadius: pw.BorderRadius.circular(4),
               ),
               child: pw.Text(
-                'GÜVENLİK UYARISI: ${item.safetyAlert}',
+                AppStrings.t('pdf_safety_prefix', {'v': item.safetyAlert}),
                 style: pw.TextStyle(
                   fontSize: 8.5,
                   fontWeight: pw.FontWeight.bold,
@@ -157,7 +158,7 @@ class PdfReportService {
           // Kontrol Adımları
           pw.SizedBox(height: 12),
           pw.Text(
-            'Kontrol ve Müdahale Adımları',
+            AppStrings.t('pdf_steps_heading'),
             style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
           ),
           pw.SizedBox(height: 6),
@@ -184,7 +185,7 @@ class PdfReportService {
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Text(
-                    '$statusMark $idx. ${s.title}${s.foundIssue ? '  (SORUN BURADA)' : ''}',
+                    '$statusMark $idx. ${s.title}${s.foundIssue ? '  ${AppStrings.t('issue_here_tag')}' : ''}',
                     style: pw.TextStyle(
                       fontSize: 9.5,
                       fontWeight: pw.FontWeight.bold,
@@ -194,7 +195,7 @@ class PdfReportService {
                   pw.Text(s.instruction, style: const pw.TextStyle(fontSize: 8.5)),
                   if (s.expectedValue.isNotEmpty)
                     pw.Text(
-                      'Beklenen: ${s.expectedValue}',
+                      AppStrings.t('expected_prefix', {'v': s.expectedValue}),
                       style: pw.TextStyle(
                         fontSize: 8,
                         color: PdfColor.fromHex('#0369A1'),
@@ -202,7 +203,7 @@ class PdfReportService {
                     ),
                   if (s.userNote.trim().isNotEmpty)
                     pw.Text(
-                      'Not: ${s.userNote.trim()}',
+                      AppStrings.t('note_prefix', {'v': s.userNote.trim()}),
                       style: pw.TextStyle(
                         fontSize: 8,
                         fontStyle: pw.FontStyle.italic,
@@ -227,7 +228,7 @@ class PdfReportService {
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Text(
-                    'Çözüm Notu',
+                    AppStrings.t('pdf_resolution'),
                     style: pw.TextStyle(
                       fontSize: 9.5,
                       fontWeight: pw.FontWeight.bold,
@@ -249,7 +250,7 @@ class PdfReportService {
             pw.SizedBox(height: 12),
             if (beforeImages.isNotEmpty) ...[
               pw.Text(
-                'Fotoğraflar — Arıza Anı (Önce)',
+                AppStrings.t('pdf_photos_before'),
                 style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
               ),
               pw.SizedBox(height: 6),
@@ -273,7 +274,7 @@ class PdfReportService {
             ],
             if (afterImages.isNotEmpty) ...[
               pw.Text(
-                'Fotoğraflar — Tamir Sonrası (Sonra)',
+                AppStrings.t('pdf_photos_after'),
                 style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
               ),
               pw.SizedBox(height: 6),
@@ -310,8 +311,8 @@ class PdfReportService {
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(filePath, mimeType: 'application/pdf')],
-        subject: 'Arıza Tespit PDF Raporu — ${item.title}',
-        text: 'Arıza Tespit servis raporu ektedir (${item.title}).',
+        subject: AppStrings.t('pdf_share_subject', {'t': item.title}),
+        text: AppStrings.t('pdf_share_text', {'t': item.title}),
       ),
     );
   }

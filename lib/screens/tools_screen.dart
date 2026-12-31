@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import 'calculators_screen.dart';
 import 'reference_card_screen.dart';
 
@@ -12,11 +13,11 @@ class ToolsScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Saha Araçları'),
-          bottom: const TabBar(
+          title: Text(AppStrings.t('tools_title')),
+          bottom: TabBar(
             tabs: [
-              Tab(icon: Icon(Icons.calculate_outlined), text: 'Hesaplayıcılar'),
-              Tab(icon: Icon(Icons.developer_board_outlined), text: 'Cep Kartı'),
+              Tab(icon: const Icon(Icons.calculate_outlined), text: AppStrings.t('tab_calculators')),
+              Tab(icon: const Icon(Icons.developer_board_outlined), text: AppStrings.t('tab_reference')),
             ],
           ),
         ),

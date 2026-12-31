@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/fault_guide.dart';
 import '../models/troubleshooting_case.dart';
 import '../services/auth_service.dart';
@@ -89,23 +90,21 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
     final saved = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Adım Notu / Ölçüm'),
+        title: Text(AppStrings.t('step_note_title')),
         content: TextField(
           controller: controller,
           maxLines: 3,
           autofocus: true,
-          decoration: const InputDecoration(
-            hintText: 'Örn. L1-L2 = 398V, A2 ucu gevşekti sıkıldı...',
-          ),
+          decoration: InputDecoration(hintText: AppStrings.t('step_note_hint')),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('İptal'),
+            child: Text(AppStrings.t('cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-            child: const Text('Kaydet'),
+            child: Text(AppStrings.t('save')),
           ),
         ],
       ),
@@ -140,7 +139,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('PDF oluşturulamadı: $e')),
+        SnackBar(content: Text(AppStrings.t('pdf_error', {'e': e}))),
       );
     }
   }
@@ -178,7 +177,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'Arıza Çözüldü',
+                        AppStrings.t('issue_resolved_btn'),
                         style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
@@ -194,10 +193,9 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                   TextField(
                     controller: noteCtrl,
                     maxLines: 3,
-                    decoration: const InputDecoration(
-                      labelText: 'Çözüm Notu (isteğe bağlı)',
-                      hintText:
-                          'Örn. Kontaktör A2 kablosu yenilendi, motor akımı 14.2A normal.',
+                    decoration: InputDecoration(
+                      labelText: AppStrings.t('resolution_note_label'),
+                      hintText: AppStrings.t('resolution_note_hint'),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -206,7 +204,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                     audioPath: null,
                     compact: true,
                     showAudio: false,
-                    photoTitle: 'Tamir Sonrası Fotoğraf (Sonra — isteğe bağlı)',
+                    photoTitle: AppStrings.t('after_photo_title'),
                     onImagesChanged: (imgs) =>
                         setSheetState(() => afterImages = imgs),
                     onAudioChanged: (_) {},
@@ -218,21 +216,17 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                       value: saveToLibrary,
                       onChanged: (v) =>
                           setSheetState(() => saveToLibrary = v),
-                      title: const Text(
-                        'Çevrimdışı ekip paketine kaydet',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                      title: Text(
+                        AppStrings.t('save_to_team_pack'),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
-                      subtitle: const Text(
-                        'Çözülen bu arızayı ekibin offline rehber kütüphanesine ekler.',
-                      ),
+                      subtitle: Text(AppStrings.t('save_to_team_pack_sub')),
                     ),
                     if (saveToLibrary) ...[
                       const SizedBox(height: 8),
                       DropdownButtonFormField<FaultCategory>(
                         initialValue: selectedCategory,
-                        decoration: const InputDecoration(
-                          labelText: 'Rehber Kategorisi',
-                        ),
+                        decoration: InputDecoration(labelText: AppStrings.t('guide_category_label')),
                         items: FaultCategory.values
                             .map(
                               (c) => DropdownMenuItem(
@@ -250,9 +244,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                       const SizedBox(height: 8),
                       TextField(
                         controller: guideTitleCtrl,
-                        decoration: const InputDecoration(
-                          labelText: 'Rehber Başlığı',
-                        ),
+                        decoration: InputDecoration(labelText: AppStrings.t('guide_title_label')),
                       ),
                     ],
                   ],
@@ -267,7 +259,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                         foregroundColor: Colors.white,
                       ),
                       icon: const Icon(Icons.check_circle_outline, size: 18),
-                      label: const Text('Çözüldü Olarak Kapat'),
+                      label: Text(AppStrings.t('close_as_resolved')),
                     ),
                   ),
                 ],
@@ -291,7 +283,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
       resolvedAt: DateTime.now(),
     );
 
-    String? extraMsg;
+    String? savedCode;
     if (saveToLibrary && !_caseItem.savedToLibrary) {
       final savedGuide = await DatabaseService.instance.saveCustomGuideFromCase(
         caseItem: updated,
@@ -299,14 +291,18 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
         customTitle: guideTitle,
       );
       updated = updated.copyWith(savedToLibrary: true);
-      extraMsg = ' ve "${savedGuide.code}" koduyla ekip paketine eklendi';
+      savedCode = savedGuide.code;
     }
 
     await _persist(updated);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Arıza çözüldü olarak kaydedildi${extraMsg ?? ''}.'),
+        content: Text(
+          savedCode != null
+              ? AppStrings.t('resolved_saved_with_code', {'c': savedCode})
+              : AppStrings.t('resolved_saved_msg'),
+        ),
       ),
     );
   }
@@ -344,7 +340,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                           color: AppTheme.safetyAmber),
                       const SizedBox(width: 8),
                       Text(
-                        'Sorun Devam Ediyor (${_caseItem.currentRound + 1}. Tur)',
+                        AppStrings.t('followup_title', {'n': _caseItem.currentRound + 1}),
                         style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -358,7 +354,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Ne ölçtünüz veya hangi değişiklik oldu? Yeni fotoğraf/ses ekleyip devam edebilirsiniz.',
+                    AppStrings.t('followup_desc'),
                     style: Theme.of(ctx).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 12),
@@ -375,10 +371,9 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                   TextField(
                     controller: feedbackController,
                     maxLines: 3,
-                    decoration: const InputDecoration(
-                      labelText: 'Son ölçüm / gözlem',
-                      hintText:
-                          'Örn. Gerilimler 400V dengeli, A2 sağlam ama üçgen kontaktör çekince termik atıyor.',
+                    decoration: InputDecoration(
+                      labelText: AppStrings.t('followup_label'),
+                      hintText: AppStrings.t('followup_hint'),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -394,7 +389,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                         Navigator.of(ctx).pop(true);
                       },
                       icon: const Icon(Icons.auto_awesome_rounded),
-                      label: const Text('Yeni Adımları Getir'),
+                      label: Text(AppStrings.t('get_new_steps')),
                     ),
                   ),
                 ],
@@ -418,7 +413,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
         imagePaths: [..._caseItem.imagePaths, ...newImages],
         audioPath: newAudio ?? _caseItem.audioPath,
         round: nextRound,
-        followUpFeedback: feedback.isEmpty ? 'Ek görsel/ses gönderildi' : feedback,
+        followUpFeedback: feedback.isEmpty ? AppStrings.t('extra_media_sent') : feedback,
         previousSteps: _caseItem.steps,
       );
 
@@ -433,7 +428,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
             round: nextRound,
             createdAt: DateTime.now(),
             userFeedback:
-                feedback.isEmpty ? 'Ek görsel/ses gönderildi' : feedback,
+                feedback.isEmpty ? AppStrings.t('extra_media_sent') : feedback,
             imagePaths: newImages,
             audioPath: newAudio,
             mode: payload.mode,
@@ -446,7 +441,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '$nextRound. tur için ${payload.steps.length} yeni kontrol adımı eklendi.',
+            AppStrings.t('new_steps_added', {'r': nextRound, 'n': payload.steps.length}),
           ),
         ),
       );
@@ -455,7 +450,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
       await showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Veri Paketi veya Giriş Gerekli'),
+          title: Text(AppStrings.t('auth_or_pack_title')),
           content: Text(e.message),
           actions: [
             TextButton(
@@ -465,7 +460,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                   MaterialPageRoute(builder: (_) => const DataPacksScreen()),
                 );
               },
-              child: const Text('Veri Paketi Yükle'),
+              child: Text(AppStrings.t('install_data_pack')),
             ),
             FilledButton.icon(
               onPressed: () {
@@ -477,7 +472,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                 );
               },
               icon: const Icon(Icons.key_rounded, size: 18),
-              label: const Text('Anahtar Ekle'),
+              label: Text(AppStrings.t('add_key')),
             ),
           ],
         ),
@@ -493,7 +488,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
     await SharePlus.instance.share(
       ShareParams(
         text: _caseItem.toShareText(),
-        subject: 'Arıza Tespit: ${_caseItem.title}',
+        subject: '${AppStrings.t('app_title')}: ${_caseItem.title}',
       ),
     );
   }
@@ -553,16 +548,16 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Arıza Yönlendirme'),
+        title: Text(AppStrings.t('case_title')),
         actions: [
           IconButton(
             onPressed: _openHandsFree,
             icon: const Icon(Icons.record_voice_over_outlined),
-            tooltip: 'Eller Serbest (Sesli Okuma)',
+            tooltip: AppStrings.t('hands_free_tooltip'),
           ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.share_outlined),
-            tooltip: 'Paylaş / PDF Rapor',
+            tooltip: AppStrings.t('share_pdf_tooltip'),
             onSelected: (val) {
               if (val == 'pdf') {
                 _sharePdf();
@@ -570,21 +565,21 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                 _shareCase();
               }
             },
-            itemBuilder: (_) => const [
+            itemBuilder: (_) => [
               PopupMenuItem(
                 value: 'text',
                 child: ListTile(
                   dense: true,
-                  leading: Icon(Icons.chat_outlined),
-                  title: Text('WhatsApp / Metin Paylaş'),
+                  leading: const Icon(Icons.chat_outlined),
+                  title: Text(AppStrings.t('share_text_menu')),
                 ),
               ),
               PopupMenuItem(
                 value: 'pdf',
                 child: ListTile(
                   dense: true,
-                  leading: Icon(Icons.picture_as_pdf_outlined),
-                  title: Text('PDF Rapor Oluştur & Paylaş'),
+                  leading: const Icon(Icons.picture_as_pdf_outlined),
+                  title: Text(AppStrings.t('share_pdf_menu')),
                 ),
               ),
             ],
@@ -613,11 +608,11 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                                 ? AppTheme.successGreen
                                 : AppTheme.primaryBlue,
                           ),
-                          _badge('Risk: ${_caseItem.riskLevel}', riskColor),
+                          _badge(AppStrings.t('risk_badge', {'v': _caseItem.riskLevel}), riskColor),
                           _badge(
                             _caseItem.mode == 'gemini'
                                 ? 'Gemini AI'
-                                : 'Çevrimdışı Motor',
+                                : AppStrings.t('offline_engine'),
                             _caseItem.mode == 'gemini'
                                 ? AppTheme.accentCyan
                                 : AppTheme.safetyAmber,
@@ -638,7 +633,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Muhtemel sebep: ${_caseItem.probableFault}',
+                        AppStrings.t('probable_cause_prefix', {'v': _caseItem.probableFault}),
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: scheme.primary,
@@ -716,8 +711,8 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                         if (_caseItem.imagePaths.isNotEmpty) ...[
                           Text(
                             _caseItem.afterImagePaths.isNotEmpty
-                                ? 'Arıza Anı (Önce)'
-                                : 'Ekli Görseller',
+                                ? AppStrings.t('photos_before')
+                                : AppStrings.t('attached_images'),
                             style: theme.textTheme.labelMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -729,7 +724,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                           if (_caseItem.imagePaths.isNotEmpty)
                             const SizedBox(height: 10),
                           Text(
-                            'Tamir Sonrası (Sonra)',
+                            AppStrings.t('photos_after'),
                             style: theme.textTheme.labelMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: AppTheme.successGreen,
@@ -749,8 +744,8 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                             ),
                             label: Text(
                               _isPlaying
-                                  ? 'Ses notunu durdur'
-                                  : 'Ses notunu dinle',
+                                  ? AppStrings.t('stop_audio')
+                                  : AppStrings.t('play_audio'),
                             ),
                           ),
                         ],
@@ -798,7 +793,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
               Row(
                 children: [
                   Text(
-                    'Adım Adım Kontrol Listesi',
+                    AppStrings.t('checklist_heading'),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
@@ -843,8 +838,8 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                           ),
                           child: Text(
                             roundNum == 1
-                                ? '1. Tur — İlk Teşhis'
-                                : '$roundNum. Tur — Takip Yönlendirmesi',
+                                ? AppStrings.t('round_1_label')
+                                : AppStrings.t('round_n_label', {'n': roundNum}),
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -878,16 +873,16 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(
+                      Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.verified_rounded,
                             color: AppTheme.successGreen,
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Text(
-                            'Bu arıza çözüldü',
-                            style: TextStyle(
+                            AppStrings.t('case_resolved_banner'),
+                            style: const TextStyle(
                               fontWeight: FontWeight.w800,
                               color: AppTheme.successGreen,
                             ),
@@ -908,16 +903,16 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
           if (_isAnalyzingFollowUp)
             Container(
               color: Colors.black54,
-              child: const Center(
+              child: Center(
                 child: Card(
                   child: Padding(
-                    padding: EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(24),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CircularProgressIndicator(),
-                        SizedBox(height: 14),
-                        Text('Yeni kontrol adımları hazırlanıyor...'),
+                        const CircularProgressIndicator(),
+                        const SizedBox(height: 14),
+                        Text(AppStrings.t('preparing_steps')),
                       ],
                     ),
                   ),
@@ -939,7 +934,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
               ? OutlinedButton.icon(
                   onPressed: _reopenCase,
                   icon: const Icon(Icons.replay_rounded),
-                  label: const Text('Kaydı Yeniden Aç'),
+                  label: Text(AppStrings.t('reopen_case')),
                 )
               : Row(
                   children: [
@@ -948,7 +943,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                         onPressed:
                             _isAnalyzingFollowUp ? null : _openFollowUpSheet,
                         icon: const Icon(Icons.refresh_rounded, size: 18),
-                        label: const Text('Devam Ediyor'),
+                        label: Text(AppStrings.t('open_status')),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 13),
                           foregroundColor: AppTheme.safetyAmber,
@@ -962,7 +957,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                         onPressed:
                             _isAnalyzingFollowUp ? null : _openResolveDialog,
                         icon: const Icon(Icons.check_circle_outline, size: 18),
-                        label: const Text('Arıza Çözüldü'),
+                        label: Text(AppStrings.t('issue_resolved_btn')),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppTheme.successGreen,
                           foregroundColor: Colors.white,
@@ -1068,7 +1063,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                               const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
-                                  'Beklenen: ${step.expectedValue}',
+                                  AppStrings.t('expected_prefix', {'v': step.expectedValue}),
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
@@ -1114,7 +1109,7 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            'Not: ${step.userNote}',
+                            AppStrings.t('note_prefix', {'v': step.userNote}),
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontStyle: FontStyle.italic,
                             ),
@@ -1143,8 +1138,8 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                             ),
                             label: Text(
                               step.foundIssue
-                                  ? 'Sorun Burada'
-                                  : 'Sorunu İşaretle',
+                                  ? AppStrings.t('issue_here_btn')
+                                  : AppStrings.t('mark_issue_btn'),
                               style: const TextStyle(fontSize: 12),
                             ),
                           ),
@@ -1159,8 +1154,8 @@ class _CaseChecklistScreenState extends State<CaseChecklistScreen> {
                             icon: const Icon(Icons.edit_note_rounded, size: 17),
                             label: Text(
                               step.userNote.trim().isEmpty
-                                  ? 'Not Ekle'
-                                  : 'Notu Düzenle',
+                                  ? AppStrings.t('add_note_btn')
+                                  : AppStrings.t('edit_note_btn'),
                               style: const TextStyle(fontSize: 12),
                             ),
                           ),

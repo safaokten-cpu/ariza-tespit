@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/fault_guide.dart';
 import '../services/database_service.dart';
 import '../services/pack_io_service.dart';
@@ -52,8 +53,8 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
         SnackBar(
           content: Text(
             isInstalled
-                ? '${category.label} paketi kaldırıldı.'
-                : '${category.label} paketi telefona yüklendi.',
+                ? AppStrings.t('pack_removed_msg', {'c': category.label})
+                : AppStrings.t('pack_installed_msg', {'c': category.label}),
           ),
         ),
       );
@@ -69,9 +70,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
       await _loadCounts();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Tüm çevrimdışı arıza veri paketleri yüklendi.'),
-        ),
+        SnackBar(content: Text(AppStrings.t('all_packs_installed'))),
       );
     } finally {
       if (mounted) setState(() => _busyAll = false);
@@ -88,14 +87,14 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Paket içe aktarıldı: ${result.added} yeni, ${result.updated} güncellendi.',
+            AppStrings.t('import_success', {'a': result.added, 'u': result.updated}),
           ),
         ),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('İçe aktarma hatası: $e')),
+        SnackBar(content: Text(AppStrings.t('import_error', {'e': e}))),
       );
     } finally {
       if (mounted) setState(() => _busyIo = false);
@@ -113,8 +112,8 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
           SnackBar(
             content: Text(
               customOnly
-                  ? 'Paylaşılacak ekip rehberi henüz yok. Önce çözülen bir arızayı kütüphaneye ekleyin.'
-                  : 'Dışa aktarılacak yüklü rehber yok.',
+                  ? AppStrings.t('no_custom_to_export')
+                  : AppStrings.t('no_guides_to_export'),
             ),
           ),
         );
@@ -122,7 +121,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Dışa aktarma hatası: $e')),
+        SnackBar(content: Text(AppStrings.t('export_error', {'e': e}))),
       );
     } finally {
       if (mounted) setState(() => _busyIo = false);
@@ -138,7 +137,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Çevrimdışı Veri Paketleri'),
+        title: Text(AppStrings.t('offline_packs_card')),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -157,7 +156,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                             Icon(Icons.swap_horiz_rounded, color: scheme.primary),
                             const SizedBox(width: 8),
                             Text(
-                              'Ekip İçi Paket Paylaşımı (.json)',
+                              AppStrings.t('team_pack_share'),
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w800,
                               ),
@@ -166,7 +165,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Ekibin eklediği $_customCount özel çözüm dahil veri paketlerini WhatsApp/Drive üzerinden dosya olarak paylaşın veya gelen dosyayı yükleyin.',
+                          AppStrings.t('team_pack_desc', {'n': _customCount}),
                           style: theme.textTheme.bodySmall,
                         ),
                         const SizedBox(height: 10),
@@ -179,7 +178,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                                   Icons.file_upload_outlined,
                                   size: 18,
                                 ),
-                                label: const Text('İçe Aktar'),
+                                label: Text(AppStrings.t('import_btn')),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -192,13 +191,13 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                                   PopupMenuItem(
                                     value: true,
                                     child: Text(
-                                      'Sadece Ekip Rehberleri ($_customCount)',
+                                      AppStrings.t('export_custom_only', {'n': _customCount}),
                                     ),
                                   ),
                                   PopupMenuItem(
                                     value: false,
                                     child: Text(
-                                      'Tüm Yüklü Rehberler ($totalInstalled)',
+                                      AppStrings.t('export_all_installed', {'n': totalInstalled}),
                                     ),
                                   ),
                                 ],
@@ -219,7 +218,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
-                                        'Dışa Aktar',
+                                        AppStrings.t('export_btn'),
                                         style: TextStyle(
                                           fontWeight: FontWeight.w700,
                                           color: scheme.onPrimary,
@@ -241,7 +240,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                 Row(
                   children: [
                     Text(
-                      'Yüklü rehber: $totalInstalled',
+                      AppStrings.t('installed_guides_short', {'n': totalInstalled}),
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
@@ -259,7 +258,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                               Icons.download_for_offline_outlined,
                               size: 18,
                             ),
-                      label: const Text('Tümünü Yükle'),
+                      label: Text(AppStrings.t('install_all')),
                     ),
                   ],
                 ),
@@ -303,8 +302,8 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                                   const SizedBox(height: 4),
                                   Text(
                                     isInstalled
-                                        ? 'Yüklü ($installed/$available rehber)'
-                                        : 'Yüklü değil ($available rehber)',
+                                        ? AppStrings.t('pack_installed_ratio', {'i': installed, 'a': available})
+                                        : AppStrings.t('pack_not_installed', {'a': available}),
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
@@ -337,7 +336,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                                           ),
                                           visualDensity: VisualDensity.compact,
                                         ),
-                                        child: const Text('Kaldır'),
+                                        child: Text(AppStrings.t('remove_btn')),
                                       )
                                     : FilledButton(
                                         onPressed: () =>
@@ -345,7 +344,7 @@ class _DataPacksScreenState extends State<DataPacksScreen> {
                                         style: FilledButton.styleFrom(
                                           visualDensity: VisualDensity.compact,
                                         ),
-                                        child: const Text('Yükle'),
+                                        child: Text(AppStrings.t('install_btn')),
                                       ),
                           ],
                         ),

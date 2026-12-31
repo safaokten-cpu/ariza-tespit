@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 
 class CalculatorsView extends StatefulWidget {
@@ -23,13 +24,13 @@ class _CalculatorsViewState extends State<CalculatorsView> {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              _chip(0, Icons.settings_input_component_rounded, 'Motor Akım'),
+              _chip(0, Icons.settings_input_component_rounded, AppStrings.t('calc_motor_chip')),
               const SizedBox(width: 8),
-              _chip(1, Icons.bolt_rounded, 'Ohm / Güç'),
+              _chip(1, Icons.bolt_rounded, AppStrings.t('calc_ohm_chip')),
               const SizedBox(width: 8),
-              _chip(2, Icons.linear_scale_rounded, 'Direnç & SMD'),
+              _chip(2, Icons.linear_scale_rounded, AppStrings.t('calc_res_chip')),
               const SizedBox(width: 8),
-              _chip(3, Icons.cable_rounded, 'Gerilim Düşümü'),
+              _chip(3, Icons.cable_rounded, AppStrings.t('calc_vdrop_chip')),
             ],
           ),
         ),
@@ -126,16 +127,16 @@ class _MotorCurrentCalcState extends State<_MotorCurrentCalc> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Motor Nominal Akım (In) Hesabı',
+              AppStrings.t('calc_motor_title'),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
             ),
             const SizedBox(height: 10),
             SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: true, label: Text('3 Faz (400V)')),
-                ButtonSegment(value: false, label: Text('1 Faz (230V)')),
+              segments: [
+                ButtonSegment(value: true, label: Text(AppStrings.t('calc_3ph_400'))),
+                ButtonSegment(value: false, label: Text(AppStrings.t('calc_1ph_230'))),
               ],
               selected: {_threePhase},
               onSelectionChanged: (s) {
@@ -153,7 +154,7 @@ class _MotorCurrentCalcState extends State<_MotorCurrentCalc> {
                     controller: _kwCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Güç (kW)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_power_kw')),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
@@ -163,7 +164,7 @@ class _MotorCurrentCalcState extends State<_MotorCurrentCalc> {
                     controller: _vCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Gerilim (V)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_voltage_v')),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
@@ -187,7 +188,7 @@ class _MotorCurrentCalcState extends State<_MotorCurrentCalc> {
                     controller: _effCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Verim (η)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_eff')),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
@@ -197,20 +198,20 @@ class _MotorCurrentCalcState extends State<_MotorCurrentCalc> {
             if (valid) ...[
               _resultBox(
                 context,
-                primaryLabel: 'Nominal Akım (In)',
+                primaryLabel: AppStrings.t('calc_nominal_current'),
                 primaryValue: '${nominalA.toStringAsFixed(2)} A',
                 color: AppTheme.primaryBlue,
                 details: [
-                  'Termik röle ayarı: ${thermalMin.toStringAsFixed(1)} – ${thermalMax.toStringAsFixed(1)} A',
-                  'Yaklaşık sigorta: ${_suggestBreaker(nominalA)}',
-                  'Yaklaşık kablo (kısa mesafe): ${_suggestCable(nominalA)}',
+                  AppStrings.t('calc_thermal_setting', {'min': thermalMin.toStringAsFixed(1), 'max': thermalMax.toStringAsFixed(1)}),
+                  AppStrings.t('calc_breaker', {'b': _suggestBreaker(nominalA)}),
+                  AppStrings.t('calc_cable', {'c': _suggestCable(nominalA)}),
                   if (_threePhase)
-                    'Yıldız–Üçgen için: her faz sargı akımı ≈ ${(nominalA / math.sqrt(3)).toStringAsFixed(2)} A',
+                    AppStrings.t('calc_sd_phase', {'v': (nominalA / math.sqrt(3)).toStringAsFixed(2)}),
                 ],
               ),
               const SizedBox(height: 8),
               Text(
-                'Not: Kesin değer için motor etiketi ve kablo mesafesi/döşeme şartı esas alınmalıdır.',
+                AppStrings.t('calc_motor_note'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -256,27 +257,27 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
 
     final filled = [v, i, r, p].whereType<double>().length;
     if (filled < 2) {
-      setState(() => _status = 'Lütfen en az 2 değer girin (örn. V ve I).');
+      setState(() => _status = AppStrings.t('calc_need_2'));
       return;
     }
 
     if (v != null && i != null) {
       if (i == 0) {
-        setState(() => _status = 'Akım 0 olamaz.');
+        setState(() => _status = AppStrings.t('calc_i_zero'));
         return;
       }
       r = v / i;
       p = v * i;
     } else if (v != null && r != null) {
       if (r == 0) {
-        setState(() => _status = 'Direnç 0 olamaz.');
+        setState(() => _status = AppStrings.t('calc_r_zero'));
         return;
       }
       i = v / r;
       p = (v * v) / r;
     } else if (v != null && p != null) {
       if (v == 0 || p == 0) {
-        setState(() => _status = 'V ve P sıfırdan büyük olmalı.');
+        setState(() => _status = AppStrings.t('calc_vp_pos'));
         return;
       }
       i = p / v;
@@ -286,14 +287,14 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
       p = i * i * r;
     } else if (i != null && p != null) {
       if (i == 0) {
-        setState(() => _status = 'Akım 0 olamaz.');
+        setState(() => _status = AppStrings.t('calc_i_zero'));
         return;
       }
       v = p / i;
       r = p / (i * i);
     } else if (r != null && p != null) {
       if (r <= 0 || p < 0) {
-        setState(() => _status = 'Geçerli R ve P değerleri girin.');
+        setState(() => _status = AppStrings.t('calc_rp_valid'));
         return;
       }
       v = math.sqrt(p * r);
@@ -305,7 +306,7 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
       _iCtrl.text = i!.toStringAsFixed(3).replaceAll(RegExp(r'\.?0+$'), '');
       _rCtrl.text = r!.toStringAsFixed(3).replaceAll(RegExp(r'\.?0+$'), '');
       _pCtrl.text = p!.toStringAsFixed(3).replaceAll(RegExp(r'\.?0+$'), '');
-      _status = 'Hesaplandı ✓';
+      _status = AppStrings.t('calc_done');
     });
   }
 
@@ -326,14 +327,14 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Ohm Kanunu & Güç (V = I × R, P = V × I)',
+              AppStrings.t('calc_ohm_title'),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
             ),
             const SizedBox(height: 6),
             Text(
-              'Herhangi 2 alanı doldurup Hesapla’ya basın.',
+              AppStrings.t('calc_ohm_hint'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
@@ -344,7 +345,7 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
                     controller: _vCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Gerilim (V)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_voltage_v')),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -353,7 +354,7 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
                     controller: _iCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Akım (A)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_current_a')),
                   ),
                 ),
               ],
@@ -366,7 +367,7 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
                     controller: _rCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Direnç (Ω)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_resistance_ohm')),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -375,7 +376,7 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
                     controller: _pCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Güç (W)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_power_w')),
                   ),
                 ),
               ],
@@ -387,13 +388,13 @@ class _OhmPowerCalcState extends State<_OhmPowerCalc> {
                   child: FilledButton.icon(
                     onPressed: _calculate,
                     icon: const Icon(Icons.calculate_outlined, size: 18),
-                    label: const Text('Hesapla'),
+                    label: Text(AppStrings.t('calc_btn')),
                   ),
                 ),
                 const SizedBox(width: 10),
                 OutlinedButton(
                   onPressed: _clear,
-                  child: const Text('Temizle'),
+                  child: Text(AppStrings.t('clear')),
                 ),
               ],
             ),
@@ -435,18 +436,18 @@ class _ResistorSmdCalc extends StatefulWidget {
 
 class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
   static const _colors = <_BandColor>[
-    _BandColor('Siyah', Color(0xFF111827), digit: 0, multiplier: 1),
-    _BandColor('Kahve', Color(0xFF78350F), digit: 1, multiplier: 10, tol: '±1%'),
-    _BandColor('Kırmızı', Color(0xFFDC2626), digit: 2, multiplier: 100, tol: '±2%'),
-    _BandColor('Turuncu', Color(0xFFEA580C), digit: 3, multiplier: 1000),
-    _BandColor('Sarı', Color(0xFFEAB308), digit: 4, multiplier: 10000),
-    _BandColor('Yeşil', Color(0xFF16A34A), digit: 5, multiplier: 100000, tol: '±0.5%'),
-    _BandColor('Mavi', Color(0xFF2563EB), digit: 6, multiplier: 1000000, tol: '±0.25%'),
-    _BandColor('Mor', Color(0xFF7C3AED), digit: 7, multiplier: 10000000, tol: '±0.1%'),
-    _BandColor('Gri', Color(0xFF6B7280), digit: 8),
-    _BandColor('Beyaz', Color(0xFFF8FAFC), digit: 9),
-    _BandColor('Altın', Color(0xFFD4AF37), multiplier: 0.1, tol: '±5%'),
-    _BandColor('Gümüş', Color(0xFF94A3B8), multiplier: 0.01, tol: '±10%'),
+    _BandColor('bc_black', Color(0xFF111827), digit: 0, multiplier: 1),
+    _BandColor('bc_brown', Color(0xFF78350F), digit: 1, multiplier: 10, tol: '±1%'),
+    _BandColor('bc_red', Color(0xFFDC2626), digit: 2, multiplier: 100, tol: '±2%'),
+    _BandColor('bc_orange', Color(0xFFEA580C), digit: 3, multiplier: 1000),
+    _BandColor('bc_yellow', Color(0xFFEAB308), digit: 4, multiplier: 10000),
+    _BandColor('bc_green', Color(0xFF16A34A), digit: 5, multiplier: 100000, tol: '±0.5%'),
+    _BandColor('bc_blue', Color(0xFF2563EB), digit: 6, multiplier: 1000000, tol: '±0.25%'),
+    _BandColor('bc_violet', Color(0xFF7C3AED), digit: 7, multiplier: 10000000, tol: '±0.1%'),
+    _BandColor('bc_grey', Color(0xFF6B7280), digit: 8),
+    _BandColor('bc_white', Color(0xFFF8FAFC), digit: 9),
+    _BandColor('bc_gold', Color(0xFFD4AF37), multiplier: 0.1, tol: '±5%'),
+    _BandColor('bc_silver', Color(0xFF94A3B8), multiplier: 0.01, tol: '±10%'),
   ];
 
   int _b1 = 1; // Kahve
@@ -469,9 +470,9 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
 
   String _decodeSmd(String raw) {
     final code = raw.trim().toUpperCase();
-    if (code.isEmpty) return 'Örn. 472, 103, 4R7, R100, 1002';
+    if (code.isEmpty) return AppStrings.t('calc_smd_hint');
     if (code == '0' || code == '00' || code == '000' || code == '0000') {
-      return '0 Ω (Jumper direnç)';
+      return AppStrings.t('calc_smd_jumper');
     }
     if (code.contains('R')) {
       final parsed = double.tryParse(code.replaceAll('R', '.'));
@@ -487,7 +488,7 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
       final exp = int.parse(code.substring(3));
       return _formatOhms(base * math.pow(10, exp).toDouble());
     }
-    return 'Desteklenmeyen kod (3/4 haneli veya R notasyonu girin)';
+    return AppStrings.t('calc_smd_invalid');
   }
 
   @override
@@ -507,7 +508,7 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '4 Bant Direnç Renk Kodu',
+                  AppStrings.t('calc_4band_title'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -537,28 +538,28 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
                 ),
                 const SizedBox(height: 14),
                 _bandPicker(
-                  '1. Bant',
+                  AppStrings.t('calc_band1'),
                   _colors.where((c) => c.digit != null).toList(),
                   _b1,
                   (i) => setState(() => _b1 = i),
                 ),
                 const SizedBox(height: 8),
                 _bandPicker(
-                  '2. Bant',
+                  AppStrings.t('calc_band2'),
                   _colors.where((c) => c.digit != null).toList(),
                   _b2,
                   (i) => setState(() => _b2 = i),
                 ),
                 const SizedBox(height: 8),
                 _bandPicker(
-                  'Çarpan',
+                  AppStrings.t('calc_mult'),
                   _colors.where((c) => c.multiplier != null).toList(),
                   _mul,
                   (i) => setState(() => _mul = i),
                 ),
                 const SizedBox(height: 8),
                 _bandPicker(
-                  'Tolerans',
+                  AppStrings.t('calc_tol'),
                   _colors.where((c) => c.tol != null).toList(),
                   _tol,
                   (i) => setState(() => _tol = i),
@@ -566,7 +567,7 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
                 const SizedBox(height: 14),
                 _resultBox(
                   context,
-                  primaryLabel: 'Direnç Değeri',
+                  primaryLabel: AppStrings.t('calc_res_val'),
                   primaryValue: '${_formatOhms(value)}  $tol',
                   color: AppTheme.successGreen,
                 ),
@@ -582,7 +583,7 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'SMD Direnç Kod Çözücü',
+                  AppStrings.t('calc_smd_title'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -592,15 +593,15 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
                   controller: _smdCtrl,
                   textCapitalization: TextCapitalization.characters,
                   onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(
-                    labelText: 'SMD Kodu',
+                  decoration: InputDecoration(
+                    labelText: AppStrings.t('calc_smd_code'),
                     hintText: '472, 103, 4R7, R100, 1002',
                   ),
                 ),
                 const SizedBox(height: 12),
                 _resultBox(
                   context,
-                  primaryLabel: 'Çözümlenen Değer',
+                  primaryLabel: AppStrings.t('calc_decoded_val'),
                   primaryValue: _decodeSmd(_smdCtrl.text),
                   color: AppTheme.accentCyan,
                 ),
@@ -653,7 +654,7 @@ class _ResistorSmdCalcState extends State<_ResistorSmdCalc> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(c.name, style: const TextStyle(fontSize: 13)),
+                    Text(AppStrings.t(c.name), style: const TextStyle(fontSize: 13)),
                   ],
                 ),
               );
@@ -714,10 +715,10 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
             ? AppTheme.safetyAmber
             : AppTheme.dangerRed;
     final statusText = dropPct <= 3
-        ? 'Uygun (≤ %3 aydınlatma & güç)'
+        ? AppStrings.t('calc_vdrop_ok')
         : dropPct <= 5
-            ? 'Sınırda (%3–%5 arası, güç devresi kabul edilebilir)'
-            : 'Yüksek! Bir üst kablo kesiti seçin (> %5)';
+            ? AppStrings.t('calc_vdrop_warn')
+            : AppStrings.t('calc_vdrop_high');
 
     return Card(
       child: Padding(
@@ -726,7 +727,7 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Kablo Gerilim Düşümü',
+              AppStrings.t('calc_vdrop_title'),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -736,9 +737,9 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
               children: [
                 Expanded(
                   child: SegmentedButton<bool>(
-                    segments: const [
-                      ButtonSegment(value: true, label: Text('3 Faz')),
-                      ButtonSegment(value: false, label: Text('1 Faz')),
+                    segments: [
+                      ButtonSegment(value: true, label: Text(AppStrings.t('calc_3ph'))),
+                      ButtonSegment(value: false, label: Text(AppStrings.t('calc_1ph'))),
                     ],
                     selected: {_threePhase},
                     onSelectionChanged: (s) {
@@ -768,7 +769,7 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
                     controller: _ampCtrl,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Akım (A)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_current_a')),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
@@ -779,7 +780,7 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
                     decoration:
-                        const InputDecoration(labelText: 'Mesafe (m)'),
+                        InputDecoration(labelText: AppStrings.t('calc_len_m')),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
@@ -794,7 +795,7 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
                     decoration:
-                        const InputDecoration(labelText: 'Gerilim (V)'),
+                        InputDecoration(labelText: AppStrings.t('calc_voltage_v')),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
@@ -802,7 +803,7 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
                 Expanded(
                   child: DropdownButtonFormField<double>(
                     initialValue: _section,
-                    decoration: const InputDecoration(labelText: 'Kesit (mm²)'),
+                    decoration: InputDecoration(labelText: AppStrings.t('calc_section')),
                     items: _sections
                         .map(
                           (s) => DropdownMenuItem(
@@ -821,7 +822,7 @@ class _VoltageDropCalcState extends State<_VoltageDropCalc> {
             const SizedBox(height: 16),
             _resultBox(
               context,
-              primaryLabel: 'Gerilim Düşümü',
+              primaryLabel: AppStrings.t('calc_vdrop_chip'),
               primaryValue:
                   '${dropV.toStringAsFixed(2)} V  (%${dropPct.toStringAsFixed(2)})',
               color: statusColor,

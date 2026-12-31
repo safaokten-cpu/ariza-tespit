@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/troubleshooting_case.dart';
 import '../theme/app_theme.dart';
 
@@ -37,7 +38,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
 
   Future<void> _initTts() async {
     try {
-      await _tts.setLanguage('tr-TR');
+      await _tts.setLanguage(AppStrings.current.ttsCode);
       await _tts.setSpeechRate(0.46);
       await _tts.setPitch(1.0);
       _tts.setStartHandler(() {
@@ -70,12 +71,12 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
     if (_steps.isEmpty) return;
     final step = _steps[_index];
     final buf = StringBuffer()
-      ..write('Adım ${_index + 1}. ${step.title}. ${step.instruction}.');
+      ..write('${AppStrings.t('tts_step_prefix', {'n': _index + 1})} ${step.title}. ${step.instruction}.');
     if (step.expectedValue.isNotEmpty) {
-      buf.write(' Beklenen değer: ${step.expectedValue}.');
+      buf.write(' ${AppStrings.t('tts_expected_prefix')} ${step.expectedValue}.');
     }
     if (step.warning != null && step.warning!.isNotEmpty) {
-      buf.write(' Dikkat: ${step.warning}.');
+      buf.write(' ${AppStrings.t('tts_warning_prefix')} ${step.warning}.');
     }
     try {
       await _tts.stop();
@@ -83,11 +84,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Cihazda Türkçe sesli okuma motoru bulunamadı.',
-            ),
-          ),
+          SnackBar(content: Text(AppStrings.t('tts_missing'))),
         );
       }
     }
@@ -119,7 +116,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
       await _stopSpeaking();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tüm kontrol adımları tamamlandı!')),
+        SnackBar(content: Text(AppStrings.t('all_steps_done'))),
       );
       Navigator.of(context).pop();
     }
@@ -139,8 +136,8 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
       SnackBar(
         content: Text(
           updated[_index].foundIssue
-              ? 'Bu adımda sorun işaretlendi.'
-              : 'Sorun işareti kaldırıldı.',
+              ? AppStrings.t('issue_marked_msg')
+              : AppStrings.t('issue_unmarked_msg'),
         ),
       ),
     );
@@ -153,8 +150,8 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
 
     if (_steps.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Eller Serbest Mod')),
-        body: const Center(child: Text('Gösterilecek adım yok.')),
+        appBar: AppBar(title: Text(AppStrings.t('hands_free_title'))),
+        body: Center(child: Text(AppStrings.t('no_steps'))),
       );
     }
 
@@ -163,7 +160,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Eller Serbest (Sesli)'),
+        title: Text(AppStrings.t('hands_free_voice_title')),
         actions: [
           IconButton(
             onPressed: () {
@@ -173,7 +170,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
             icon: Icon(
               _autoRead ? Icons.volume_up_rounded : Icons.volume_off_rounded,
             ),
-            tooltip: _autoRead ? 'Otomatik okuma açık' : 'Otomatik okuma kapalı',
+            tooltip: _autoRead ? AppStrings.t('auto_read_on') : AppStrings.t('auto_read_off'),
           ),
         ],
       ),
@@ -186,7 +183,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
               Row(
                 children: [
                   Text(
-                    'Adım ${_index + 1} / ${_steps.length}',
+                    AppStrings.t('step_x_of_y', {'i': _index + 1, 't': _steps.length}),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                       color: scheme.primary,
@@ -194,7 +191,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
                   ),
                   const Spacer(),
                   Text(
-                    '$doneCount tamamlandı',
+                    AppStrings.t('n_done', {'n': doneCount}),
                     style: const TextStyle(
                       color: AppTheme.successGreen,
                       fontWeight: FontWeight.w700,
@@ -247,9 +244,9 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'BEKLENEN DEĞER',
-                                style: TextStyle(
+                              Text(
+                                AppStrings.t('expected_value_upper'),
+                                style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,
                                   color: AppTheme.accentCyan,
@@ -310,7 +307,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
                     child: OutlinedButton.icon(
                       onPressed: _index > 0 ? () => _goTo(_index - 1) : null,
                       icon: const Icon(Icons.arrow_back_rounded),
-                      label: const Text('Önceki'),
+                      label: Text(AppStrings.t('prev_btn')),
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size.fromHeight(50),
                       ),
@@ -325,7 +322,7 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
                             ? Icons.stop_rounded
                             : Icons.record_voice_over_rounded,
                       ),
-                      label: Text(_speaking ? 'Sustur' : 'Tekrar Oku'),
+                      label: Text(_speaking ? AppStrings.t('stop_speaking') : AppStrings.t('repeat_read')),
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size.fromHeight(50),
                       ),
@@ -343,8 +340,8 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
                 ),
                 label: Text(
                   step.foundIssue
-                      ? 'Sorun Bu Adımda İşaretli'
-                      : 'Sorun Burada İşaretle',
+                      ? AppStrings.t('issue_flagged_here')
+                      : AppStrings.t('flag_issue_here'),
                 ),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(50),
@@ -358,8 +355,8 @@ class _HandsFreeScreenState extends State<HandsFreeScreen> {
                 icon: const Icon(Icons.check_circle_rounded, size: 24),
                 label: Text(
                   _index < _steps.length - 1
-                      ? 'Tamam ve Sonraki Adım'
-                      : 'Tamam ve Bitir',
+                      ? AppStrings.t('done_and_next')
+                      : AppStrings.t('done_and_finish'),
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
