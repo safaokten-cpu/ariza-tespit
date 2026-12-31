@@ -1,0 +1,3636 @@
+{
+  "app": "ariza_tespit",
+  "schemaVersion": 1,
+  "lang": "fr",
+  "packType": "all_installed",
+  "guides": [
+    {
+      "code": "MTR-01",
+      "category": "motor_drive",
+      "title": "Moteur asynchrone triphasé (étoile/triangle) ne démarre pas",
+      "summary": "Le moteur ne tourne pas au démarrage, contacteurs muets ou bourdonnement.",
+      "symptoms": [
+        "ne démarre pas",
+        "contacteur muet",
+        "bobine A1 A2",
+        "bourdonne"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Multimètre",
+        "Pince ampèremétrique",
+        "Tournevis isolé"
+      ],
+      "safetyWarning": "Armoire 400V AC : coupez et consignez (LOTO) avant toute intervention.",
+      "steps": [
+        {
+          "title": "Mesurer tension triphasée",
+          "instruction": "L1-L2, L2-L3, L1-L3 AC en sortie disjoncteur.",
+          "expectedValue": "380-415V AC équilibré",
+          "warning": "Une phase manquante brûle le bobinage."
+        },
+        {
+          "title": "Fusible commande & arrêt urgence",
+          "instruction": "Vérifier fusible, AU et contact NF (95-96) du thermique.",
+          "expectedValue": "Tension sur A1/A2"
+        },
+        {
+          "title": "Tester contacteurs & tempo",
+          "instruction": "Bobines et basculement étoile/triangle.",
+          "expectedValue": "Fermeture franche"
+        },
+        {
+          "title": "Tester bobinages moteur",
+          "instruction": "Hors tension : U-V-W et isolement.",
+          "expectedValue": "Ohms équilibrés, MΩ élevés"
+        }
+      ],
+      "causesAndFixes": [
+        "Fusible/AU ouvert -> Réarmer/remplacer.",
+        "Phase manquante -> Vérifier borne ou fusible.",
+        "Bobine/tempo HS -> Remplacer."
+      ],
+      "tags": [
+        "moteur",
+        "triphasé",
+        "étoile triangle",
+        "contacteur"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "MTR-02",
+      "category": "motor_drive",
+      "title": "Moteur triphasé surintensité / déclenchement thermique",
+      "summary": "Courant excessif et déclenchement du relais thermique.",
+      "symptoms": [
+        "surintensité",
+        "thermique déclenche",
+        "carter chaud"
+      ],
+      "severity": "critical",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Pince",
+        "Thermomètre IR",
+        "Mégohmmètre",
+        "Multimètre"
+      ],
+      "safetyWarning": "Consignez avant de toucher l'arbre ou le ventilateur.",
+      "steps": [
+        {
+          "title": "Mesurer courants de phase",
+          "instruction": "L1, L2, L3 en charge.",
+          "expectedValue": "<= FLA nominal"
+        },
+        {
+          "title": "Mécanique & roulements",
+          "instruction": "Tourner à la main hors tension.",
+          "expectedValue": "Libre sans bruit"
+        },
+        {
+          "title": "Plaque à bornes",
+          "instruction": "Couplage étoile/triangle conforme.",
+          "expectedValue": "Tension correcte"
+        },
+        {
+          "title": "Isolement",
+          "instruction": "Mégohmmètre phase-terre (variateur débranché).",
+          "expectedValue": "MΩ élevés"
+        }
+      ],
+      "causesAndFixes": [
+        "Blocage/roulement -> Dégripper ou remplacer.",
+        "Déséquilibre phase -> Corriger réseau.",
+        "Ventilateur bloqué -> Nettoyer."
+      ],
+      "tags": [
+        "moteur",
+        "surintensité",
+        "thermique",
+        "roulement"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "MTR-03",
+      "category": "motor_drive",
+      "title": "Contacteur ne colle pas, retombe ou vibre",
+      "summary": "Bobine silencieuse, bruyante ou maintien instable.",
+      "symptoms": [
+        "contacteur vibre",
+        "bobine bruit",
+        "contacts brûlés"
+      ],
+      "severity": "medium",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Multimètre",
+        "Tournevis isolé",
+        "Nettoyant contact"
+      ],
+      "safetyWarning": "Vérifier tension bobine (24V DC, 24V AC, 230V AC).",
+      "steps": [
+        {
+          "title": "Tension bobine en charge",
+          "instruction": "Mesurer A1-A2 au démarrage.",
+          "expectedValue": "85-110% nominal"
+        },
+        {
+          "title": "Résistance bobine",
+          "instruction": "Hors tension A1-A2.",
+          "expectedValue": "Valeur finie"
+        },
+        {
+          "title": "Bague de déphasage & face",
+          "instruction": "Poussière, rouille ou fissure.",
+          "expectedValue": "Surface propre"
+        },
+        {
+          "title": "Contacts de puissance",
+          "instruction": "Piqûres ou bornes desserrées.",
+          "expectedValue": "Serrés et lisses"
+        }
+      ],
+      "causesAndFixes": [
+        "Tension commande basse -> Transfo/câbles.",
+        "Circuit magnétique sale -> Nettoyer/changer.",
+        "Auto-maintien ouvert -> Remplacer auxiliaire."
+      ],
+      "tags": [
+        "contacteur",
+        "bobine",
+        "vibration",
+        "a1 a2"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "MTR-04",
+      "category": "motor_drive",
+      "title": "Variateur / VFD surintensité (OC) ou surtension (OV)",
+      "summary": "Déclenchement OC à l'accélération ou OV au freinage.",
+      "symptoms": [
+        "défaut OC",
+        "défaut OV bus DC",
+        "déclenche en rampe"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimètre",
+        "Pince",
+        "Mégohmmètre"
+      ],
+      "safetyWarning": "Attendre 5-10 min après coupure pour décharger le bus DC (<50V).",
+      "steps": [
+        {
+          "title": "Code & instant du défaut",
+          "instruction": "Démarrage, régime ou arrêt ?",
+          "expectedValue": "Phase ciblée"
+        },
+        {
+          "title": "Temps de rampe",
+          "instruction": "Adapter à l'inertie de charge.",
+          "expectedValue": "Rampe plus longue"
+        },
+        {
+          "title": "Câble et moteur",
+          "instruction": "Débrancher le VFD avant test Mégohmmètre.",
+          "expectedValue": "Isolement élevé",
+          "warning": "Ne jamais tester le VFD au mégohmmètre."
+        },
+        {
+          "title": "Résistance de freinage",
+          "instruction": "Mesurer ohms et hacheur.",
+          "expectedValue": "Conforme plaque"
+        }
+      ],
+      "causesAndFixes": [
+        "Rampe trop courte -> Allonger ou freiner.",
+        "Défaut terre -> Réparer câble/moteur.",
+        "Surtension réseau -> Self ligne."
+      ],
+      "tags": [
+        "vfd",
+        "variateur",
+        "oc",
+        "ov",
+        "surintensité"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TSE-01",
+      "category": "wiring_panel",
+      "title": "Différentiel DDR 30mA déclenche",
+      "summary": "Déclenchement immédiat ou intempestif sous charge.",
+      "symptoms": [
+        "DDR saute",
+        "fuite terre",
+        "30mA",
+        "ne réarme pas"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_220",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Pince de fuite",
+        "Mégohmmètre",
+        "Multimètre"
+      ],
+      "safetyWarning": "Ne jamais shunter un différentiel.",
+      "steps": [
+        {
+          "title": "Isoler départs",
+          "instruction": "Couper tous les disjoncteurs et réarmer.",
+          "expectedValue": "Si tient, défaut en aval"
+        },
+        {
+          "title": "Remettre un à un",
+          "instruction": "Trouver le circuit fautif.",
+          "expectedValue": "Rameau isolé"
+        },
+        {
+          "title": "Continuité N-PE",
+          "instruction": "Hors tension vérifier N-PE.",
+          "expectedValue": "Ouvert (MΩ)"
+        },
+        {
+          "title": "Courant de fuite",
+          "instruction": "Pincer L+N ensemble.",
+          "expectedValue": "<15mA"
+        }
+      ],
+      "causesAndFixes": [
+        "Appareil humide -> Sécher/remplacer.",
+        "Pont N-PE -> Séparer barres.",
+        "Fuites EMI -> Répartir charges."
+      ],
+      "tags": [
+        "ddr",
+        "rcd",
+        "différentiel",
+        "30ma",
+        "fuite"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TSE-02",
+      "category": "wiring_panel",
+      "title": "Disjoncteur (MCB) déclenche aussitôt ou en charge",
+      "summary": "Court-circuit immédiat ou surcharge lente.",
+      "symptoms": [
+        "saute aussitôt",
+        "chaud",
+        "surcharge",
+        "étincelles"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_220",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Pince",
+        "Multimètre",
+        "Thermomètre IR"
+      ],
+      "safetyWarning": "Ne pas réarmer en boucle un court-circuit.",
+      "steps": [
+        {
+          "title": "Comparer courant & calibre",
+          "instruction": "Ampères en marche.",
+          "expectedValue": "< In nominal"
+        },
+        {
+          "title": "Court-circuit L-N/L-PE",
+          "instruction": "Hors tension.",
+          "expectedValue": "Pas de 0Ω"
+        },
+        {
+          "title": "Bornes thermiques",
+          "instruction": "Coloration ou desserrage.",
+          "expectedValue": "Froid et serré"
+        }
+      ],
+      "causesAndFixes": [
+        "Appareil en court -> Débrancher.",
+        "Borne desserrée -> Recouper/resserrer.",
+        "Surcharge -> Répartir."
+      ],
+      "tags": [
+        "disjoncteur",
+        "mcb",
+        "court-circuit",
+        "surcharge"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TSE-03",
+      "category": "wiring_panel",
+      "title": "Rupture neutre / surtension & scintillement",
+      "summary": "Neutre flottant créant de fortes variations de tension.",
+      "symptoms": [
+        "lumières varient",
+        ">260V",
+        "odeur brûlé"
+      ],
+      "severity": "critical",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Multimètre RMS",
+        "Pince",
+        "IR"
+      ],
+      "safetyWarning": "Risque 400V sur appareils 230V ! Couper le général.",
+      "steps": [
+        {
+          "title": "Mesurer phase-neutre",
+          "instruction": "L1-N, L2-N, L3-N.",
+          "expectedValue": "220-240V AC",
+          "warning": "Asymétrie = neutre coupé."
+        },
+        {
+          "title": "Barre neutre",
+          "instruction": "Hors tension serrage/brûlure.",
+          "expectedValue": "Continuité sûre"
+        },
+        {
+          "title": "Amont",
+          "instruction": "Neutre jusqu'au compteur/transfo.",
+          "expectedValue": "N-PE nul"
+        }
+      ],
+      "causesAndFixes": [
+        "Borne N brûlée -> Remplacer/serrer.",
+        "Défaut amont -> Contacter réseau."
+      ],
+      "tags": [
+        "neutre coupé",
+        "surtension",
+        "scintillement"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PWR-01",
+      "category": "power_supply",
+      "title": "SMPS / alimentation sans sortie (0V)",
+      "summary": "Aucune tension continue en sortie.",
+      "symptoms": [
+        "0V sortie",
+        "LED éteinte",
+        "morte"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Multimètre",
+        "Transfo isolement",
+        "ESR-mètre"
+      ],
+      "safetyWarning": "Condensateurs primaires >300V DC : décharger avant mesure.",
+      "steps": [
+        {
+          "title": "Entrée AC & fusible",
+          "instruction": "AC, fusible et varistor.",
+          "expectedValue": "AC nominal, fusible OK"
+        },
+        {
+          "title": "Redresseur & condensateur",
+          "instruction": "DC sur gros condo.",
+          "expectedValue": "~320V DC",
+          "warning": "Danger haute tension."
+        },
+        {
+          "title": "Court-circuit sortie",
+          "instruction": "Hors tension vers GND.",
+          "expectedValue": "Pas de court"
+        },
+        {
+          "title": "Résistance/IC PWM",
+          "instruction": "Trace brûlée ou gonflé.",
+          "expectedValue": "Visuel sain"
+        }
+      ],
+      "causesAndFixes": [
+        "Fusible/MOSFET -> Tester MOSFET.",
+        "Diode Schottky -> Remplacer.",
+        "IC PWM -> Réparer/changer."
+      ],
+      "tags": [
+        "smps",
+        "alimentation",
+        "0v",
+        "fusible",
+        "pwm"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PWR-02",
+      "category": "power_supply",
+      "title": "SMPS siffle / tension oscille (redémarrages)",
+      "summary": "Bruit et chute de tension en charge.",
+      "symptoms": [
+        "sifflement",
+        "pulsation",
+        "reboot",
+        "condo gonflé"
+      ],
+      "severity": "medium",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Multimètre",
+        "ESR-mètre",
+        "Oscilloscope"
+      ],
+      "safetyWarning": "Prudence côté primaire sous tension.",
+      "steps": [
+        {
+          "title": "Sortie en charge",
+          "instruction": "DC et ondulation.",
+          "expectedValue": "Tension stable"
+        },
+        {
+          "title": "Condensateurs",
+          "instruction": "Sommet bombé ou ESR élevé.",
+          "expectedValue": "Plats, bas ESR"
+        },
+        {
+          "title": "Optocoupleur & TL431",
+          "instruction": "Stabilité boucle.",
+          "expectedValue": "Pas de hiccup"
+        }
+      ],
+      "causesAndFixes": [
+        "Condos secs -> Low-ESR 105°C.",
+        "Surcharge -> Alléger.",
+        "TL431/opto HS -> Remplacer."
+      ],
+      "tags": [
+        "smps",
+        "sifflement",
+        "condensateur",
+        "esr"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PCB-01",
+      "category": "pcb_electronics",
+      "title": "Court-circuit rail d'alimentation PCB",
+      "summary": "Rail à la masse mettant en sécurité.",
+      "symptoms": [
+        "0Ω GND",
+        "0V",
+        "IC chaud"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimètre",
+        "Alim labo",
+        "Caméra thermique / IPA"
+      ],
+      "safetyWarning": "Limiter injection sous la tension nominale (ex. 1V, 1A).",
+      "steps": [
+        {
+          "title": "Résistance GND",
+          "instruction": "Identifier le rail.",
+          "expectedValue": "Haute Ω sain"
+        },
+        {
+          "title": "Visuel/diodes",
+          "instruction": "MLCC, TVS ou pont soudure.",
+          "expectedValue": "Pas de brûlure"
+        },
+        {
+          "title": "Injection & thermique",
+          "instruction": "Trouver point chaud.",
+          "expectedValue": "Composant chauffe"
+        },
+        {
+          "title": "Vérifier après dépose",
+          "instruction": "Mesurer avant mise sous tension.",
+          "expectedValue": "Court levé"
+        }
+      ],
+      "causesAndFixes": [
+        "MLCC/tantale -> Remplacer.",
+        "MOSFET/TVS -> Changer.",
+        "Pont soudure -> Nettoyer."
+      ],
+      "tags": [
+        "pcb",
+        "court-circuit",
+        "mlcc",
+        "mosfet",
+        "tvs"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PCB-02",
+      "category": "pcb_electronics",
+      "title": "Soudure sèche / piste fissurée / faux contact",
+      "summary": "Fonctionne par intermittence au tapotement.",
+      "symptoms": [
+        "intermittent",
+        "fissure pad",
+        "écran instable"
+      ],
+      "severity": "low",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Loupe",
+        "Multimètre",
+        "Fer & flux"
+      ],
+      "safetyWarning": "Couper courant et décharger condensateurs.",
+      "steps": [
+        {
+          "title": "Inspecter zones chaudes",
+          "instruction": "Connecteurs, relais, bobines.",
+          "expectedValue": "Soudures brillantes"
+        },
+        {
+          "title": "Tapotement isolé",
+          "instruction": "Localiser zone.",
+          "expectedValue": "Zone isolée"
+        },
+        {
+          "title": "Refondre & ponter",
+          "instruction": "Flux + fil volant si fissure.",
+          "expectedValue": "0Ω stable"
+        }
+      ],
+      "causesAndFixes": [
+        "Broches fissurées -> Refondre.",
+        "Piste coupée -> Ponter."
+      ],
+      "tags": [
+        "pcb",
+        "soudure sèche",
+        "intermittent",
+        "piste"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "APP-01",
+      "category": "appliance_hvac",
+      "title": "Capteur NTC défaut (ouvert / court-circuit)",
+      "summary": "Erreur sonde sur clim ou électroménager.",
+      "symptoms": [
+        "code erreur sonde",
+        "temp fausse",
+        "compresseur bloqué"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 10,
+      "tools": [
+        "Multimètre Ω",
+        "Thermomètre",
+        "Sèche-cheveux"
+      ],
+      "safetyWarning": "Couper alimentation avant accès carte.",
+      "steps": [
+        {
+          "title": "Résistance ambiante",
+          "instruction": "Comparer ~25°C (5k/10k/50kΩ).",
+          "expectedValue": "±5%"
+        },
+        {
+          "title": "Test chauffe",
+          "instruction": "Ohms doivent baisser.",
+          "expectedValue": "Variation douce"
+        },
+        {
+          "title": "Connecteur & câble",
+          "instruction": "Humidité ou oxydation.",
+          "expectedValue": "Propre et serré"
+        }
+      ],
+      "causesAndFixes": [
+        "NTC HS -> Remplacer même valeur.",
+        "Connecteur oxydé -> Nettoyer/étancher.",
+        "Résistance carte -> Vérifier."
+      ],
+      "tags": [
+        "ntc",
+        "température",
+        "clim",
+        "ouvert",
+        "court"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "AUT-01",
+      "category": "automation_sensor",
+      "title": "Perte communication RS485 / Modbus",
+      "summary": "API/IHM ne lit plus les esclaves.",
+      "symptoms": [
+        "timeout Modbus",
+        "CRC",
+        "esclave offline"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Multimètre",
+        "USB-RS485",
+        "Oscilloscope"
+      ],
+      "safetyWarning": "Vérifier polarité A+/B- et masse commune.",
+      "steps": [
+        {
+          "title": "Câblage A/B",
+          "instruction": "Chaîne sans étoile.",
+          "expectedValue": "Polarité identique"
+        },
+        {
+          "title": "Terminaisons",
+          "instruction": "Hors tension A-B.",
+          "expectedValue": "~60Ω (2×120Ω)"
+        },
+        {
+          "title": "Paramètres série",
+          "instruction": "Baud, parité, ID unique.",
+          "expectedValue": "Sans doublon"
+        },
+        {
+          "title": "Blindage",
+          "instruction": "Terre d'un seul côté.",
+          "expectedValue": "Faible bruit"
+        }
+      ],
+      "causesAndFixes": [
+        "A/B inversés -> Corriger.",
+        "120Ω mal placé -> Aux 2 bouts.",
+        "ID doublon -> Reconfigurer."
+      ],
+      "tags": [
+        "rs485",
+        "modbus",
+        "timeout",
+        "crc",
+        "api"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "AUT-02",
+      "category": "automation_sensor",
+      "title": "Entrée API / signal capteur 24V absent",
+      "summary": "Capteur s'allume mais l'API reste à 0.",
+      "symptoms": [
+        "LED API éteinte",
+        "capteur actif",
+        "arrêt"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Multimètre DC",
+        "Fil test"
+      ],
+      "safetyWarning": "Ne jamais forcer définitivement une sécurité.",
+      "steps": [
+        {
+          "title": "Mesurer 24V DC",
+          "instruction": "Sur connecteur capteur.",
+          "expectedValue": "21-26V DC"
+        },
+        {
+          "title": "Mesurer sortie",
+          "instruction": "Vers 0V (PNP) ou +24V (NPN).",
+          "expectedValue": "Bascule nette 24V"
+        },
+        {
+          "title": "Type PNP/NPN",
+          "instruction": "Adapter au commun carte.",
+          "expectedValue": "Compatible"
+        }
+      ],
+      "causesAndFixes": [
+        "Câble cassé -> Changer.",
+        "Mauvais type -> Relais interface.",
+        "Opto API HS -> Entrée libre."
+      ],
+      "tags": [
+        "api",
+        "plc",
+        "24v",
+        "pnp",
+        "npn"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "HV-01",
+      "category": "wiring_panel",
+      "title": "Contournement / arc isolateur ligne HT",
+      "summary": "Amorçage surface par pollution, humidité ou fissure.",
+      "symptoms": [
+        "bruit couronne",
+        "déclenchement distance",
+        "traces arc"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Jumelles/IR",
+        "Caméra UV",
+        "SCADA"
+      ],
+      "safetyWarning": "Ne jamais approcher une ligne HT sous tension. Double mise à terre et LOTO.",
+      "steps": [
+        {
+          "title": "Analyse relais",
+          "instruction": "Phase, impédance, km.",
+          "expectedValue": "Zone ciblée"
+        },
+        {
+          "title": "Météo & pollution",
+          "instruction": "Brouillard, sel, poussière.",
+          "expectedValue": "Humidité critique"
+        },
+        {
+          "title": "Scan UV/IR",
+          "instruction": "À distance de sécurité.",
+          "expectedValue": "Sans point chaud"
+        },
+        {
+          "title": "Nettoyer/remplacer hors tension",
+          "instruction": "Remplacer disques cassés.",
+          "expectedValue": "Isolement normal",
+          "warning": "Mise à terre obligatoire."
+        }
+      ],
+      "causesAndFixes": [
+        "Pollution -> Lavage/RTV.",
+        "Disque cassé -> Remplacer.",
+        "Pince lâche -> Resserrer."
+      ],
+      "tags": [
+        "ht",
+        "haute tension",
+        "flashover",
+        "isolateur",
+        "couronne"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "SWY-01",
+      "category": "wiring_panel",
+      "title": "Poste HT : basse pression disjoncteur SF6",
+      "summary": "Alarme 1 ou blocage 2 par fuite ou froid.",
+      "symptoms": [
+        "alarme SF6",
+        "verrouillage",
+        "manomètre rouge"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Détecteur SF6",
+        "Manomètre",
+        "Clé couple",
+        "EPI"
+      ],
+      "safetyWarning": "SF6 chasse l'oxygène ; gaz décomposé toxique.",
+      "steps": [
+        {
+          "title": "Courbe temp/pression",
+          "instruction": "Référence 20°C.",
+          "expectedValue": "Froid vs fuite"
+        },
+        {
+          "title": "Stade SCADA",
+          "instruction": "Alarme ou lockout ?",
+          "expectedValue": "Respecter blocage"
+        },
+        {
+          "title": "Recherche fuite",
+          "instruction": "Brides, vannes, densimètre.",
+          "expectedValue": "Aucun ppm"
+        },
+        {
+          "title": "Appoint certifié",
+          "instruction": "Réparer et remplir SF6.",
+          "expectedValue": "Pression nominale",
+          "warning": "Ne pas inhaler."
+        }
+      ],
+      "causesAndFixes": [
+        "Froid -> Vérifier courbe.",
+        "Joint/vanne -> Remplacer.",
+        "Densimètre HS -> Changer."
+      ],
+      "tags": [
+        "poste",
+        "sf6",
+        "disjoncteur",
+        "basse pression"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "SWY-02",
+      "category": "wiring_panel",
+      "title": "Sectionneur / mise à la terre bloqué",
+      "summary": "Blocage verrouillage, mécanique ou moteur.",
+      "symptoms": [
+        "aucun mouvement",
+        "mi-ouvert",
+        "fusible moteur"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Caméra IR",
+        "Multimètre",
+        "Manivelle",
+        "Schéma"
+      ],
+      "safetyWarning": "Jamais en charge. Ne pas shunter les verrouillages.",
+      "steps": [
+        {
+          "title": "Chaîne verrouillage",
+          "instruction": "Disjoncteur ouvert & auxiliaires.",
+          "expectedValue": "Tension bobine"
+        },
+        {
+          "title": "Fusibles & fins de course",
+          "instruction": "Mesurer.",
+          "expectedValue": "Changement net"
+        },
+        {
+          "title": "Mécanique & lames",
+          "instruction": "Hors tension : rouille, glace.",
+          "expectedValue": "Alignement parfait"
+        },
+        {
+          "title": "Contrôle thermique",
+          "instruction": "Après manœuvre.",
+          "expectedValue": "Temp équilibrée"
+        }
+      ],
+      "causesAndFixes": [
+        "Contact oxydé -> Nettoyer/changer.",
+        "Engrenage dur -> Graisser.",
+        "Fin course décalé -> Régler."
+      ],
+      "tags": [
+        "poste",
+        "sectionneur",
+        "mise à terre",
+        "verrouillage"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TRF-01",
+      "category": "wiring_panel",
+      "title": "Transformateur : alarme ou déclenchement Buchholz",
+      "summary": "Gaz ou surpression huile dans la cuve.",
+      "symptoms": [
+        "alarme Buchholz",
+        "trip Buchholz",
+        "bulles"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Seringue gaz",
+        "Kit DGA",
+        "Multimètre",
+        "Mégohmmètre"
+      ],
+      "safetyWarning": "NE JAMAIS réenclencher après un TRIP Buchholz sans DGA et essais.",
+      "steps": [
+        {
+          "title": "Alarme vs trip",
+          "instruction": "Drapeau et SCADA.",
+          "expectedValue": "Hors service sur trip"
+        },
+        {
+          "title": "Couleur & DGA",
+          "instruction": "Air vs gaz d'arc.",
+          "expectedValue": "Clair=air; sombre=défaut"
+        },
+        {
+          "title": "Niveau huile & froid",
+          "instruction": "Conservateur, OTI/WTI, ventilateurs.",
+          "expectedValue": "Niveau normal"
+        },
+        {
+          "title": "Isolement/TTR",
+          "instruction": "Hors tension.",
+          "expectedValue": "Équilibré",
+          "warning": "Pas de flamme."
+        }
+      ],
+      "causesAndFixes": [
+        "Air après travaux -> Purger.",
+        "Arc interne -> Expertise DGA.",
+        "Fuite huile -> Réparer/remplir."
+      ],
+      "tags": [
+        "transformateur",
+        "buchholz",
+        "dga",
+        "gaz"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TRF-02",
+      "category": "wiring_panel",
+      "title": "Transformateur haute temp huile/enroulement (OTI/WTI)",
+      "summary": "Surchauffe par charge, ventilateurs ou radiateurs sales.",
+      "symptoms": [
+        "alarme OTI/WTI",
+        "ventilateur arrêté",
+        "radiateurs sales"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Caméra IR",
+        "Pince",
+        "Multimètre"
+      ],
+      "safetyWarning": "Éloignez-vous des ventilateurs et tuyaux chauds.",
+      "steps": [
+        {
+          "title": "Charge & courants",
+          "instruction": "kVA/A vs plaque.",
+          "expectedValue": "Dans limites"
+        },
+        {
+          "title": "Ventilateurs & pompes",
+          "instruction": "Sens, étages, ampères.",
+          "expectedValue": "Flujo correct"
+        },
+        {
+          "title": "Radiateurs & vannes",
+          "instruction": "Vannes ouvertes, ailettes.",
+          "expectedValue": "Haut chaud, bas frais"
+        },
+        {
+          "title": "Recouper OTI/WTI",
+          "instruction": "Comparer IR.",
+          "expectedValue": "Cohérent"
+        }
+      ],
+      "causesAndFixes": [
+        "Contacteur HS -> Isoler.",
+        "Ailettes sales -> Laver hors tension.",
+        "Défaut interne -> DGA."
+      ],
+      "tags": [
+        "transformateur",
+        "oti",
+        "wti",
+        "radiateur"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "MV-01",
+      "category": "wiring_panel",
+      "title": "Cellule MT : décharge partielle / couronne / chauffe",
+      "summary": "DP sur extrémités, barres ou TC (6-36 kV).",
+      "symptoms": [
+        "odeur ozone",
+        "TEV/US élevé",
+        "porte chaude"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Détecteur TEV/US",
+        "Caméra IR",
+        "Hygromètre"
+      ],
+      "safetyWarning": "Ne jamais ouvrir une cellule MT sous tension. EPI arc.",
+      "steps": [
+        {
+          "title": "Humidité & chauffage",
+          "instruction": "Condensation, résistances.",
+          "expectedValue": "<60% HR"
+        },
+        {
+          "title": "Scan TEV/US",
+          "instruction": "Portes fermées.",
+          "expectedValue": "Pas de pic"
+        },
+        {
+          "title": "Fenêtre IR",
+          "instruction": "ΔT entre phases.",
+          "expectedValue": "Faible ΔT"
+        },
+        {
+          "title": "Nettoyage hors tension",
+          "instruction": "Poussière et serrage.",
+          "expectedValue": "Propre et sec"
+        }
+      ],
+      "causesAndFixes": [
+        "Humidité + poussière -> Sécher/nettoyer.",
+        "Extrémité défectueuse -> Refaire.",
+        "Barre lâche -> Resserrer."
+      ],
+      "tags": [
+        "mt",
+        "moyenne tension",
+        "décharge partielle",
+        "ozone"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "MV-02",
+      "category": "wiring_panel",
+      "title": "Relais MT surintensité (50/51) ou terre (50N/51N)",
+      "summary": "Déclenchement départ par défaut ou réglage.",
+      "symptoms": [
+        "LED 50/51 ou 50N/51N",
+        "départ mort",
+        "fort courant"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "Logiciel relais",
+        "Mégohmmètre 5kV",
+        "Localisateur"
+      ],
+      "safetyWarning": "Ne pas réenclencher sans cause identifiée.",
+      "steps": [
+        {
+          "title": "Oscillographie",
+          "instruction": "Phase, Io, durée.",
+          "expectedValue": "Triphasé vs terre"
+        },
+        {
+          "title": "Parcours câble",
+          "instruction": "Eau, coup, boîte.",
+          "expectedValue": "Intact"
+        },
+        {
+          "title": "Mégohmmètre",
+          "instruction": "Phase-terre et phase-phase.",
+          "expectedValue": "MΩ/GΩ",
+          "warning": "Décharger avant/après."
+        },
+        {
+          "title": "Sélectivité",
+          "instruction": "Rapport TC et courbe.",
+          "expectedValue": "Bonne coordination"
+        }
+      ],
+      "causesAndFixes": [
+        "Jonction/tête HS -> Refaire.",
+        "Inrush -> Ajuster courbe.",
+        "TC inversé -> Corriger."
+      ],
+      "tags": [
+        "mt",
+        "50/51",
+        "50n/51n",
+        "terre",
+        "surintensité"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "LV-01",
+      "category": "wiring_panel",
+      "title": "TGBT BT : disjoncteur ACB ne ferme pas ou chauffe",
+      "summary": "ACB 400V bloqué ou jeu de barres chaud.",
+      "symptoms": [
+        "ACB ne ferme pas",
+        "moteur muet",
+        "barre chaude"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Caméra IR",
+        "Multimètre",
+        "Pince",
+        "LOTO"
+      ],
+      "safetyWarning": "Forte énergie de court-circuit. EPI arc au débrochage.",
+      "steps": [
+        {
+          "title": "Ressort & bobine UVR",
+          "instruction": "Tension aux, 'Charged'.",
+          "expectedValue": "UVR collée"
+        },
+        {
+          "title": "Reset trip unit",
+          "instruction": "Alarmes et bouton.",
+          "expectedValue": "Acquitté"
+        },
+        {
+          "title": "Thermographie barres",
+          "instruction": "En charge.",
+          "expectedValue": "ΔT faible"
+        },
+        {
+          "title": "Contacts & tiroir",
+          "instruction": "TEST/CONNECTED.",
+          "expectedValue": "Pas de brûlure"
+        }
+      ],
+      "causesAndFixes": [
+        "UVR HS -> Fusible/bobine.",
+        "Moteur armement -> Remplacer.",
+        "Barre lâche -> Resserrer."
+      ],
+      "tags": [
+        "bt",
+        "acb",
+        "disjoncteur",
+        "uvr",
+        "barre"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "LV-02",
+      "category": "wiring_panel",
+      "title": "TGBT BT : condensateurs / harmoniques",
+      "summary": "Condensateurs gonflés, fusibles ou THD élevé.",
+      "symptoms": [
+        "pénalité cos phi",
+        "fusibles sautent",
+        "contacteur collé"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Analyseur réseau",
+        "Capacimètre",
+        "IR"
+      ],
+      "safetyWarning": "Les condensateurs restent chargés ! Vérifier décharge.",
+      "steps": [
+        {
+          "title": "Décharge & visuel",
+          "instruction": "Gonflement ou fuite.",
+          "expectedValue": "Intact"
+        },
+        {
+          "title": "Tension & THD",
+          "instruction": "Rang 5, 7, 11.",
+          "expectedValue": "Risque résonance"
+        },
+        {
+          "title": "Capacité & courant",
+          "instruction": "µF et ampères.",
+          "expectedValue": "±5-10%"
+        },
+        {
+          "title": "Contacteur",
+          "instruction": "Spécial condensateur.",
+          "expectedValue": "Propre"
+        }
+      ],
+      "causesAndFixes": [
+        "Condo HS -> Remplacer.",
+        "Résonance -> Selfs 7%/14%.",
+        "Contacteur standard -> Remplacer."
+      ],
+      "tags": [
+        "bt",
+        "compensation",
+        "condensateur",
+        "harmoniques"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "SWY-03",
+      "category": "power_supply",
+      "title": "Poste : défaut batterie / redresseur 110V-220V DC",
+      "summary": "Terre DC, chute de tension ou bloc chaud.",
+      "symptoms": [
+        "terre DC (+/-)",
+        "défaut redresseur",
+        "batterie gonflée"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Multimètre",
+        "Pince DC",
+        "Testeur batterie",
+        "IR"
+      ],
+      "safetyWarning": "Une 2e terre DC provoque des déclenchements intempestifs.",
+      "steps": [
+        {
+          "title": "Redresseur",
+          "instruction": "Float/boost et ventilateurs.",
+          "expectedValue": "Stable"
+        },
+        {
+          "title": "Blocs individuels",
+          "instruction": "Tension et température.",
+          "expectedValue": "Homogène"
+        },
+        {
+          "title": "Isoler terre DC",
+          "instruction": "+/- terre puis départs.",
+          "expectedValue": "Symétrique",
+          "warning": "Ne pas couper protections."
+        },
+        {
+          "title": "Ventilation & bornes",
+          "instruction": "Hydrogène, sulfatation.",
+          "expectedValue": "Propre"
+        }
+      ],
+      "causesAndFixes": [
+        "Module HS -> Changer.",
+        "Bloc faible -> Remplacer.",
+        "Câble humide -> Réparer."
+      ],
+      "tags": [
+        "110v dc",
+        "220v dc",
+        "redresseur",
+        "batterie",
+        "terre dc"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "HV-02",
+      "category": "wiring_panel",
+      "title": "Résistance NGR ou parafoudre défaillant",
+      "summary": "Coup de foudre ou surchauffe/coupure NGR.",
+      "symptoms": [
+        "fuite élevée",
+        "parafoudre cassé",
+        "NGR brûlé"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Pince fuite",
+        "IR",
+        "Ohmmètre",
+        "Telluromètre"
+      ],
+      "safetyWarning": "Sans NGR la protection terre est altérée. Approcher mis à terre.",
+      "steps": [
+        {
+          "title": "Compteur & fuite",
+          "instruction": "Comparer historique.",
+          "expectedValue": "Hausse = vieillissement"
+        },
+        {
+          "title": "IR phases",
+          "instruction": "À distance.",
+          "expectedValue": "Temp pareille"
+        },
+        {
+          "title": "NGR hors tension",
+          "instruction": "Ohms & isolement.",
+          "expectedValue": "Conforme plaque"
+        },
+        {
+          "title": "Terre & TC",
+          "instruction": "Corrosion et serrage.",
+          "expectedValue": "Continuité"
+        }
+      ],
+      "causesAndFixes": [
+        "Parafoudre usé -> Remplacer.",
+        "NGR coupé -> Changer élément.",
+        "Terre corrodée -> Nettoyer."
+      ],
+      "tags": [
+        "parafoudre",
+        "ngr",
+        "mise à terre",
+        "foudre"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "MV-03",
+      "category": "wiring_panel",
+      "title": "Câble souterrain HT/MT : boîte ou tête défaillante",
+      "summary": "Humidité, écran mal mis à terre ou cosse lâche.",
+      "symptoms": [
+        "fumée/tracking",
+        "terre continue",
+        "galerie humide"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Caméra IR",
+        "Détecteur DP",
+        "Mégohmmètre",
+        "Presse"
+      ],
+      "safetyWarning": "Décharger et mettre à terre avant/après essai.",
+      "steps": [
+        {
+          "title": "Visuel & IR",
+          "instruction": "Tracking et tresse terre.",
+          "expectedValue": "Propre"
+        },
+        {
+          "title": "Terre écran",
+          "instruction": "Simple/double bout.",
+          "expectedValue": "Sans courant gaine"
+        },
+        {
+          "title": "Mégohmmètre 3 phases",
+          "instruction": "Comparer.",
+          "expectedValue": "Élevé/équilibré"
+        },
+        {
+          "title": "Drainage & rayon",
+          "instruction": "Eau ou pliure.",
+          "expectedValue": "Sec"
+        }
+      ],
+      "causesAndFixes": [
+        "Tête humide -> Refaire.",
+        "Sertissage faible -> Refaire.",
+        "Gaine percée -> Manchon."
+      ],
+      "tags": [
+        "câble mt",
+        "câble ht",
+        "tête câble",
+        "jonction"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "GEN-01",
+      "category": "motor_drive",
+      "title": "Générateur synchrone sans tension (excitation / AVR)",
+      "summary": "En vitesse sans tension aux bornes.",
+      "symptoms": [
+        "0V / résiduel",
+        "alarme AVR",
+        "fusible excitation"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Multimètre",
+        "Pince",
+        "Mégohmmètre",
+        "Mode diode"
+      ],
+      "safetyWarning": "Arrêter et consigner avant diodes tournantes.",
+      "steps": [
+        {
+          "title": "Résiduel",
+          "instruction": "Tension à vide/PMG.",
+          "expectedValue": "PMG présent"
+        },
+        {
+          "title": "Fusible & sensing AVR",
+          "instruction": "Alimentation et fils.",
+          "expectedValue": "Continus"
+        },
+        {
+          "title": "Diodes tournantes",
+          "instruction": "Diode & varistor.",
+          "expectedValue": "Un seul sens"
+        },
+        {
+          "title": "Mégohmmètre stator/rotor",
+          "instruction": "Débrancher AVR avant.",
+          "expectedValue": "Supérieur OEM",
+          "warning": "Jamais sur AVR."
+        }
+      ],
+      "causesAndFixes": [
+        "AVR HS -> Remplacer.",
+        "Diode/varistor -> Jeu complet.",
+        "Rémanence perdue -> Réaimanter."
+      ],
+      "tags": [
+        "générateur",
+        "alternateur",
+        "avr",
+        "excitation"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "GEN-02",
+      "category": "motor_drive",
+      "title": "Défaut couplage / synchronisation générateur",
+      "summary": "Ne se couple pas ou oscille kW/kVAr.",
+      "symptoms": [
+        "synchroscope instable",
+        "ne ferme pas",
+        "oscillation kW"
+      ],
+      "severity": "critical",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Analyseur",
+        "Multimètre",
+        "Ordre phases",
+        "API"
+      ],
+      "safetyWarning": "Un couplage hors phase casse l'arbre. Ne jamais shunter 25.",
+      "steps": [
+        {
+          "title": "4 conditions",
+          "instruction": "ΔV, Δf, Δφ, ordre.",
+          "expectedValue": "Dans fenêtre"
+        },
+        {
+          "title": "Droop",
+          "instruction": "Mode Droop % identique.",
+          "expectedValue": "Partage égal"
+        },
+        {
+          "title": "Polarité VT/CT",
+          "instruction": "Signe kW/kVAr.",
+          "expectedValue": "kW positif"
+        },
+        {
+          "title": "Bus partage charge",
+          "instruction": "CAN/Ethernet.",
+          "expectedValue": "Charge % égale"
+        }
+      ],
+      "causesAndFixes": [
+        "Gouverneur/MPU -> PID/entrefer.",
+        "TI droop inversé -> Corriger.",
+        "Ordre phases -> Vérifier."
+      ],
+      "tags": [
+        "synchronisation",
+        "couplage",
+        "droop",
+        "gouverneur",
+        "powership"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "GEN-03",
+      "category": "wiring_panel",
+      "title": "Retour puissance (32) ou terre stator (64G)",
+      "summary": "Générateur motorisé ou fuite stator.",
+      "symptoms": [
+        "trip 32",
+        "kW négatif",
+        "trip 64G"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Log relais",
+        "Multimètre",
+        "Mégohmmètre"
+      ],
+      "safetyWarning": "Ne pas allonger temporisation avant cause.",
+      "steps": [
+        {
+          "title": "Sens kW",
+          "instruction": "Amplitude et durée.",
+          "expectedValue": "Vraie motorisation"
+        },
+        {
+          "title": "Source motrice",
+          "instruction": "Carburant/vapeur/eau.",
+          "expectedValue": "Apport stable"
+        },
+        {
+          "title": "Mégohmmètre stator",
+          "instruction": "Isolé.",
+          "expectedValue": "Sec et propre"
+        },
+        {
+          "title": "Réglage relais",
+          "instruction": "2-10% et tempo.",
+          "expectedValue": "Pas de faux trip"
+        }
+      ],
+      "causesAndFixes": [
+        "Vanne/filtre bloqué -> Nettoyer.",
+        "Vitesse basse -> Relever.",
+        "Bobinage humide -> Sécher."
+      ],
+      "tags": [
+        "retour puissance",
+        "32",
+        "64g",
+        "générateur"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "DSL-01",
+      "category": "motor_drive",
+      "title": "Groupe diesel ne démarre pas ou cale",
+      "summary": "Batterie faible, air gasoil, solénoïde ou sécurité.",
+      "symptoms": [
+        "lent/ne tourne pas",
+        "tourne sans partir",
+        "cale 3-10s"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Multimètre",
+        "Testeur batterie",
+        "Pompe manuelle",
+        "ECM"
+      ],
+      "safetyWarning": "Ne pas shunter AU, survitesse ou pression huile.",
+      "steps": [
+        {
+          "title": "Tension démarrage",
+          "instruction": "Repos/tirage 12/24V.",
+          "expectedValue": "24V >~18V"
+        },
+        {
+          "title": "Solénoïde & sécurités",
+          "instruction": "AU, électrovanne, pressostat.",
+          "expectedValue": "DC nominal"
+        },
+        {
+          "title": "Filtre & purge",
+          "instruction": "Séparateur eau et air.",
+          "expectedValue": "Propre"
+        },
+        {
+          "title": "MPU / ECM",
+          "instruction": "Signal RPM.",
+          "expectedValue": "150-300 rpm"
+        }
+      ],
+      "causesAndFixes": [
+        "Batterie faible -> Changer jeu.",
+        "Filtre/eau -> Remplacer/purger.",
+        "MPU HS -> Régler/changer."
+      ],
+      "tags": [
+        "diesel",
+        "groupe",
+        "démarre pas",
+        "solénoïde",
+        "24v"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "DSL-02",
+      "category": "motor_drive",
+      "title": "Défaut séparateur diesel/HFO ou pression injection",
+      "summary": "Basse pression, viscosité ou eau.",
+      "symptoms": [
+        "pression rail basse",
+        "alarme séparateur",
+        "fumée noire"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Manomètre",
+        "IR",
+        "Flacon"
+      ],
+      "safetyWarning": "HFO 90-135°C sous pression : visière et gants chaleur.",
+      "steps": [
+        {
+          "title": "Temp & viscosité HFO",
+          "instruction": "Réchauffeurs.",
+          "expectedValue": "Plage OEM"
+        },
+        {
+          "title": "Booster & ΔP filtre",
+          "instruction": "Filtre duplex.",
+          "expectedValue": "ΔP haut=sale"
+        },
+        {
+          "title": "Séparateur",
+          "instruction": "Joint eau & cycle.",
+          "expectedValue": "Sortie propre"
+        },
+        {
+          "title": "EGT cylindres",
+          "instruction": "Écarts.",
+          "expectedValue": "Écart=injecteur"
+        }
+      ],
+      "causesAndFixes": [
+        "Filtre bouché -> Changer.",
+        "Réchauffeur HS -> Réparer.",
+        "Injecteur HS -> Tester/changer."
+      ],
+      "tags": [
+        "diesel",
+        "hfo",
+        "séparateur",
+        "injecteur",
+        "powership"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "DSL-03",
+      "category": "motor_drive",
+      "title": "Diesel basse pression huile / palier chaud",
+      "summary": "Pompe, soupape, refroidisseur ou dilution.",
+      "symptoms": [
+        "trip pression huile",
+        "huile chaude",
+        "émulsion"
+      ],
+      "severity": "critical",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Manomètre méca",
+        "Échantillon",
+        "IR"
+      ],
+      "safetyWarning": "Arrêter immédiatement sur basse pression huile.",
+      "steps": [
+        {
+          "title": "Contrôle mécanique",
+          "instruction": "Comparer capteur.",
+          "expectedValue": "Identique"
+        },
+        {
+          "title": "Niveau, odeur, couleur",
+          "instruction": "Gasoil, mousse, eau.",
+          "expectedValue": "Propre"
+        },
+        {
+          "title": "Filtre & refroidisseur",
+          "instruction": "ΔP/ΔT.",
+          "expectedValue": "Refroidissement OK"
+        },
+        {
+          "title": "Analyse métaux",
+          "instruction": "Fe/Cu/Pb.",
+          "expectedValue": "Faible usure"
+        }
+      ],
+      "causesAndFixes": [
+        "Capteur HS -> Remplacer.",
+        "Eau/gasoil -> Réparer fuite.",
+        "Pompe/filtre -> Remplacer."
+      ],
+      "tags": [
+        "pression huile",
+        "diesel",
+        "palier",
+        "trip"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "RAD-01",
+      "category": "appliance_hvac",
+      "title": "Radiateur surchauffe / perte liquide",
+      "summary": "HT/LT élevé : ailettes, thermostat, air ou ventilateur.",
+      "symptoms": [
+        "trip temp haute",
+        "vase bas",
+        "retour chaud"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Caméra IR",
+        "Testeur pression",
+        "Réfractomètre"
+      ],
+      "safetyWarning": "NE JAMAIS ouvrir un bouchon chaud sous pression.",
+      "steps": [
+        {
+          "title": "Niveau & fuites",
+          "instruction": "Durites, colliers, pompe.",
+          "expectedValue": "Stable"
+        },
+        {
+          "title": "Ailettes & air",
+          "instruction": "Poussière/huile.",
+          "expectedValue": "Flux libre"
+        },
+        {
+          "title": "Thermostat",
+          "instruction": "Durite haute vs basse.",
+          "expectedValue": "Basse plus froide"
+        },
+        {
+          "title": "Ventilateur/courroie",
+          "instruction": "Tension & ampères.",
+          "expectedValue": "Bon sens"
+        }
+      ],
+      "causesAndFixes": [
+        "Faisceau sale -> Laver.",
+        "Thermostat bloqué -> Changer.",
+        "Fuite/air -> Réparer."
+      ],
+      "tags": [
+        "radiateur",
+        "surchauffe",
+        "liquide",
+        "thermostat"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "RAD-02",
+      "category": "appliance_hvac",
+      "title": "Cavitation pompe / air dans radiateur",
+      "summary": "Oscillation thermique par poche d'air ou bouchon.",
+      "symptoms": [
+        "temp oscille",
+        "bulles vase",
+        "bruit pompe"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Manomètre",
+        "Test CO",
+        "IR"
+      ],
+      "safetyWarning": "Refroidir et dépressuriser avant purge.",
+      "steps": [
+        {
+          "title": "Bouchon & vase",
+          "instruction": "Pression et membrane.",
+          "expectedValue": "Tient pression"
+        },
+        {
+          "title": "Purger points hauts",
+          "instruction": "Ouvrir purgeurs.",
+          "expectedValue": "Sans air"
+        },
+        {
+          "title": "Aspiration pompe",
+          "instruction": "Vannes/filtre.",
+          "expectedValue": "Calme"
+        },
+        {
+          "title": "Test CO",
+          "instruction": "Gaz échappement.",
+          "expectedValue": "Négatif"
+        }
+      ],
+      "causesAndFixes": [
+        "Air -> Purger.",
+        "Bouchon faible -> Remplacer.",
+        "Joint culasse -> Réparer."
+      ],
+      "tags": [
+        "radiateur",
+        "cavitation",
+        "purge",
+        "pompe"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TRB-01",
+      "category": "motor_drive",
+      "title": "Turbocharger faible boost / fumée noire",
+      "summary": "Fuite air, filtre/intercooler bouché ou turbo.",
+      "symptoms": [
+        "fumée noire",
+        "boost bas",
+        "EGT haute"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Manomètre/fumée",
+        "IR",
+        "ΔP"
+      ],
+      "safetyWarning": "Très chaud et rapide : éviter corps étrangers (FOD).",
+      "steps": [
+        {
+          "title": "Filtre air & ΔP",
+          "instruction": "Indicateur/durites.",
+          "expectedValue": "Libre"
+        },
+        {
+          "title": "Intercooler & fuites",
+          "instruction": "Colliers et faisceau.",
+          "expectedValue": "Étanche"
+        },
+        {
+          "title": "Wastegate / VGT",
+          "instruction": "Course libre.",
+          "expectedValue": "Sans point dur"
+        },
+        {
+          "title": "Contre-pression",
+          "instruction": "Encrassement.",
+          "expectedValue": "Boost normal"
+        }
+      ],
+      "causesAndFixes": [
+        "Filtre/cooler -> Nettoyer/changer.",
+        "Durite percée -> Remplacer.",
+        "VGT -> Nettoyer/calibrer."
+      ],
+      "tags": [
+        "turbocharger",
+        "boost",
+        "intercooler",
+        "fumée noire"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TRB-02",
+      "category": "motor_drive",
+      "title": "Turbocharger pompage (surge), vibration ou huile",
+      "summary": "Turbine sale, paliers usés ou retour bouché.",
+      "symptoms": [
+        "bruit surge",
+        "vibration",
+        "huile admission"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Analyseur",
+        "Endoscope",
+        "Manomètre"
+      ],
+      "safetyWarning": "Arrêt immédiat si frottement ou forte vibration.",
+      "steps": [
+        {
+          "title": "Retour huile",
+          "instruction": "Écoulement libre.",
+          "expectedValue": "Sans pression carter"
+        },
+        {
+          "title": "Roue & jeu (froid)",
+          "instruction": "Aubes et jeu axial.",
+          "expectedValue": "Aucun contact"
+        },
+        {
+          "title": "Causes surge",
+          "instruction": "Filtre, cooler.",
+          "expectedValue": "Flux équilibré"
+        },
+        {
+          "title": "Lavage HFO",
+          "instruction": "Suivi OEM.",
+          "expectedValue": "Rendement retrouvé"
+        }
+      ],
+      "causesAndFixes": [
+        "Retour bouché -> Nettoyer.",
+        "Sale -> Laver.",
+        "Paliers -> Réviser."
+      ],
+      "tags": [
+        "turbocharger",
+        "surge",
+        "fuite huile",
+        "vibration"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PWS-01",
+      "category": "appliance_hvac",
+      "title": "Powership refroidissement eau de mer / échangeur",
+      "summary": "Encrassement marin, moules ou plaques.",
+      "symptoms": [
+        "temp LT/HT monte",
+        "ΔP élevé",
+        "débit bas"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Manomètres",
+        "IR",
+        "Consignation"
+      ],
+      "safetyWarning": "Double isolement des vannes mer avant ouverture.",
+      "steps": [
+        {
+          "title": "ΔP",
+          "instruction": "Pompe & échangeur.",
+          "expectedValue": "ΔP haut=sale"
+        },
+        {
+          "title": "Filtre panier",
+          "instruction": "Basculer & nettoyer.",
+          "expectedValue": "Libre"
+        },
+        {
+          "title": "Écart temp",
+          "instruction": "Mer vs douce.",
+          "expectedValue": "Normal"
+        },
+        {
+          "title": "Plaques & anodes",
+          "instruction": "Nettoyer/vérifier.",
+          "expectedValue": "Étanche"
+        }
+      ],
+      "causesAndFixes": [
+        "Encrassement -> Nettoyer.",
+        "Anodes usées -> Changer.",
+        "Turbine pompe -> Remplacer."
+      ],
+      "tags": [
+        "powership",
+        "eau de mer",
+        "échangeur",
+        "filtre"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PWS-02",
+      "category": "motor_drive",
+      "title": "Powership vibration & alignement d'arbre",
+      "summary": "Flexion coque, plots, accouplement ou désalignement.",
+      "symptoms": [
+        "mm/s élevé",
+        "cognement",
+        "poussière caoutchouc"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "FFT",
+        "Laser",
+        "Cales"
+      ],
+      "safetyWarning": "Ne jamais ôter les carters en marche (LOTO).",
+      "steps": [
+        {
+          "title": "FFT",
+          "instruction": "1X balourd, 2X désalignement.",
+          "expectedValue": "Ciblé"
+        },
+        {
+          "title": "Accouplement & soft foot",
+          "instruction": "Élastomère & boulons.",
+          "expectedValue": "Sain"
+        },
+        {
+          "title": "Plots élastiques",
+          "instruction": "Tassement.",
+          "expectedValue": "Serrés"
+        },
+        {
+          "title": "Alignement laser",
+          "instruction": "Angulaire/parallèle.",
+          "expectedValue": "Tolérance OEM"
+        }
+      ],
+      "causesAndFixes": [
+        "Élastomère usé -> Changer.",
+        "Pied lâche -> Serrer/caler.",
+        "Roulement -> Remplacer."
+      ],
+      "tags": [
+        "powership",
+        "vibration",
+        "alignement",
+        "fft"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "GES-01",
+      "category": "power_supply",
+      "title": "Solaire PV onduleur défaut isolement (Low Riso)",
+      "summary": "Fuite terre MC4 humide, câble ou panneau.",
+      "symptoms": [
+        "Iso Fault / Low Riso",
+        "défaut rosée",
+        "0W"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Mégohmmètre DC",
+        "Pince DC",
+        "Clé MC4"
+      ],
+      "safetyWarning": "Les strings restent à 600-1500V DC à la lumière !",
+      "steps": [
+        {
+          "title": "Météo/rosée",
+          "instruction": "Corrélation matinale.",
+          "expectedValue": "Fuite ext."
+        },
+        {
+          "title": "Isoler strings",
+          "instruction": "Couper DC avant MC4.",
+          "expectedValue": "String isolé",
+          "warning": "Jamais débrancher en charge."
+        },
+        {
+          "title": "Riso terre",
+          "instruction": "(+) et (-) isolés.",
+          "expectedValue": "MΩ+"
+        },
+        {
+          "title": "Câbles & MC4",
+          "instruction": "UV, rongeurs, brûlé.",
+          "expectedValue": "Secs/compatibles"
+        }
+      ],
+      "causesAndFixes": [
+        "MC4 humide -> Refaire même marque.",
+        "Câble UV -> Changer.",
+        "Panneau HS -> Remplacer."
+      ],
+      "tags": [
+        "solaire",
+        "pv",
+        "onduleur",
+        "iso fault",
+        "mc4"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "GES-02",
+      "category": "power_supply",
+      "title": "Solaire PV point chaud, diode bypass ou MC4",
+      "summary": "Surchauffe locale par ombre, fissure ou serrage.",
+      "symptoms": [
+        "hot spot",
+        "courant bas",
+        "MC4 fondu"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Caméra IR",
+        "Pince DC",
+        "IV"
+      ],
+      "safetyWarning": "Ne pas toucher verre chaud ou MC4 fondu.",
+      "steps": [
+        {
+          "title": "IR (>600 W/m²)",
+          "instruction": "Cellules, boîtes, MC4.",
+          "expectedValue": "Homogène"
+        },
+        {
+          "title": "Ombre/saleté",
+          "instruction": "Oiseaux, herbe.",
+          "expectedValue": "Dégagé"
+        },
+        {
+          "title": "Courants strings",
+          "instruction": "Même orientation.",
+          "expectedValue": "Égaux"
+        },
+        {
+          "title": "Réparer diode/MC4",
+          "instruction": "Changer pièce.",
+          "expectedValue": "Contacts froids"
+        }
+      ],
+      "causesAndFixes": [
+        "Saleté -> Nettoyer.",
+        "MC4 lâche -> Changer les 2.",
+        "Diode/fissure -> Changer panneau."
+      ],
+      "tags": [
+        "solaire",
+        "hot spot",
+        "diode",
+        "mc4"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "GES-03",
+      "category": "power_supply",
+      "title": "Solaire PV fusible DC ou faible MPPT",
+      "summary": "Fusible gPV grillé ou entrée MPPT faible.",
+      "symptoms": [
+        "0A string",
+        "porte-fusible noir",
+        "bas MPPT"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Pince DC",
+        "Multimètre 1500V",
+        "IR",
+        "Fusible gPV"
+      ],
+      "safetyWarning": "Remplacer hors charge. Jamais de fusible AC.",
+      "steps": [
+        {
+          "title": "Courants strings",
+          "instruction": "Trouver 0A.",
+          "expectedValue": "Positif"
+        },
+        {
+          "title": "Voc & polarité",
+          "instruction": "Comparer sains.",
+          "expectedValue": "Voc identique"
+        },
+        {
+          "title": "IR porte-fusible",
+          "instruction": "Ressort ferme.",
+          "expectedValue": "Froid"
+        },
+        {
+          "title": "Test MPPT",
+          "instruction": "Croiser string sain.",
+          "expectedValue": "MPPT suit"
+        }
+      ],
+      "causesAndFixes": [
+        "Porte-fusible lâche -> Changer gPV.",
+        "Court/polarité -> Corriger.",
+        "MPPT HS -> Garantie."
+      ],
+      "tags": [
+        "solaire",
+        "fusible dc",
+        "gpv",
+        "mppt"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "RES-01",
+      "category": "motor_drive",
+      "title": "Éolienne système Pitch / angle pale",
+      "summary": "Écart par batteries faibles, codeur ou variateur.",
+      "symptoms": [
+        "défaut pitch",
+        "drapeau urgence",
+        "écart angle"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "SCADA/API",
+        "Multimètre",
+        "Testeur batt",
+        "Blocage rotor"
+      ],
+      "safetyWarning": "Travail moyeu : blocage mécanique & GWO.",
+      "steps": [
+        {
+          "title": "Angles SCADA",
+          "instruction": "Consigne vs réel.",
+          "expectedValue": "Aligné"
+        },
+        {
+          "title": "Batteries secours",
+          "instruction": "Tension/capacité.",
+          "expectedValue": "Capable drapeau"
+        },
+        {
+          "title": "Codeur & fins course",
+          "instruction": "0°/90°.",
+          "expectedValue": "Conforme"
+        },
+        {
+          "title": "Roulement/pignon",
+          "instruction": "Frottement.",
+          "expectedValue": "Fluide"
+        }
+      ],
+      "causesAndFixes": [
+        "Batteries faibles -> Changer jeu.",
+        "Codeur -> Nettoyer/zéro.",
+        "Drive/frein -> Remplacer."
+      ],
+      "tags": [
+        "éolienne",
+        "pitch",
+        "pale",
+        "codeur"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "RES-02",
+      "category": "motor_drive",
+      "title": "Éolienne multiplicateur / palier principal",
+      "summary": "Temp/vibration CMS élevée.",
+      "symptoms": [
+        "surchauffe multiplicateur",
+        "alarme CMS",
+        "copeaux"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "CMS",
+        "Analyse huile",
+        "Endoscope",
+        "IR"
+      ],
+      "safetyWarning": "Bloquer rotor et yaw avant accès.",
+      "steps": [
+        {
+          "title": "CMS & temp vs vent",
+          "instruction": "Courbe charge.",
+          "expectedValue": "Proportionnel"
+        },
+        {
+          "title": "Huile, pompe, cooler",
+          "instruction": "ΔP et ventilos.",
+          "expectedValue": "Propre"
+        },
+        {
+          "title": "Bouchon magnétique",
+          "instruction": "Acier/bronze.",
+          "expectedValue": "Minime"
+        },
+        {
+          "title": "Endoscope/derating",
+          "instruction": "Limiter si doute.",
+          "expectedValue": "Pas de pitting"
+        }
+      ],
+      "causesAndFixes": [
+        "Cooler sale -> Nettoyer.",
+        "Filtre -> Changer/analyser.",
+        "Usure -> Révision."
+      ],
+      "tags": [
+        "éolienne",
+        "multiplicateur",
+        "cms",
+        "vibration"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "RES-03",
+      "category": "automation_sensor",
+      "title": "Éolienne Yaw / anémomètre",
+      "summary": "Orientation bloquée par givre, capteur ou torsion.",
+      "symptoms": [
+        "yaw error / cable twist",
+        "0 m/s",
+        "arrêt"
+      ],
+      "severity": "medium",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "SCADA",
+        "Multimètre",
+        "IR"
+      ],
+      "safetyWarning": "Ne pas tourner sans fin si limite twist HS.",
+      "steps": [
+        {
+          "title": "Comparer voisins",
+          "instruction": "Vitesse/direction.",
+          "expectedValue": "Cohérent"
+        },
+        {
+          "title": "Chauffage & 24V",
+          "instruction": "Dégivrage.",
+          "expectedValue": "Tourne libre"
+        },
+        {
+          "title": "Freins/moteurs yaw",
+          "instruction": "Pression/ampères.",
+          "expectedValue": "Équilibré"
+        },
+        {
+          "title": "Compteur twist",
+          "instruction": "Tours réels vs soft.",
+          "expectedValue": "Exact"
+        }
+      ],
+      "causesAndFixes": [
+        "Givre/HS -> Réparer/changer.",
+        "Frein dur -> Régler.",
+        "Twist -> Dérouler/reset."
+      ],
+      "tags": [
+        "éolienne",
+        "yaw",
+        "anémomètre",
+        "cable twist"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "HES-01",
+      "category": "motor_drive",
+      "title": "Hydro : pression régulateur (governor) & pompage",
+      "summary": "Basse pression, servo coincé ou oscillation MW.",
+      "symptoms": [
+        "basse pression",
+        "oscille MW/Hz",
+        "directrices lentes"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Manomètre",
+        "IR",
+        "SCADA",
+        "Multimètre"
+      ],
+      "safetyWarning": "Accumulateurs haute pression : purger et verrouiller.",
+      "steps": [
+        {
+          "title": "Pompe & azote N2",
+          "instruction": "Cycles.",
+          "expectedValue": "Pas de pompage"
+        },
+        {
+          "title": "Filtre ΔP & huile",
+          "instruction": "Eau/propreté.",
+          "expectedValue": "Sec et propre"
+        },
+        {
+          "title": "Servo vs LVDT",
+          "instruction": "Courant vs position.",
+          "expectedValue": "Sans retard"
+        },
+        {
+          "title": "PID/zone morte",
+          "instruction": "Stabiliser.",
+          "expectedValue": "Calme"
+        }
+      ],
+      "causesAndFixes": [
+        "N2 bas -> Recharger.",
+        "Huile sale -> Filtrer.",
+        "Jeu LVDT -> Calibrer."
+      ],
+      "tags": [
+        "hydro",
+        "governor",
+        "hydraulique",
+        "directrices"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "HES-02",
+      "category": "motor_drive",
+      "title": "Hydro : palier chaud, garniture ou cavitation",
+      "summary": "Perte refroidissement, joint usé ou cavitation.",
+      "symptoms": [
+        "palier butée chaud",
+        "fuite garniture",
+        "bruit gravier"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "IR",
+        "Vibromètre",
+        "Débit/pression"
+      ],
+      "safetyWarning": "Arrêt immédiat sur emballement temp butée.",
+      "steps": [
+        {
+          "title": "Eau refroidissement",
+          "instruction": "Vannes/filtre/ΔT.",
+          "expectedValue": "Normal"
+        },
+        {
+          "title": "Niveau & eau huile",
+          "instruction": "Émulsion.",
+          "expectedValue": "Claire"
+        },
+        {
+          "title": "Garniture arbre",
+          "instruction": "Eau lavage/usure.",
+          "expectedValue": "Goutte minime"
+        },
+        {
+          "title": "Zone charge",
+          "instruction": "Éviter cavitation.",
+          "expectedValue": "Point calme"
+        }
+      ],
+      "causesAndFixes": [
+        "Refroidisseur sale -> Nettoyer.",
+        "Garniture usée -> Changer.",
+        "Mauvais MW -> Ajuster."
+      ],
+      "tags": [
+        "hydro",
+        "palier",
+        "garniture",
+        "cavitation"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "HES-03",
+      "category": "wiring_panel",
+      "title": "Hydro : vanne d'entrée ou vanne/clapet bloqué",
+      "summary": "Bypass, fin de course ou hydraulique.",
+      "symptoms": [
+        "erreur position",
+        "bypass vide",
+        "pompe trip"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Manomètre",
+        "Multimètre",
+        "SCADA"
+      ],
+      "safetyWarning": "Jamais ouvrir sans équilibrer par bypass.",
+      "steps": [
+        {
+          "title": "Équilibrage bypass",
+          "instruction": "Amont/aval.",
+          "expectedValue": "ΔP autorisé"
+        },
+        {
+          "title": "Fins de course",
+          "instruction": "Contact & LED API.",
+          "expectedValue": "Exact"
+        },
+        {
+          "title": "Solénoïde & pompe",
+          "instruction": "Tension/ampères.",
+          "expectedValue": "Pression OK"
+        },
+        {
+          "title": "Grilles/rails",
+          "instruction": "Débris.",
+          "expectedValue": "Libre"
+        }
+      ],
+      "causesAndFixes": [
+        "Bypass bouché -> Nettoyer.",
+        "Switch humide -> IP67.",
+        "Débris -> Dégager."
+      ],
+      "tags": [
+        "hydro",
+        "vanne papillon",
+        "bypass",
+        "clapet"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "JES-01",
+      "category": "appliance_hvac",
+      "title": "Géothermie : entartrage & pression séparateur",
+      "summary": "Silice/calcite créant ΔP et niveau instable.",
+      "symptoms": [
+        "niveau oscille",
+        "entraînement eau",
+        "ΔP monte"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "Tendances DP",
+        "Thermomètre",
+        "Chimie"
+      ],
+      "safetyWarning": "Fluide chaud + H2S mortel : détecteur obligatoire.",
+      "steps": [
+        {
+          "title": "DP vs glace",
+          "instruction": "Impulsion bouchée ?",
+          "expectedValue": "Cohérent"
+        },
+        {
+          "title": "Inhibiteur",
+          "instruction": "Pompe et cuve.",
+          "expectedValue": "Continu"
+        },
+        {
+          "title": "ΔP tête/vanne",
+          "instruction": "Débit constant.",
+          "expectedValue": "Stable"
+        },
+        {
+          "title": "Conductivité vapeur",
+          "instruction": "Démister.",
+          "expectedValue": "Vapeur sèche"
+        }
+      ],
+      "causesAndFixes": [
+        "Entartrage -> Nettoyer/inhibiteur.",
+        "Ligne bouchée -> Purger.",
+        "Vanne niveau -> Positionneur."
+      ],
+      "tags": [
+        "géothermie",
+        "séparateur",
+        "scaling",
+        "h2s"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "JES-02",
+      "category": "appliance_hvac",
+      "title": "Géothermie binaire : perte échangeur / tour",
+      "summary": "Moins de MW par encrassement ou NCG.",
+      "symptoms": [
+        "MW net bas",
+        "haute pression condenseur",
+        "ΔP élevé"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Tendances",
+        "IR",
+        "Détecteur Ex"
+      ],
+      "safetyWarning": "Fluide organique inflammable : matériel Ex uniquement.",
+      "steps": [
+        {
+          "title": "Ventilos tour/ACC",
+          "instruction": "Tous actifs et propres.",
+          "expectedValue": "Flux libre"
+        },
+        {
+          "title": "Pinch & ΔP",
+          "instruction": "Saumure vs fluide.",
+          "expectedValue": "ΔT faible"
+        },
+        {
+          "title": "Extraction NCG",
+          "instruction": "Vide.",
+          "expectedValue": "Sans gaz"
+        },
+        {
+          "title": "Niveau/fuites",
+          "instruction": "Alarmes Ex.",
+          "expectedValue": "Étanche"
+        }
+      ],
+      "causesAndFixes": [
+        "Sale -> Nettoyer.",
+        "VFD/ventilo -> Réparer.",
+        "NCG faible -> Pompe vide."
+      ],
+      "tags": [
+        "géothermie",
+        "binaire",
+        "échangeur",
+        "ncg"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "JES-03",
+      "category": "automation_sensor",
+      "title": "Géothermie : suivi H2S / extraction NCG",
+      "summary": "Dérive sonde H2S ou chute de vide.",
+      "symptoms": [
+        "défaut/alarme H2S",
+        "vide baisse",
+        "alarme NCG"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Gaz étalon",
+        "Détecteur perso",
+        "Vacuomètre",
+        "Multimètre"
+      ],
+      "safetyWarning": "H2S mortel à faible ppm : masque d'évacuation.",
+      "steps": [
+        {
+          "title": "Fixe vs portable",
+          "instruction": "Confirmer air sain.",
+          "expectedValue": "Sûr"
+        },
+        {
+          "title": "24V & 4-20mA",
+          "instruction": "Courant boucle.",
+          "expectedValue": "Proportionnel"
+        },
+        {
+          "title": "Ligne vide/NCG",
+          "instruction": "Fuites air/eau.",
+          "expectedValue": "Vide nominal"
+        },
+        {
+          "title": "Filtre & corrosion",
+          "instruction": "Soufre/humidité.",
+          "expectedValue": "Propre"
+        }
+      ],
+      "causesAndFixes": [
+        "Cellule usée -> Changer/étalonner.",
+        "Corrosion -> IP67.",
+        "Fuite air -> Joint neuf."
+      ],
+      "tags": [
+        "géothermie",
+        "h2s",
+        "ncg",
+        "vide"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TMP-01",
+      "category": "automation_sensor",
+      "title": "RTD (Pt100/Pt1000) dérive ou circuit ouvert",
+      "summary": "Oxydation, 3 fils ou humidité.",
+      "symptoms": [
+        "-200/+850°C ou Open",
+        "offset",
+        "sauts"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Ohmmètre",
+        "Calibrateur RTD",
+        "Référence"
+      ],
+      "safetyWarning": "Dépressuriser et refroidir le doigt de gant.",
+      "steps": [
+        {
+          "title": "Bornes 3/4 fils",
+          "instruction": "Couleurs et serrage.",
+          "expectedValue": "2 identiques ensemble"
+        },
+        {
+          "title": "Ω isolé",
+          "instruction": "Pt100 ~100Ω@0°C, ~109.7Ω@25°C.",
+          "expectedValue": "Selon courbe"
+        },
+        {
+          "title": "Isolement gaine",
+          "instruction": "MΩ vers corps.",
+          "expectedValue": "Sec"
+        },
+        {
+          "title": "Simuler 100°C",
+          "instruction": "Test API.",
+          "expectedValue": "±0.5-1°C"
+        }
+      ],
+      "causesAndFixes": [
+        "Câble oxydé -> Changer.",
+        "Humidité -> Sonde neuve.",
+        "Config API -> Pt100/1000."
+      ],
+      "tags": [
+        "température",
+        "rtd",
+        "pt100",
+        "pt1000"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TMP-02",
+      "category": "automation_sensor",
+      "title": "Thermocouple (K/J) coupé ou erreur CJC",
+      "summary": "Câble mauvais, polarité ou pointe HS.",
+      "symptoms": [
+        "extrême",
+        "baisse en chauffant",
+        "dérive"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimètre mV/Ω",
+        "Calibrateur TC"
+      ],
+      "safetyWarning": "Refroidir avant dépose.",
+      "steps": [
+        {
+          "title": "Type & câble",
+          "instruction": "Extension K/J/S.",
+          "expectedValue": "Pas de cuivre"
+        },
+        {
+          "title": "Polarité",
+          "instruction": "Inverser si baisse.",
+          "expectedValue": "mV positifs"
+        },
+        {
+          "title": "Continuité",
+          "instruction": "OL = coupé.",
+          "expectedValue": "Basse Ω"
+        },
+        {
+          "title": "CJC",
+          "instruction": "Éviter chaleur bornes.",
+          "expectedValue": "Ambiante en court"
+        }
+      ],
+      "causesAndFixes": [
+        "Câble cuivre -> Compensé.",
+        "Inversé -> +/-.",
+        "Pointe HS -> Changer."
+      ],
+      "tags": [
+        "température",
+        "thermocouple",
+        "cjc"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TMP-03",
+      "category": "automation_sensor",
+      "title": "Pyromètre IR lecture fausse",
+      "summary": "Métal brillant, lentille sale ou émissivité.",
+      "symptoms": [
+        "trop bas",
+        "pics vapeur",
+        "optique sale"
+      ],
+      "severity": "low",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Contact",
+        "IPA/chiffon",
+        "Ruban mat"
+      ],
+      "safetyWarning": "Rester loin des pièces mobiles.",
+      "steps": [
+        {
+          "title": "Nettoyer lentille",
+          "instruction": "Poussière/gras.",
+          "expectedValue": "Claire"
+        },
+        {
+          "title": "Émissivité (ε)",
+          "instruction": "Comparer ruban mat.",
+          "expectedValue": "ε adapté"
+        },
+        {
+          "title": "Ratio D:S",
+          "instruction": "Cible remplit cône.",
+          "expectedValue": "Sans fond"
+        }
+      ],
+      "causesAndFixes": [
+        "Sale -> Nettoyer.",
+        "ε faux -> Régler.",
+        "Vapeur -> RTD."
+      ],
+      "tags": [
+        "température",
+        "pyromètre",
+        "émissivité"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "LVL-01",
+      "category": "automation_sensor",
+      "title": "Capteur niveau ultrason/radar perte écho / mousse",
+      "summary": "Mousse, agitateur, vapeur ou zone morte.",
+      "symptoms": [
+        "figé 0/100%",
+        "saute",
+        "Echo Lost"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "HART",
+        "Mètre",
+        "mA"
+      ],
+      "safetyWarning": "Contrôler gaz avant d'ouvrir cuve fermée.",
+      "steps": [
+        {
+          "title": "Niveau réel",
+          "instruction": "Vérifier zone morte.",
+          "expectedValue": "Hors zone"
+        },
+        {
+          "title": "Obstacles",
+          "instruction": "Jet, échelle, pale.",
+          "expectedValue": "Libre"
+        },
+        {
+          "title": "Mousse/vapeur",
+          "instruction": "Qualité écho.",
+          "expectedValue": "Signal fort"
+        },
+        {
+          "title": "Écho parasite",
+          "instruction": "Mémorisation fixe.",
+          "expectedValue": "Surface vraie"
+        }
+      ],
+      "causesAndFixes": [
+        "Mousse -> GWR ou DP.",
+        "Jet -> Déplacer.",
+        "Zone morte -> Rehausser."
+      ],
+      "tags": [
+        "niveau",
+        "ultrason",
+        "radar",
+        "mousse"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "LVL-02",
+      "category": "automation_sensor",
+      "title": "Contacteur de niveau flotteur bloqué",
+      "summary": "Dépôts, limailles ou reed soudé.",
+      "symptoms": [
+        "pompe ne coupe pas",
+        "alarme fixe",
+        "marche au choc"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Ohmmètre",
+        "Nettoyant"
+      ],
+      "safetyWarning": "Isoler, ventiler et vidanger.",
+      "steps": [
+        {
+          "title": "NO/NC",
+          "instruction": "Bouger à la main.",
+          "expectedValue": "0Ω/OL net"
+        },
+        {
+          "title": "Boues/limaille",
+          "instruction": "Nettoyer tige/aimant.",
+          "expectedValue": "Libre"
+        },
+        {
+          "title": "Câble/joint",
+          "instruction": "Humidité.",
+          "expectedValue": "Sec"
+        }
+      ],
+      "causesAndFixes": [
+        "Dépôts -> Nettoyer/fourche.",
+        "Reed soudé -> Changer+relais.",
+        "À l'envers -> Flèche UP."
+      ],
+      "tags": [
+        "niveau",
+        "flotteur",
+        "reed",
+        "bloqué"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "LVL-03",
+      "category": "automation_sensor",
+      "title": "Transmetteur niveau DP ligne bouchée / wet leg",
+      "summary": "Lecture figée par bouchon, air ou wet leg vide.",
+      "symptoms": [
+        "figé",
+        "écart glace",
+        "saute purge"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 40,
+      "tools": [
+        "HART",
+        "Clé manifold",
+        "mA"
+      ],
+      "safetyWarning": "Purge vapeur : EPI complet.",
+      "steps": [
+        {
+          "title": "Zéro manifold",
+          "instruction": "HP/LP fermés, égaliser = 4.00 mA.",
+          "expectedValue": "4.00 mA"
+        },
+        {
+          "title": "Lignes impulsion",
+          "instruction": "Wet leg plein, sans air.",
+          "expectedValue": "Propre"
+        },
+        {
+          "title": "LRV/URV & densité",
+          "instruction": "Échelle API.",
+          "expectedValue": "Conforme"
+        },
+        {
+          "title": "Glace locale",
+          "instruction": "Comparer.",
+          "expectedValue": "Tolérance OK"
+        }
+      ],
+      "causesAndFixes": [
+        "Bouchon -> Purger.",
+        "Wet leg vide -> Remplir.",
+        "Dérive -> Calibrer."
+      ],
+      "tags": [
+        "niveau",
+        "dp",
+        "impulsion",
+        "wet leg"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PRS-01",
+      "category": "automation_sensor",
+      "title": "Transmetteur pression 4-20mA dérive zéro",
+      "summary": "Surpression, port bouché ou boucle.",
+      "symptoms": [
+        "non 0 bar",
+        "0/3.2/>21 mA",
+        "figé"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "mA-mètre",
+        "Pompe",
+        "HART"
+      ],
+      "safetyWarning": "Isoler et dépressuriser avant dépose.",
+      "steps": [
+        {
+          "title": "Courant boucle",
+          "instruction": "En série.",
+          "expectedValue": "4.0=0, 20.0=plein"
+        },
+        {
+          "title": "24V DC",
+          "instruction": "En charge.",
+          "expectedValue": "12-30V DC"
+        },
+        {
+          "title": "Zero trim",
+          "instruction": "Atmosphère -> 4.00 mA.",
+          "expectedValue": "4.00 mA"
+        },
+        {
+          "title": "Membrane/port",
+          "instruction": "Boue/choc.",
+          "expectedValue": "Libre"
+        }
+      ],
+      "causesAndFixes": [
+        "Bouché -> Nettoyer/séparateur.",
+        "Surpression -> Changer+snubber.",
+        "Prise humide -> IP67."
+      ],
+      "tags": [
+        "pression",
+        "transmetteur",
+        "4-20ma"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PRS-02",
+      "category": "automation_sensor",
+      "title": "Pressostat (PS) battement, fausse alarme",
+      "summary": "Seuil instable, ressort ou pulsations.",
+      "symptoms": [
+        "relais bat",
+        "pas d'alarme",
+        "dérive"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Pompe test",
+        "Mano",
+        "Ohmmètre"
+      ],
+      "safetyWarning": "Ne jamais shunter un pressostat sécurité.",
+      "steps": [
+        {
+          "title": "Cut-in/out",
+          "instruction": "Rampe lente.",
+          "expectedValue": "Consigne OK"
+        },
+        {
+          "title": "Hystérésis",
+          "instruction": "Élargir différentiel.",
+          "expectedValue": "Franche"
+        },
+        {
+          "title": "Pulsation",
+          "instruction": "Snubber/capillaire.",
+          "expectedValue": "Amorti"
+        },
+        {
+          "title": "Membrane/contact",
+          "instruction": "Fuite/oxyde.",
+          "expectedValue": "Sec"
+        }
+      ],
+      "causesAndFixes": [
+        "Pulsation -> Snubber.",
+        "Ressort -> Changer.",
+        "Microswitch -> Remplacer."
+      ],
+      "tags": [
+        "pression",
+        "pressostat",
+        "hystérésis"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "AUT-03",
+      "category": "automation_sensor",
+      "title": "Capteur vitesse (MPU) & vibration sans signal",
+      "summary": "Entrefer, limaille, blindage ou bobine.",
+      "symptoms": [
+        "0 rpm/sauts",
+        "survitesse",
+        "défaut"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimètre",
+        "Cales",
+        "Clé"
+      ],
+      "safetyWarning": "Consigner volant/arbre avant réglage.",
+      "steps": [
+        {
+          "title": "Entrefer",
+          "instruction": "0.5-1.5 mm typique.",
+          "expectedValue": "OEM"
+        },
+        {
+          "title": "Pointe aimant",
+          "instruction": "Essuyer limaille.",
+          "expectedValue": "Propre"
+        },
+        {
+          "title": "Ω & signal AC",
+          "instruction": "En rotation.",
+          "expectedValue": "AC proportionnel"
+        },
+        {
+          "title": "Blindage",
+          "instruction": "Un seul côté armoire.",
+          "expectedValue": "Séparé puissance"
+        }
+      ],
+      "causesAndFixes": [
+        "Trop loin -> Régler.",
+        "Bobine HS -> Changer.",
+        "EMI -> Paire blindée."
+      ],
+      "tags": [
+        "rpm",
+        "mpu",
+        "entrefer",
+        "vibration"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "AUT-04",
+      "category": "automation_sensor",
+      "title": "API/SCADA entrée analogique bruit, 0 mA & boucle masse",
+      "summary": "Plusieurs voies oscillent (EMI, 24V, boucle).",
+      "symptoms": [
+        "oscillation",
+        "pics VFD",
+        "0 mA"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "mA-mètre",
+        "Calibrateur",
+        "Schéma"
+      ],
+      "safetyWarning": "Passer boucle en manuel avant déconnexion.",
+      "steps": [
+        {
+          "title": "1 voie vs plusieurs",
+          "instruction": "Commun = alim/EMI.",
+          "expectedValue": "Isoler"
+        },
+        {
+          "title": "Ondulation AC 24V",
+          "instruction": "AC sur sortie DC.",
+          "expectedValue": "<0.2V AC"
+        },
+        {
+          "title": "Blindage/chemin",
+          "instruction": "Séparer VFD.",
+          "expectedValue": "Terre 1 point"
+        },
+        {
+          "title": "Injecter 4-12-20 mA",
+          "instruction": "Test.",
+          "expectedValue": "0/50/100%"
+        }
+      ],
+      "causesAndFixes": [
+        "EMI VFD -> Ferrite/blindage.",
+        "Boucle masse -> Isolateur galvanique.",
+        "ADC HS -> Voie libre."
+      ],
+      "tags": [
+        "api",
+        "scada",
+        "analogique",
+        "4-20ma"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TRM-01",
+      "category": "motor_drive",
+      "title": "Turbine à gaz : défaut allumage / flamme",
+      "summary": "Pression gaz, bougie ou détecteur UV.",
+      "symptoms": [
+        "Ignition Fail",
+        "EGT basse",
+        "UV perdu"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "SCADA",
+        "Mano gaz",
+        "Multimètre",
+        "Détecteur"
+      ],
+      "safetyWarning": "Toujours finir le balayage (purge) avant réessai.",
+      "steps": [
+        {
+          "title": "Cycle purge",
+          "instruction": "Fin de temporisation.",
+          "expectedValue": "Gaz évacué",
+          "warning": "Jamais sauter."
+        },
+        {
+          "title": "Pression & vannes",
+          "instruction": "Skid, ΔP filtre.",
+          "expectedValue": "Stable"
+        },
+        {
+          "title": "Transfo & bougie",
+          "instruction": "Câble HT, suie.",
+          "expectedValue": "Étincelle nette"
+        },
+        {
+          "title": "Détecteur UV/IR",
+          "instruction": "Lentille propre.",
+          "expectedValue": "Signal fort"
+        }
+      ],
+      "causesAndFixes": [
+        "Lentille sale -> Nettoyer.",
+        "Pression basse -> Filtre.",
+        "Bougie HS -> Changer."
+      ],
+      "tags": [
+        "turbine gaz",
+        "flamme",
+        "allumage",
+        "uv"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TRM-02",
+      "category": "appliance_hvac",
+      "title": "Turbine à vapeur : perte vide condenseur",
+      "summary": "Contre-pression haute par air, tubes ou éjecteur.",
+      "symptoms": [
+        "vide chute",
+        "échappement chaud",
+        "MW baisse"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Vacuomètre",
+        "Ultrason",
+        "IR"
+      ],
+      "safetyWarning": "Risque aubes si contre-pression élevée.",
+      "steps": [
+        {
+          "title": "Eau froide & ΔT",
+          "instruction": "Pompes/vannes.",
+          "expectedValue": "ΔT normal"
+        },
+        {
+          "title": "Pompe vide/éjecteur",
+          "instruction": "Eau joint/vapeur.",
+          "expectedValue": "Stable"
+        },
+        {
+          "title": "Vapeur joints",
+          "instruction": "Gland steam OK.",
+          "expectedValue": "Sans air"
+        },
+        {
+          "title": "Fuites US",
+          "instruction": "Brides/purges.",
+          "expectedValue": "Silencieux"
+        }
+      ],
+      "causesAndFixes": [
+        "Tubes sales -> Nettoyer.",
+        "Gland steam bas -> Régler.",
+        "Fuite air -> Joint."
+      ],
+      "tags": [
+        "turbine vapeur",
+        "condenseur",
+        "vide"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "TRM-03",
+      "category": "appliance_hvac",
+      "title": "Ligne vapeur : coup de bélier / purgeur HS",
+      "summary": "Condensat causant chocs ou fuite vapeur.",
+      "symptoms": [
+        "coup bélier",
+        "purgeur froid/souffle",
+        "fuite"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "IR",
+        "Ultrason",
+        "EPI vapeur"
+      ],
+      "safetyWarning": "Refroidir et dépressuriser avant ouverture.",
+      "steps": [
+        {
+          "title": "Temp entrée/sortie",
+          "instruction": "IR.",
+          "expectedValue": "Froid=fermé; chaud=ouvert"
+        },
+        {
+          "title": "Ultrason",
+          "instruction": "Intermittent vs continu.",
+          "expectedValue": "Cyclage normal"
+        },
+        {
+          "title": "Filtre Y & pente",
+          "instruction": "Nettoyer.",
+          "expectedValue": "Écoulement libre"
+        },
+        {
+          "title": "Purges démarrage",
+          "instruction": "Ouvrir doucement.",
+          "expectedValue": "Sans eau"
+        }
+      ],
+      "causesAndFixes": [
+        "Bloqué -> Nettoyer/changer.",
+        "Ouvert -> Remplacer.",
+        "Ouverture rapide -> Progressif."
+      ],
+      "tags": [
+        "vapeur",
+        "coup bélier",
+        "purgeur",
+        "condensat"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PWS-03",
+      "category": "appliance_hvac",
+      "title": "Powership : chaudière aux / traçage vapeur HFO",
+      "summary": "HFO refroidit et surcharge les pompes.",
+      "symptoms": [
+        "HFO baisse",
+        "brûleur coupe",
+        "pompe fort A"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "IR",
+        "Mano",
+        "Pince"
+      ],
+      "safetyWarning": "Risque brûlure grave. Ne pas forcer HFO froid.",
+      "steps": [
+        {
+          "title": "Chaudière aux",
+          "instruction": "Pression/niveau/brûleur.",
+          "expectedValue": "Stable"
+        },
+        {
+          "title": "Traçage & isolant",
+          "instruction": "Points froids/humides.",
+          "expectedValue": "Uniforme"
+        },
+        {
+          "title": "Huile condensat",
+          "instruction": "Film = fuite serpentin !",
+          "expectedValue": "Clair"
+        },
+        {
+          "title": "ΔP/ampères pompe",
+          "instruction": "Éviter surcharge.",
+          "expectedValue": "Normal"
+        }
+      ],
+      "causesAndFixes": [
+        "Cellule brûleur -> Nettoyer.",
+        "Purgeur bouché -> Changer.",
+        "Serpentin percé -> Isoler."
+      ],
+      "tags": [
+        "powership",
+        "chaudière",
+        "steam tracing",
+        "hfo"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "PWS-04",
+      "category": "wiring_panel",
+      "title": "Powership : raccordement quai (shore connection)",
+      "summary": "Câble HT/MT, tension ou verrouillage.",
+      "symptoms": [
+        "disjoncteur bloqué",
+        "interlock actif",
+        "fiche chaude"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "IR",
+        "DP",
+        "Ordre phases"
+      ],
+      "safetyWarning": "Ouvrir et mettre à terre des 2 côtés avant contact.",
+      "steps": [
+        {
+          "title": "Interlock navire-terre",
+          "instruction": "Porte et fibre.",
+          "expectedValue": "Ready to Close"
+        },
+        {
+          "title": "Marée & courbure",
+          "instruction": "Mou suffisant.",
+          "expectedValue": "Sans frottement"
+        },
+        {
+          "title": "IR & DP",
+          "instruction": "En charge.",
+          "expectedValue": "ΔT faible"
+        },
+        {
+          "title": "Écran & terre",
+          "instruction": "Équipotentiel.",
+          "expectedValue": "Continu"
+        }
+      ],
+      "causesAndFixes": [
+        "Lien interlock -> Réparer.",
+        "Tension marée -> Régler mou.",
+        "Borne lâche -> Resserrer."
+      ],
+      "tags": [
+        "powership",
+        "shore connection",
+        "interlock"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    },
+    {
+      "code": "HV-03",
+      "category": "wiring_panel",
+      "title": "Ligne HT : conducteur/terre, givre et flèche (sag)",
+      "summary": "Brins cassés, givre ou flèche excessive.",
+      "symptoms": [
+        "flèche forte",
+        "brins cassés",
+        "proche arbres"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Jumelles/drone",
+        "Laser sag",
+        "IR"
+      ],
+      "safetyWarning": "Câble tombé = tension de pas mortelle ! Baliser et couper.",
+      "steps": [
+        {
+          "title": "Périmètre & charge",
+          "instruction": "Isoler zone, voir A.",
+          "expectedValue": "Zone sûre"
+        },
+        {
+          "title": "Scan drone/visuel",
+          "instruction": "Dégâts, givre, garde.",
+          "expectedValue": "Distance OK"
+        },
+        {
+          "title": "OPGW & pinces",
+          "instruction": "IR.",
+          "expectedValue": "Pas de point chaud"
+        },
+        {
+          "title": "Réparation hors tension",
+          "instruction": "Manchon ou dégivrage.",
+          "expectedValue": "Tension OK",
+          "warning": "Mettre à terre avant."
+        }
+      ],
+      "causesAndFixes": [
+        "Charge + chaud -> Délester/élaguer.",
+        "Vent/givre -> Amortisseurs.",
+        "Foudre -> Manchon."
+      ],
+      "tags": [
+        "ht",
+        "flèche",
+        "sag",
+        "givre",
+        "opgw"
+      ],
+      "isCustom": false,
+      "lang": "fr"
+    }
+  ]
+}

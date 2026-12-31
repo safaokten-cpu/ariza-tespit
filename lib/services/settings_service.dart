@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/app_strings.dart';
+import 'database_service.dart';
 
 class SettingsService extends ChangeNotifier {
   static const _kThemeMode = 'theme_mode';
@@ -71,6 +72,11 @@ class SettingsService extends ChangeNotifier {
     _language = lang;
     AppStrings.setLanguage(lang);
     await _prefs?.setString(_kAppLanguage, lang.code);
+    try {
+      await DatabaseService.instance.syncBuiltInPacksForLanguage(lang.code);
+    } catch (_) {
+      // Safe guard if DB is not initialized yet.
+    }
     notifyListeners();
   }
 

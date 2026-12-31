@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/fault_guide.dart';
 import 'database_service.dart';
 
@@ -25,6 +26,7 @@ class PackIoService {
       'app': 'ariza_tespit',
       'schemaVersion': schemaVersion,
       'exportedAt': DateTime.now().toIso8601String(),
+      'lang': AppStrings.current.code,
       'packType': customOnly ? 'team_custom' : 'all_installed',
       'guides': guides.map(_guideToExportJson).toList(),
     };
@@ -62,8 +64,10 @@ class PackIoService {
     final raw = await File(picked.path!).readAsString();
     final decoded = jsonDecode(raw);
     List<dynamic> list;
+    String? packLang;
     if (decoded is Map<String, dynamic> && decoded['guides'] is List) {
       list = decoded['guides'] as List<dynamic>;
+      packLang = decoded['lang'] as String?;
     } else if (decoded is List) {
       list = decoded;
     } else {
@@ -72,7 +76,7 @@ class PackIoService {
 
     final guides = list
         .whereType<Map<String, dynamic>>()
-        .map(_guideFromExportJson)
+        .map((j) => _guideFromExportJson(j, fallbackLang: packLang))
         .where((g) => g.title.trim().isNotEmpty && g.steps.isNotEmpty)
         .toList();
 
@@ -98,9 +102,10 @@ class PackIoService {
         'causesAndFixes': g.causesAndFixes,
         'tags': g.tags,
         'isCustom': g.isCustom,
+        'lang': g.lang,
       };
 
-  static FaultGuide _guideFromExportJson(Map<String, dynamic> j) {
+  static FaultGuide _guideFromExportJson(Map<String, dynamic> j, {String? fallbackLang}) {
     List<String> strList(String key) {
       final v = j[key];
       if (v is List) return v.map((e) => e.toString()).toList();
@@ -129,6 +134,9 @@ class PackIoService {
       causesAndFixes: strList('causesAndFixes'),
       tags: strList('tags'),
       isCustom: j['isCustom'] as bool? ?? true,
+      lang: (j['lang'] as String? ?? fallbackLang ?? AppStrings.current.code).trim().isEmpty
+          ? AppStrings.current.code
+          : (j['lang'] as String? ?? fallbackLang ?? AppStrings.current.code).trim(),
       createdAt: DateTime.now(),
     );
   }

@@ -1,0 +1,361 @@
+{
+  "app": "ariza_tespit",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-31T20:08:12",
+  "packType": "thermal_powership_hv_extras",
+  "guides": [
+    {
+      "code": "TRM-01",
+      "category": "motor_drive",
+      "title": "Gaz Türbini Ateşleme / Yanma Odası (Flame Failure) Hatası",
+      "summary": "Doğalgaz/likit yakıt basıncı düşüklüğü, buji/igniter arızası veya alev dedektörü hatası nedeniyle yanma başlamıyor veya düşüyor.",
+      "symptoms": [
+        "Start sırasında 'Ignition Fail / No Flame' alarmı",
+        "Egzoz sıcaklığı (EGT) yükselmiyor",
+        "Alev sensörü (UV) sinyali kayıp"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Türbin SCADA/kontrol ekranı",
+        "Gaz basınç manometresi",
+        "Multimetre",
+        "Taşınabilir gaz dedektörü"
+      ],
+      "safetyWarning": "Başarısız ateşleme sonrası yanma odası tam tahliye (purge) edilmeden tekrar start verilmez; patlama riski vardır.",
+      "steps": [
+        {
+          "title": "Purge (havalandırma) çevrimini tamamla",
+          "instruction": "Tekrar denemeden önce yanmamış yakıtın tahliye edildiğini kontrol et.",
+          "expectedValue": "Purge süresi dolmadan yakıt valfi açılmamalı.",
+          "warning": "Purge sayacını asla atlamayın."
+        },
+        {
+          "title": "Yakıt gaz/sıvı basıncı ve kontrol valfi",
+          "instruction": "Skid giriş basıncını, filtre ΔP değerini ve hızlı kapama (shut-off) valfinin açık konumunu kontrol et.",
+          "expectedValue": "Basınç ateşleme penceresinde sabit kalmalı."
+        },
+        {
+          "title": "Ateşleme trafosu ve buji (igniter)",
+          "instruction": "Ateşleme trafosu çıkışını, yüksek gerilim kablosunu ve elektrot aralığını/kurum durumunu incele.",
+          "expectedValue": "Düzenli kıvılcım oluşmalı; seramik çatlak olmamalı."
+        },
+        {
+          "title": "Alev dedektörü (UV/IR) lens ve sinyal kontrolü",
+          "instruction": "Alev gözünün camını kontrol et ve tüm yanma odalarındaki sinyal değerini karşılaştır.",
+          "expectedValue": "Sadece bir odada düşükse sensör/lens kirli veya arızalıdır."
+        }
+      ],
+      "causesAndFixes": [
+        "Kirlenmiş UV alev dedektörü → Lensini temizle, soğutma havasını kontrol et.",
+        "Yakıt basınç düşümü/tıkalı filtre → Skid filtresini değiştir, regülatörü ayarla.",
+        "Aşınmış igniter veya zayıf trafo → Ateşleme setini yenile."
+      ],
+      "tags": [
+        "gaz türbini",
+        "termik santral",
+        "flame failure",
+        "ateşleme",
+        "igniter",
+        "uv dedektör",
+        "yanma odası",
+        "purge"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TRM-02",
+      "category": "appliance_hvac",
+      "title": "Buhar Türbini Kondenser Vakum Kaybı",
+      "summary": "Hava sızıntısı, vakum pompası/ejektör arızası veya soğutma suyu debisi düşüşü nedeniyle düşük vakum (yüksek back pressure).",
+      "symptoms": [
+        "Kondenser basıncı yükseliyor (vakum düşüyor)",
+        "Egzoz buhar sıcaklığı artıyor",
+        "Türbin verimi/MW düşüyor"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Vakum/basınç manometresi",
+        "Ultrasonik kaçak dedektörü",
+        "Termal kamera",
+        "Su sıcaklığı/debi göstergeleri"
+      ],
+      "safetyWarning": "Yüksek back pressure altında buhar türbinini uzun süre çalıştırmak kanatçık ısınması ve aşırı titreşime yol açar. Sıcak buhar hatlarından uzak durun.",
+      "steps": [
+        {
+          "title": "Soğutma suyu giriş sıcaklığı ve debisi",
+          "instruction": "Kondenser soğutma suyu pompalarını, vanalarını ve giriş/çıkış sıcaklık farkını (ΔT) kontrol et.",
+          "expectedValue": "Yüksek ΔT düşük debiye, düşük ΔT kirli tüplere işaret eder."
+        },
+        {
+          "title": "Vakum pompası / buhar ejektörü performansı",
+          "instruction": "Su halkası pompası su sıcaklığını, ejektör buhar basıncını ve tahliye hattını kontrol et.",
+          "expectedValue": "Yoğuşmayan gazlar düzenli tahliye edilmeli."
+        },
+        {
+          "title": "Türbin şaft salmastra buharı (gland steam)",
+          "instruction": "Salmastra buhar basıncının nominal aralıkta olduğundan emin ol.",
+          "expectedValue": "Düşük basınç hava emişine ve vakum kaybına yol açar."
+        },
+        {
+          "title": "Flanş ve hatlarda hava kaçağı taraması",
+          "instruction": "Ultrasonik dedektörle vakum bölgesindeki flanş, kör tapa ve drenaj vanalarını tara.",
+          "expectedValue": "Sızan hat sesi olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kirli kondenser tüpleri → Backwash veya mekanik/kimyasal temizlik yap.",
+        "Salmastra buharı düşük/vana arızalı → Regülatörü ayarla ve hava emişini kes.",
+        "Vakum hattında hava kaçağı → Conta/vana salmastrasını yenile."
+      ],
+      "tags": [
+        "buhar türbini",
+        "termik santral",
+        "kondenser",
+        "vakum kaybı",
+        "back pressure",
+        "gland steam",
+        "ejektör"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TRM-03",
+      "category": "appliance_hvac",
+      "title": "Buhar Hattı Koç Darbesi / Kondens Kapanı (Steam Trap) Arızası",
+      "summary": "Yoğuşan suyun tahliye edilememesi sonucu buhar hattında darbe, titreşim veya basınç kaybı.",
+      "symptoms": [
+        "Boruda sert metalik vuruntu (water hammer)",
+        "Steam trap soğuk veya sürekli buhar kaçırıyor",
+        "İzolasyon/flanş kaçakları"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Termal kamera / IR termometre",
+        "Ultrasonik dinleme cihazı",
+        "Flanş/izolasyon kontrolü",
+        "Isı/buhar KKD"
+      ],
+      "safetyWarning": "Koç darbesi vana ve flanş patlamasına neden olabilir. Yüksek basınçlı buhar hattında körleme ve soğuma olmadan söküm yapmayın.",
+      "steps": [
+        {
+          "title": "Kondens kapanı giriş/çıkış sıcaklığı ölç",
+          "instruction": "Termal kamera veya IR termometre ile kapanın giriş ve çıkışını kıyasla.",
+          "expectedValue": "Kapalı arızada kapan soğuk, açık arızada sürekli sıcak/buharlıdır."
+        },
+        {
+          "title": "Ultrasonik kaçak dinleme",
+          "instruction": "Kapanın kesikli yoğuşma sesi mi yoksa sürekli yüksek frekanslı buhar kaçış sesi mi verdiğini kontrol et.",
+          "expectedValue": "Normal kapan aralıklı boşaltma sesi verir."
+        },
+        {
+          "title": "Pislik tutucu (Y-strainer) ve hat eğimi",
+          "instruction": "Kapan önündeki pislik tutucuyu izole edip temizle; hat üzerinde su cebi oluşumu var mı kontrol et.",
+          "expectedValue": "Kondens yerçekimiyle kapana akmalı."
+        },
+        {
+          "title": "Start-up drenaj prosedürünü doğrula",
+          "instruction": "Isınma sırasında düşük nokta drenaj vanalarının kademeli açıldığını doğrula.",
+          "expectedValue": "Hatta su birikintisi kalmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kapalı konumda tıkalı steam trap → Strainer temizle, mekanizmayı değiştir.",
+        "Açık kalmış (buhar kaçıran) kapan → Enerji kaybına yol açar; kapanı yenile.",
+        "Hızlı buhar açılışı → Warm-up ve drenaj vanalarını kullanarak kademeli devreye al."
+      ],
+      "tags": [
+        "buhar hattı",
+        "koç darbesi",
+        "water hammer",
+        "steam trap",
+        "kondens kapanı",
+        "termik santral",
+        "kazan"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "PWS-03",
+      "category": "appliance_hvac",
+      "title": "Powership Yardımcı Kazan / Steam Tracing (HFO Isıtma) Arızası",
+      "summary": "Ağır yakıt (HFO) tankları ve hatlarını sıcak tutan yardımcı kazan veya buhar izleme (tracing) hattı ısı kaybı.",
+      "symptoms": [
+        "HFO tank/hat sıcaklığı düşüyor",
+        "Kazan brülörü sık duruyor veya düşük basınç",
+        "Yakıt transfer pompaları aşırı akım çekiyor"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Termal kamera",
+        "Basınç manometresi",
+        "Pens ampermetre",
+        "Kazan kontrol paneli"
+      ],
+      "safetyWarning": "Sıcak buhar/kızgın yağ ve HFO hatlarında ciddi yanık riski vardır. Soğuyan HFO hattını aşırı basınçla pompalamaya çalışmayın.",
+      "steps": [
+        {
+          "title": "Yardımcı kazan basınç ve seviye kontrolü",
+          "instruction": "Kazan buhar basıncı, su seviyesi ve brülör/yakıt beslemesini kontrol et.",
+          "expectedValue": "Nominal çalışma basıncı sabit olmalı."
+        },
+        {
+          "title": "Steam tracing ve izolasyon taraması",
+          "instruction": "Termal kamera ile HFO boru güzergahında soğuk bölge veya ıslak/dökülmüş izolasyon ara.",
+          "expectedValue": "Isı hattı boyunca sıcaklık sürekliliği olmalı."
+        },
+        {
+          "title": "Kondens dönüş hattı ve kapan kontrolü",
+          "instruction": "Dönüş suyunda yağ/HFO karışımı (coil kaçağı!) olup olmadığını gözle.",
+          "expectedValue": "Kondens berrak olmalı; yağ izi varsa ısıtma serpantininde kaçak vardır."
+        },
+        {
+          "title": "Transfer pompa akım ve ΔP kontrolü",
+          "instruction": "Viskozite yükselmesine bağlı pompa yükünü izle.",
+          "expectedValue": "Isıtma sağlanmadan yüksek devirde zorlama yapılmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kazan brülör/fotosel arızası → Fotoseli temizle, yakıt/hava oranını kontrol et.",
+        "Tıkalı tracing hattı/kapanı → Kapanı temizle/değiştir, hasarlı izolasyonu yenile.",
+        "Tank ısıtma serpantininde kaçak → İlgili tankı izole et, kondens hattını yağdan arındır."
+      ],
+      "tags": [
+        "powership",
+        "yardımcı kazan",
+        "steam tracing",
+        "hfo ısıtma",
+        "serpantin",
+        "viskozite",
+        "yüzer santral"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "PWS-04",
+      "category": "wiring_panel",
+      "title": "Powership Kıyı Bağlantısı (Shore Connection) / Transfer Hatası",
+      "summary": "Gemiden kara şalt sahasına giden yüksek/orta gerilim kablo bağlantısı, çekme gerilimi veya interlock hatası.",
+      "symptoms": [
+        "Kıyı bağlantı kesicisi kapanmıyor",
+        "Interlock / kapı kilidi aktif",
+        "Kablo başlığı veya makara bağlantısında ısınma"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Termal kamera",
+        "PD / ultrasonik dedektör",
+        "Faz sırası ölçer",
+        "Haberleşme/interlock kontrol ekranı"
+      ],
+      "safetyWarning": "Kıyı bağlantı kabloları hareketli platform ile kara arasında yüksek enerji taşır. Kesici açık ve iki taraf topraklı olmadan kablo fişi/başlığına dokunulmaz.",
+      "steps": [
+        {
+          "title": "Kıyı-gemi interlock ve acil stop döngüsü",
+          "instruction": "Kablo bağlantı kutusu kapağı, güvenlik kontağı ve fiber/bakır trip sinyalini kontrol et.",
+          "expectedValue": "Her iki taraf 'Ready to Close' durumunu görmeli."
+        },
+        {
+          "title": "Kablo mekanik gerilimi ve gelgit/dalga payı",
+          "instruction": "Gelgit veya rüzgar nedeniyle kabloda aşırı gerilme, keskin kıvrılma veya sürtünme olup olmadığını incele.",
+          "expectedValue": "Kablo izin verilen bükülme yarıçapı içinde serbest durmalı."
+        },
+        {
+          "title": "Bağlantı noktalarında termal ve PD kontrol",
+          "instruction": "Yük altındayken güvenli mesafeden fiş/başlık ve geçiş panolarında sıcak nokta tara.",
+          "expectedValue": "Fazlar arası ΔT düşük olmalı."
+        },
+        {
+          "title": "Ekranlama ve gemi-kara topraklama kontrolü",
+          "instruction": "Topraklama sürekliliğini ve galvani/eşpotansiyel bağlantı durumunu doğrula.",
+          "expectedValue": "Yüksek sirkülasyon akımı veya ark izi olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Interlock / trip linki kopuk → Fiber veya yardımcı kontak hattını test edip onar.",
+        "Gelgit kaynaklı kablo mekanik zorlanması → Kablo gerginliğini/makara konumunu yeniden ayarla.",
+        "Gevşek bağlantı başlığı → Enerjisiz ortamda temizle, torkla ve termal olarak yeniden doğrula."
+      ],
+      "tags": [
+        "powership",
+        "shore connection",
+        "kıyı bağlantısı",
+        "og kablo",
+        "interlock",
+        "yüzer santral",
+        "transfer"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "HV-03",
+      "category": "wiring_panel",
+      "title": "YG İletim Hattında İletken / Toprak Teli Hasarı, Buz Yükü ve Sehim",
+      "summary": "Fırtına, buzlanma veya yüksek yük sıcaklığı nedeniyle iletken kopması, tel açılması (birdcaging) veya aşırı sehim (sag).",
+      "symptoms": [
+        "Hat aşırı salınım / buz yükü gözlemi",
+        "Dış tel demetinde açılma/kopuk tel",
+        "Bitki/yapıya yaklaşma (aşırı sehim)"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Dürbün / drone (yetkili)",
+        "Lazer mesafe/sehim ölçer",
+        "Termal kamera",
+        "Hat yük/sıcaklık kaydı"
+      ],
+      "safetyWarning": "Kopmuş veya sarkmış YG iletkeni yerdeki çevresine ölümcül adım gerilimi (step potential) yayar. Güvenlik çemberi oluşturup hattı uzaktan açtırın.",
+      "steps": [
+        {
+          "title": "Güvenlik çemberi ve SCADA yük kontrolü",
+          "instruction": "Sarkma veya kopma şüphesi varsa bölgeye girişi yasakla; hattın mevcut akım yükünü kontrol et.",
+          "expectedValue": "Yüksek akım iletken sıcaklığını ve sehimi artırır."
+        },
+        {
+          "title": "Uzaktan görsel / drone muayenesi",
+          "instruction": "İletken tellerinde kopuk damar, yanık izi, buz kılıfı ve ağaç/bina yaklaşım mesafesini ölç.",
+          "expectedValue": "Asgari emniyet açıklığı (clearance) korunmalı."
+        },
+        {
+          "title": "Toprak teli / OPGW ve bağlantı klemensleri",
+          "instruction": "Gergi ve taşıyıcı klemenslerde kayma, gevşeme veya yıldırım izini termal kamera ile tara.",
+          "expectedValue": "Sağlam klemenslerde aşırı ısınma olmamalı."
+        },
+        {
+          "title": "Enerjisiz onarım veya geçici yük kısıtlaması",
+          "instruction": "Hasarlı damarda onarım manşonu/değişim planla; buz yükü varsa kontrollü de-icing prosedürü uygula.",
+          "expectedValue": "Mekanik gerginlik ve fazlar arası açıklık normale dönmeli.",
+          "warning": "Topraklama yapılmadan iletkene yaklaşılmaz."
+        }
+      ],
+      "causesAndFixes": [
+        "Yüksek akım + sıcak hava (aşırı sehim) → Yükü diğer hatlara böl ve güzergahtaki ağaçları temizle.",
+        "Rüzgar/buz yükü kaynaklı yorulma → Damperleri ve gergi klemenslerini kontrol et, hasarlı parçayı değiştir.",
+        "Yıldırım kaynaklı kopuk damar → Onarım manşonu veya kesit yenileme yap."
+      ],
+      "tags": [
+        "yüksek gerilim",
+        "yg",
+        "iletim hattı",
+        "sehim",
+        "sag",
+        "buz yükü",
+        "iletken kopması",
+        "opgw",
+        "adım gerilimi"
+      ],
+      "isCustom": true
+    }
+  ]
+}

@@ -1,0 +1,3696 @@
+{
+  "app": "ariza_tespit",
+  "schemaVersion": 1,
+  "lang": "de",
+  "packType": "all_installed",
+  "guides": [
+    {
+      "code": "MTR-01",
+      "category": "motor_drive",
+      "title": "3-Phasen-Asynchronmotor (Stern/Dreieck) läuft nicht an",
+      "summary": "Motor startet nicht, Schütze ziehen nicht an oder Motor brummt nur.",
+      "symptoms": [
+        "Motor startet nicht",
+        "Stern-Dreieck-Schütz zieht nicht an",
+        "A1/A2 spannungslos",
+        "Motor brummt"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Multimeter",
+        "Stromzange",
+        "Isolierter Schraubendreher",
+        "Spannungsprüfer"
+      ],
+      "safetyWarning": "Arbeiten im 400V-Schaltschrank! Vor Klemmenarbeiten Hauptschalter abschalten und sichern (LOTO).",
+      "steps": [
+        {
+          "title": "3-Phasen-Eingangsspannung messen",
+          "instruction": "L1-L2, L2-L3, L1-L3 am Hauptschalter messen.",
+          "expectedValue": "380-415V AC symmetrisch",
+          "warning": "Phasenausfall führt zu Brummen und Wicklungsschaden."
+        },
+        {
+          "title": "Steuersicherung & Not-Aus prüfen",
+          "instruction": "Sicherung, Not-Aus und Motorschutz-NC (95-96) prüfen.",
+          "expectedValue": "Steuerspannung an A1/A2"
+        },
+        {
+          "title": "Schütze & Zeitrelais testen",
+          "instruction": "Spulenwiderstand und Stern/Dreieck-Umschaltung prüfen.",
+          "expectedValue": "Schütze schließen sauber"
+        },
+        {
+          "title": "Motorwicklungen prüfen",
+          "instruction": "Spannungsfrei U-V-W Widerstand und Isolation messen.",
+          "expectedValue": "Symmetrische Ohm, hohe MΩ gegen Erde"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekte Steuersicherung/Not-Aus -> Zurücksetzen oder ersetzen.",
+        "Phasenausfall -> Sicherung, Schalter oder lose Klemme prüfen.",
+        "Defektes Zeitrelais/Spule -> Ersetzen."
+      ],
+      "tags": [
+        "motor",
+        "drehstrom",
+        "stern dreieck",
+        "schütz",
+        "not-aus"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "MTR-02",
+      "category": "motor_drive",
+      "title": "3-Phasen-Motor Überstrom / Motorschutz löst aus",
+      "summary": "Motor zieht zu viel Strom und löst Thermorelais aus.",
+      "symptoms": [
+        "Überstrom",
+        "Motorschutz fällt",
+        "heißes Gehäuse",
+        "langsamer Anlauf"
+      ],
+      "severity": "critical",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Stromzange",
+        "IR-Thermometer",
+        "Megger",
+        "Multimeter"
+      ],
+      "safetyWarning": "Vor Berührung Welle/Motor abschalten und gegen Wiedereinschalten sichern.",
+      "steps": [
+        {
+          "title": "Phasenströme messen",
+          "instruction": "L1, L2 und L3 unter Last mit Zange messen.",
+          "expectedValue": "Symmetrisch <= Nennstrom (FLA)"
+        },
+        {
+          "title": "Mechanik & Lager prüfen",
+          "instruction": "Welle spannungsfrei von Hand drehen.",
+          "expectedValue": "Freigängig ohne Geräusche"
+        },
+        {
+          "title": "Klemmbrett prüfen",
+          "instruction": "Stern/Dreieck-Brücke mit Typenschild vergleichen.",
+          "expectedValue": "Passende Nennspannung"
+        },
+        {
+          "title": "Isolationswiderstand messen",
+          "instruction": "Mit Megger gegen Erde (Umrichter trennen).",
+          "expectedValue": "Hoher MΩ-Wert"
+        }
+      ],
+      "causesAndFixes": [
+        "Schwergang/Lagerschaden -> Lager wechseln, Blockade lösen.",
+        "Phasenausfall/Schieflast -> Zuleitung korrigieren.",
+        "Lüfter blockiert -> Haube reinigen, Lüfter tauschen."
+      ],
+      "tags": [
+        "motor",
+        "überstrom",
+        "motorschutz",
+        "lager",
+        "megger"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "MTR-03",
+      "category": "motor_drive",
+      "title": "Schütz zieht nicht an, fällt ab oder brummt",
+      "summary": "Steuerspule zieht nicht sauber an, summt laut oder fällt sporadisch ab.",
+      "symptoms": [
+        "Schütz brummt",
+        "Flatternde Spule",
+        "sporadischer Abfall",
+        "verbrannte Kontakte"
+      ],
+      "severity": "medium",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Multimeter",
+        "Schraubendreher",
+        "Kontaktreiniger"
+      ],
+      "safetyWarning": "Spulenspannung (24V DC, 24V AC, 230V AC) vor Test prüfen.",
+      "steps": [
+        {
+          "title": "Spulenspannung unter Last messen",
+          "instruction": "A1-A2 bei aktivem Startbefehl messen.",
+          "expectedValue": "85-110% der Nennspannung"
+        },
+        {
+          "title": "Spulenwiderstand messen",
+          "instruction": "Spannungsfrei A1-A2 Ohmwert prüfen.",
+          "expectedValue": "Endlicher Ohmwert (nicht OL/0Ω)"
+        },
+        {
+          "title": "Kurzschlussring & Magnetfläche",
+          "instruction": "Auf Staub, Rost oder Bruch des Kurzschlussrings prüfen.",
+          "expectedValue": "Saubere, plane Fläche"
+        },
+        {
+          "title": "Leistungskontakte prüfen",
+          "instruction": "Auf Abbrand, Verschweißen oder lose Klemmen prüfen.",
+          "expectedValue": "Glatte Kontakte, fest angezogen"
+        }
+      ],
+      "causesAndFixes": [
+        "Zu niedrige Steuerspannung -> Trafo & Verdrahtung prüfen.",
+        "Schmutz/Riss am Magnetkern -> Reinigen oder Schütz tauschen.",
+        "Defekter Selbsthaltekontakt -> Hilfskontakt ersetzen."
+      ],
+      "tags": [
+        "schütz",
+        "brummen",
+        "spule",
+        "a1 a2",
+        "hilfskontakt"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "MTR-04",
+      "category": "motor_drive",
+      "title": "FU / Umrichter Überstrom (OC) oder Überspannung (OV)",
+      "summary": "Frequenzumrichter schaltet beim Beschleunigen (OC) oder Bremsen (OV) ab.",
+      "symptoms": [
+        "OC-Störung",
+        "OV-Zwischenkreis",
+        "Abschaltung bei Rampe",
+        "Motor blockiert"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimeter",
+        "Stromzange",
+        "Megger"
+      ],
+      "safetyWarning": "Nach Abschalten 5-10 Min. warten, bis Zwischenkreis <50V DC entladen ist.",
+      "steps": [
+        {
+          "title": "Fehlercode & Zeitpunkt prüfen",
+          "instruction": "Auftreten bei Start, Dauerlauf oder Stopp erfassen.",
+          "expectedValue": "Ursachenphase eingrenzen"
+        },
+        {
+          "title": "Rampenzeiten prüfen",
+          "instruction": "Hoch-/Auslauframpe mit Trägheit der Last abgleichen.",
+          "expectedValue": "Längere Rampe mindert OC/OV"
+        },
+        {
+          "title": "Motorkabel & Motor prüfen",
+          "instruction": "Vor Megger-Test Motor vom FU abklemmen.",
+          "expectedValue": "Hohe Isolation, symmetrische Wicklung",
+          "warning": "Nie direkt in FU-Klemmen meggern."
+        },
+        {
+          "title": "Bremswiderstand prüfen",
+          "instruction": "Ohmwert und Chopper-Status prüfen.",
+          "expectedValue": "Entspricht Typenschild"
+        }
+      ],
+      "causesAndFixes": [
+        "Rampe zu steil -> Zeit verlängern oder Bremswiderstand nutzen.",
+        "Erdschluss/Kabelschaden -> Kabel/Motor reparieren.",
+        "Hohe Netzspannung -> Netzdrossel prüfen."
+      ],
+      "tags": [
+        "fu",
+        "frequenzumrichter",
+        "vfd",
+        "überstrom",
+        "überspannung",
+        "oc",
+        "ov"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TSE-01",
+      "category": "wiring_panel",
+      "title": "FI / RCD 30mA löst aus",
+      "summary": "Fehlerstromschutzschalter löst sofort oder sporadisch unter Last aus.",
+      "symptoms": [
+        "FI fällt",
+        "Fehlerstrom",
+        "30mA Fehlauslösung",
+        "lässt sich nicht einschalten"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_220",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Leckstromzange",
+        "Megger",
+        "Multimeter"
+      ],
+      "safetyWarning": "FI niemals überbrücken. Isoliertes Werkzeug verwenden.",
+      "steps": [
+        {
+          "title": "Abgänge wegschalten",
+          "instruction": "Alle Leitungsschutzschalter aus, FI testen.",
+          "expectedValue": "Hält er, liegt Fehler im Abgang"
+        },
+        {
+          "title": "Stromkreise einzeln zuschalten",
+          "instruction": "LS einzeln einschalten bis FI fällt.",
+          "expectedValue": "Fehlerkreis eingrenzen"
+        },
+        {
+          "title": "N-PE-Schluss prüfen",
+          "instruction": "Spannungsfrei Durchgang zwischen N und PE prüfen.",
+          "expectedValue": "Hochohmig offen"
+        },
+        {
+          "title": "Differenzstrom messen",
+          "instruction": "L und N gemeinsam mit Leckstromzange umfassen.",
+          "expectedValue": "Deutlich unter 15mA"
+        }
+      ],
+      "causesAndFixes": [
+        "Feuchtes Gerät/Heizstab -> Trocknen oder tauschen.",
+        "N-PE-Brücke -> Schienen sauber trennen.",
+        "Hohe EMV-Ableitströme -> Lasten auf mehrere FI verteilen."
+      ],
+      "tags": [
+        "fi",
+        "rcd",
+        "fehlerstrom",
+        "30ma",
+        "auslösung"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TSE-02",
+      "category": "wiring_panel",
+      "title": "Leitungsschutzschalter (LS) löst sofort oder unter Last aus",
+      "summary": "LS schaltet sofort (Kurzschluss) oder zeitverzögert (Überlast) ab.",
+      "symptoms": [
+        "LS fällt sofort",
+        "warmer Automat",
+        "Überlast",
+        "Funken"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_220",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Stromzange",
+        "Multimeter",
+        "IR-Thermometer"
+      ],
+      "safetyWarning": "Bei sofortigem Auslösen nicht wiederholt einschalten.",
+      "steps": [
+        {
+          "title": "Laststrom messen",
+          "instruction": "Strom mit Zange mit Nennstrom vergleichen.",
+          "expectedValue": "Unter In (z.B. <16A)"
+        },
+        {
+          "title": "Kurzschluss prüfen",
+          "instruction": "Spannungsfrei L-N und L-PE auf Kurzschluss testen.",
+          "expectedValue": "Kein satter Kurzschluss (<1Ω)"
+        },
+        {
+          "title": "Klemmen thermisch prüfen",
+          "instruction": "Auf Verfärbung oder lockere Schrauben achten.",
+          "expectedValue": "Kühle, feste Anschlüsse"
+        }
+      ],
+      "causesAndFixes": [
+        "Defektes Gerät/Kabel -> Verbraucher trennen.",
+        "Lose Klemme -> Leiter kürzen, korrekt anziehen.",
+        "Überlast -> Stromkreise aufteilen."
+      ],
+      "tags": [
+        "ls",
+        "sicherung",
+        "mcb",
+        "kurzschluss",
+        "überlast"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TSE-03",
+      "category": "wiring_panel",
+      "title": "Nullleiterunterbrechung / Überspannung & Flackern",
+      "summary": "Unterbrochener N im Drehstromnetz erzeugt gefährliche Spannungsüberhöhung.",
+      "symptoms": [
+        "Licht flackert stark",
+        "Spannung >260V",
+        "Brandgeruch"
+      ],
+      "severity": "critical",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 15,
+      "tools": [
+        "True-RMS-Multimeter",
+        "Stromzange",
+        "IR-Thermometer"
+      ],
+      "safetyWarning": "400V-Gefahr an 230V-Geräten! Bei Schwankung Hauptschalter sofort aus.",
+      "steps": [
+        {
+          "title": "Außenleiter gegen N messen",
+          "instruction": "L1-N, L2-N, L3-N unter Last prüfen.",
+          "expectedValue": "220-240V AC auf allen Phasen",
+          "warning": "Starke Asymmetrie = offener N."
+        },
+        {
+          "title": "N-Schiene prüfen",
+          "instruction": "Spannungsfrei Festigkeit und Hitzespuren prüfen.",
+          "expectedValue": "Sichere N-Verbindung"
+        },
+        {
+          "title": "Zuleitung prüfen",
+          "instruction": "N-Pfad bis Zähler/Trafo verfolgen.",
+          "expectedValue": "Kein schwebendes Potential"
+        }
+      ],
+      "causesAndFixes": [
+        "Lose/verbrannte N-Klemme -> Erneuern und nach Drehmoment anziehen.",
+        "Fehler vor dem Hausanschluss -> Netzbetreiber informieren."
+      ],
+      "tags": [
+        "nullleiter",
+        "sternpunktverschiebung",
+        "flackern",
+        "überspannung"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PWR-01",
+      "category": "power_supply",
+      "title": "Schaltnetzteil (SMPS) ohne Ausgang (0V)",
+      "summary": "Netzteil liefert keine DC-Ausgangsspannung.",
+      "symptoms": [
+        "0V Ausgang",
+        "LED aus",
+        "Netzteil tot"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Multimeter",
+        "Trenntrafo",
+        "ESR-Meter"
+      ],
+      "safetyWarning": "Primärelkos halten >300V DC nach dem Ausstecken! Sicher entladen.",
+      "steps": [
+        {
+          "title": "AC-Eingang & Sicherung",
+          "instruction": "Eingangsspannung, Sicherung und Varistor prüfen.",
+          "expectedValue": "Nenn-AC und intakte Sicherung"
+        },
+        {
+          "title": "Primärgleichrichter & Elko",
+          "instruction": "DC-Spannung am Ladeelko messen.",
+          "expectedValue": "~320V DC bei 230V AC",
+          "warning": "Hochspannungsgefahr."
+        },
+        {
+          "title": "Ausgang auf Kurzschluss",
+          "instruction": "Spannungsfrei Sekundärseite gegen GND messen.",
+          "expectedValue": "Kein Kurzschluss"
+        },
+        {
+          "title": "Anlaufwiderstand / PWM-IC",
+          "instruction": "Sichtprüfung auf verbrannte Teile oder dicke Elkos.",
+          "expectedValue": "Unbeschädigte Bauteile"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekte Sicherung/MOSFET -> MOSFET vor Sicherungswechsel testen.",
+        "Kurzschluss Schottky-Diode -> Ersetzen.",
+        "Defekter PWM-IC -> Reparieren oder Netzteil tauschen."
+      ],
+      "tags": [
+        "smps",
+        "netzteil",
+        "0v",
+        "sicherung",
+        "pwm"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PWR-02",
+      "category": "power_supply",
+      "title": "SMPS pfeift / Ausgangsspannung schwankt (Reset)",
+      "summary": "Netzteil tickt/pfeift und bricht unter Last ein.",
+      "symptoms": [
+        "Ticken/Pfeifen",
+        "pulsierende Spannung",
+        "Gerät startet neu",
+        "geblähte Elkos"
+      ],
+      "severity": "medium",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Multimeter",
+        "ESR-Meter",
+        "Oszilloskop"
+      ],
+      "safetyWarning": "Primärseite während Lasttest nicht ungeschützt berühren.",
+      "steps": [
+        {
+          "title": "Ausgang unter Last messen",
+          "instruction": "DC-Spannung und Welligkeit mit Last prüfen.",
+          "expectedValue": "Stabile Nennspannung"
+        },
+        {
+          "title": "Elkos prüfen",
+          "instruction": "Sekundärelkos auf gewölbte Deckel/ESR testen.",
+          "expectedValue": "Flacher Deckel, niedriger ESR"
+        },
+        {
+          "title": "Optokoppler & TL431",
+          "instruction": "Regelkreis auf Stabilität prüfen.",
+          "expectedValue": "Kein Hiccup-Betrieb"
+        }
+      ],
+      "causesAndFixes": [
+        "Trockene Elkos -> Low-ESR 105°C-Elkos einbauen.",
+        "Überlast -> Verbraucher trennen.",
+        "Defekter TL431/Optokoppler -> Tauschen."
+      ],
+      "tags": [
+        "smps",
+        "pfeifen",
+        "elko",
+        "esr",
+        "tl431"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PCB-01",
+      "category": "pcb_electronics",
+      "title": "Leiterplatte (PCB) Kurzschluss auf Versorgungsschiene",
+      "summary": "Kurzschluss nach Masse löst Strombegrenzung aus oder erhitzt Bauteile.",
+      "symptoms": [
+        "0Ω nach GND",
+        "Schiene bricht ein",
+        "heißer IC/Kondensator"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimeter",
+        "Labornetzteil",
+        "Wärmebildkamera / IPA"
+      ],
+      "safetyWarning": "Spannung bei Injektion streng unter Schienennennwert begrenzen (z.B. 1V, 1A).",
+      "steps": [
+        {
+          "title": "Widerstand gegen GND",
+          "instruction": "Kurzgeschlossene Schiene (3.3/5/12/24V) ermitteln.",
+          "expectedValue": "Gesund: hochohmig"
+        },
+        {
+          "title": "Sicht- & Diodentest",
+          "instruction": "Auf defekte MLCC, TVS oder Lötzinnbrücken achten.",
+          "expectedValue": "Keine Brandspuren"
+        },
+        {
+          "title": "Thermische Lecksuche",
+          "instruction": "Mit begrenztem Strom speisen und Hotspot per Kamera/IPA finden.",
+          "expectedValue": "Defektes Teil wird warm"
+        },
+        {
+          "title": "Nach Ausbau prüfen",
+          "instruction": "Nach Entfernen Widerstand erneut messen.",
+          "expectedValue": "Kurzschluss beseitigt"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekter MLCC/Tantal -> Entfernen und ersetzen.",
+        "Defekter MOSFET/TVS -> Ersetzen.",
+        "Lötbrücke -> Mit Flussmittel/Litze bereinigen."
+      ],
+      "tags": [
+        "pcb",
+        "kurzschluss",
+        "mlcc",
+        "mosfet",
+        "tvs",
+        "wärmebild"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PCB-02",
+      "category": "pcb_electronics",
+      "title": "Kalte Lötstelle / Leiterbahnriss / Wackelkontakt",
+      "summary": "Platine reagiert auf Klopfen oder Biegen sporadisch.",
+      "symptoms": [
+        "geht beim Klopfen",
+        "sporadischer Ausfall",
+        "Ringriss am Pad"
+      ],
+      "severity": "low",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Lupe/Mikroskop",
+        "Multimeter",
+        "Lötkolben & Flussmittel"
+      ],
+      "safetyWarning": "Vor Lötarbeiten stromlos schalten und Kondensatoren entladen.",
+      "steps": [
+        {
+          "title": "Belastete Lötstellen prüfen",
+          "instruction": "Stecker, Relais, Spulen unter Lupe betrachten.",
+          "expectedValue": "Glänzende, rissfreie Kegel"
+        },
+        {
+          "title": "Isolierter Klopftest",
+          "instruction": "Vorsichtig mit isoliertem Stift abklopfen.",
+          "expectedValue": "Störstelle eingrenzen"
+        },
+        {
+          "title": "Nachlöten & brücken",
+          "instruction": "Mit Flussmittel nachlöten, Risse mit Draht brücken.",
+          "expectedValue": "Stabile 0Ω-Verbindung"
+        }
+      ],
+      "causesAndFixes": [
+        "Thermisch gerissene Relaispins -> Nachlöten.",
+        "Gerissene Leiterbahn -> Lötstopplack abkratzen und brücken."
+      ],
+      "tags": [
+        "pcb",
+        "kalte lötstelle",
+        "wackelkontakt",
+        "nachlöten"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "APP-01",
+      "category": "appliance_hvac",
+      "title": "NTC-Temperatursensor defekt (Unterbrechung / Kurzschluss)",
+      "summary": "Gerät oder Klimaanlage meldet Sensorfehler wegen falschem Widerstand.",
+      "symptoms": [
+        "Sensorfehler",
+        "falsche Temperatur",
+        "Kompressor/Heizung gesperrt"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 10,
+      "tools": [
+        "Multimeter (Ω)",
+        "Thermometer",
+        "Föhn"
+      ],
+      "safetyWarning": "Vor Zugriff auf Platine Gerät netzfrei schalten.",
+      "steps": [
+        {
+          "title": "Widerstand bei Raumtemp. messen",
+          "instruction": "Mit Datenblatt (5k/10k/50kΩ @25°C) vergleichen.",
+          "expectedValue": "±5% Toleranz"
+        },
+        {
+          "title": "Erwärmungstest",
+          "instruction": "Sonde leicht erwärmen und sinkende Ohm beobachten.",
+          "expectedValue": "Gleichmäßiger Verlauf"
+        },
+        {
+          "title": "Stecker & Kabel prüfen",
+          "instruction": "Auf Feuchte, Korrosion oder Quetschung prüfen.",
+          "expectedValue": "Sauberer Sitz"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekter NTC -> Passenden NTC tauschen.",
+        "Korrodierter Stecker -> Reinigen und abdichten.",
+        "Defekter Spannungsteiler -> Board-Widerstand prüfen."
+      ],
+      "tags": [
+        "ntc",
+        "temperatursensor",
+        "klima",
+        "unterbrechung",
+        "kurzschluss"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "AUT-01",
+      "category": "automation_sensor",
+      "title": "RS485 / Modbus-Kommunikationsabbruch",
+      "summary": "SPS/HMI kann Feldgeräte über RS485 nicht abfragen.",
+      "symptoms": [
+        "Modbus Timeout",
+        "CRC-Fehler",
+        "Gerät offline",
+        "keine RX/TX-LED"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Multimeter",
+        "USB-RS485-Adapter",
+        "Oszilloskop"
+      ],
+      "safetyWarning": "A+/B- Polarität und Bezugsmasse vor der Suche prüfen.",
+      "steps": [
+        {
+          "title": "A/B-Verkabelung prüfen",
+          "instruction": "Linientopologie (kein Stern) und einheitliche Polarität prüfen.",
+          "expectedValue": "Korrekte A+/B- Zuordnung"
+        },
+        {
+          "title": "Abschlusswiderstände messen",
+          "instruction": "Spannungsfrei zwischen A und B messen.",
+          "expectedValue": "~60Ω bei zwei 120Ω Endwiderständen"
+        },
+        {
+          "title": "Serielle Parameter",
+          "instruction": "Baudrate, Parität, Stoppbits und eindeutige Slave-IDs prüfen.",
+          "expectedValue": "Identisch, keine doppelte ID"
+        },
+        {
+          "title": "Schirmung prüfen",
+          "instruction": "Schirm nur einseitig erden.",
+          "expectedValue": "Geringes Gleichtaktrauschen"
+        }
+      ],
+      "causesAndFixes": [
+        "Vertauschte A/B-Adern -> Korrigieren.",
+        "Fehlender/doppelter 120Ω -> Nur Bus-Enden abschließen.",
+        "Doppelte ID / falsche Baud -> Umstellen."
+      ],
+      "tags": [
+        "rs485",
+        "modbus",
+        "timeout",
+        "crc",
+        "120 ohm",
+        "sps"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "AUT-02",
+      "category": "automation_sensor",
+      "title": "SPS Digitaleingang / 24V-Sensorsignal fehlt",
+      "summary": "Sensor schaltet sichtbar, aber SPS-Eingang bleibt AUS.",
+      "symptoms": [
+        "SPS-LED aus",
+        "Sensor-LED an ohne Signal",
+        "Anlage wartet"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 15,
+      "tools": [
+        "Multimeter (DC V)",
+        "Testbrücke"
+      ],
+      "safetyWarning": "Sicherheitsrelevante Eingänge nie dauerhaft in der SPS forcen.",
+      "steps": [
+        {
+          "title": "24V-DC-Versorgung messen",
+          "instruction": "Direkt am Sensorstecker +24V/0V messen.",
+          "expectedValue": "21-26V DC"
+        },
+        {
+          "title": "Ausgangssignal prüfen",
+          "instruction": "Sensor auslösen und Signal gegen 0V (PNP) / +24V (NPN) messen.",
+          "expectedValue": "Sauberer 24V-Pegel"
+        },
+        {
+          "title": "PNP/NPN & Masse prüfen",
+          "instruction": "Sensortyp mit SPS-Eingangskarte abgleichen.",
+          "expectedValue": "Passende Verschaltung"
+        }
+      ],
+      "causesAndFixes": [
+        "Kabelbruch -> Leitung tauschen.",
+        "PNP/NPN-Fehler -> Passenden Sensor oder Koppelrelais nutzen.",
+        "Defekter Optokoppler -> Auf freien Eingang umklemmen."
+      ],
+      "tags": [
+        "sps",
+        "24v",
+        "digitaleingang",
+        "pnp",
+        "npn",
+        "sensor"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "HV-01",
+      "category": "wiring_panel",
+      "title": "Hochspannungsleitung Isolator-Überschlag / Flashover",
+      "summary": "Überschlag durch Verschmutzung, Feuchte oder Risse am Isolator.",
+      "symptoms": [
+        "Überschlag/Koronageräusch",
+        "Distanzschutz löst aus",
+        "Brandspuren"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Fernglas/Wärmebild",
+        "UV-Kamera",
+        "SCADA-Log"
+      ],
+      "safetyWarning": "Niemals spannungsführende HS-Leitungen nähern. Freischaltung, beidseitige Erdung und LOTO zwingend.",
+      "steps": [
+        {
+          "title": "Relaismeldung & Fehlerort",
+          "instruction": "Fehlerphase, Impedanz und km aus Distanzschutz lesen.",
+          "expectedValue": "Fehlerzone eingegrenzt"
+        },
+        {
+          "title": "Witterung & Verschmutzung",
+          "instruction": "Nebel, Salz, Staub oder Regen beurteilen.",
+          "expectedValue": "Hohe Feuchte begünstigt Überschlag"
+        },
+        {
+          "title": "UV-/Wärmebildscan",
+          "instruction": "Aus sicherer Distanz auf Risse oder Korona prüfen.",
+          "expectedValue": "Keine lokalen Hotspots"
+        },
+        {
+          "title": "Spannungsfrei reinigen/tauschen",
+          "instruction": "Defekte Isolatoren wechseln, Strings reinigen.",
+          "expectedValue": "Normgerechte Isolation",
+          "warning": "Ohne Erdung kein Aufstieg."
+        }
+      ],
+      "causesAndFixes": [
+        "Verschmutzung + Feuchte -> Waschen oder RTV-Beschichtung.",
+        "Gerissene Kappe -> Isolator tauschen.",
+        "Lose Klemme -> Nachziehen/reinigen."
+      ],
+      "tags": [
+        "hochspannung",
+        "hs",
+        "hv",
+        "flashover",
+        "isolator",
+        "korona"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "SWY-01",
+      "category": "wiring_panel",
+      "title": "Schaltanlage SF6-Leistungsschalter Niederdruckalarm",
+      "summary": "Warnstufe 1 oder Sperre Stufe 2 durch Leck oder Kälte.",
+      "symptoms": [
+        "SF6-Alarm",
+        "Schaltersperre/Lockout",
+        "Manometer gelb/rot"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "SF6-Lecksucher",
+        "Manometer",
+        "Drehmomentschlüssel",
+        "PSA"
+      ],
+      "safetyWarning": "SF6 verdrängt Sauerstoff; zersetztes Gas ist giftig. Bei Lockout nicht schalten.",
+      "steps": [
+        {
+          "title": "Temperatur-Druck-Kurve",
+          "instruction": "Mit 20°C-Referenzkurve auf dem Typenschild abgleichen.",
+          "expectedValue": "Kälte vs. echtes Leck trennen"
+        },
+        {
+          "title": "Alarmstufe prüfen",
+          "instruction": "Stufe 1 Warnung oder Stufe 2 Blockade?",
+          "expectedValue": "Sperre beachten"
+        },
+        {
+          "title": "Flansche & Ventile prüfen",
+          "instruction": "Dichtungen, Rohrleitungen und Dichtewächter scannen.",
+          "expectedValue": "Kein ppm-Anstieg"
+        },
+        {
+          "title": "Fachgerecht nachfüllen",
+          "instruction": "Leck beheben und nur mit zertifiziertem SF6 füllen.",
+          "expectedValue": "Nominaler 20°C-Druck",
+          "warning": "Kein Lichtbogengas einatmen."
+        }
+      ],
+      "causesAndFixes": [
+        "Kälteabfall -> Erst Kurve prüfen.",
+        "Ventil-/O-Ring-Leck -> Dichtung erneuern.",
+        "Defekter Dichtewächter -> Mit Manometer prüfen und tauschen."
+      ],
+      "tags": [
+        "schaltanlage",
+        "sf6",
+        "leistungsschalter",
+        "niederdruck",
+        "lockout"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "SWY-02",
+      "category": "wiring_panel",
+      "title": "Trennschalter / Erdungsschalter klemmt oder schaltet nicht",
+      "summary": "Blockierung durch Verriegelung, Mechanik oder Motorantrieb.",
+      "symptoms": [
+        "keine Bewegung",
+        "halb offen",
+        "Motorsicherung fällt"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Wärmebild",
+        "Multimeter",
+        "Handkurbel",
+        "Schaltplan"
+      ],
+      "safetyWarning": "Trennschalter nie unter Last schalten. Verriegelungen nie blind brücken.",
+      "steps": [
+        {
+          "title": "Verriegelungskette prüfen",
+          "instruction": "LS offen, Erderstatus und Hilfskontakte prüfen.",
+          "expectedValue": "Steuerspannung liegt an"
+        },
+        {
+          "title": "Sicherung & Endschalter",
+          "instruction": "Steuersicherung, Thermorelais und Endlagenschalter messen.",
+          "expectedValue": "Korrekte Schaltpunkte"
+        },
+        {
+          "title": "Mechanik & Messer prüfen",
+          "instruction": "Spannungsfrei auf Rost, Eis oder Versatz achten.",
+          "expectedValue": "Messer sitzen sauber"
+        },
+        {
+          "title": "Wärmebildkontrolle",
+          "instruction": "Nach Schaltung Kontakte thermisch vergleichen.",
+          "expectedValue": "Symmetrische Temperatur"
+        }
+      ],
+      "causesAndFixes": [
+        "Oxidierter Hilfskontakt -> Reinigen/tauschen.",
+        "Schwergängiges Getriebe/Eis -> Schmieren, Heizung prüfen.",
+        "Verstellter Endschalter -> Neu justieren."
+      ],
+      "tags": [
+        "schaltanlage",
+        "trennschalter",
+        "erdungsschalter",
+        "verriegelung"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TRF-01",
+      "category": "wiring_panel",
+      "title": "Leistungstransformator Buchholz-Alarm oder Auslösung",
+      "summary": "Gasbildung oder Ölstoß im Kessel löst Buchholzschutz aus.",
+      "symptoms": [
+        "Buchholz-Alarm",
+        "Buchholz-Auslösung",
+        "Gasblasen im Schauglas"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Gasspritze",
+        "DGA-Kit",
+        "Multimeter",
+        "Megger"
+      ],
+      "safetyWarning": "Nach Buchholz-TRIP Transformator NIEMALS ohne DGA und Prüfung wieder zuschalten!",
+      "steps": [
+        {
+          "title": "Alarm vs. Trip trennen",
+          "instruction": "Langsame Gasansammlung oder Ölstoß-Klappe erfassen.",
+          "expectedValue": "Bei Trip außer Betrieb lassen"
+        },
+        {
+          "title": "Gasfarbe & DGA-Probe",
+          "instruction": "DGA-Analyse zur Trennung von Luft vs. Lichtbogengas.",
+          "expectedValue": "Farblos=Luft; dunkel/stechend=Fehler"
+        },
+        {
+          "title": "Ölstand & Kühlung prüfen",
+          "instruction": "Ausdehnungsgefäß, OTI/WTI und Lüfter prüfen.",
+          "expectedValue": "Passender Ölstand"
+        },
+        {
+          "title": "Isolations-/Wicklungstest",
+          "instruction": "Spannungsfrei Megger, TTR und Widerstand messen.",
+          "expectedValue": "Symmetrisch, hochohmig",
+          "warning": "Kein offenes Feuer bei Probe."
+        }
+      ],
+      "causesAndFixes": [
+        "Luft nach Wartung -> Kontrolliert entlüften.",
+        "Innerer Lichtbogen -> DGA-geführte Revision.",
+        "Ölverlust -> Leck beheben, vakuumfüllen."
+      ],
+      "tags": [
+        "transformator",
+        "buchholz",
+        "dga",
+        "gasrelais",
+        "trip"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TRF-02",
+      "category": "wiring_panel",
+      "title": "Transformator hohe Öl- / Wicklungstemperatur (OTI/WTI)",
+      "summary": "Überhitzung durch Überlast, Lüfter-/Pumpenausfall oder verschmutzte Radiatoren.",
+      "symptoms": [
+        "OTI/WTI Alarm",
+        "Lüfter aus/falsch herum",
+        "schmutzige Radiatoren"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Wärmebildkamera",
+        "Stromzange",
+        "Multimeter"
+      ],
+      "safetyWarning": "Von laufenden Lüftern und heißen Ölleitungen fernhalten.",
+      "steps": [
+        {
+          "title": "Lastströme prüfen",
+          "instruction": "kVA/A mit Typenschild vergleichen.",
+          "expectedValue": "Innerhalb Nennlast"
+        },
+        {
+          "title": "Lüfter & Ölpumpen testen",
+          "instruction": "Stufen, Drehrichtung und Ströme kontrollieren.",
+          "expectedValue": "Sauberer Luftstrom"
+        },
+        {
+          "title": "Radiatoren & Ventile prüfen",
+          "instruction": "Absperrklappen offen, Lamellen sauber?",
+          "expectedValue": "Oben warm, unten spürbar kühler"
+        },
+        {
+          "title": "OTI/WTI abgleichen",
+          "instruction": "Anzeige mit IR-Messung gegenprüfen.",
+          "expectedValue": "Stimmt überein"
+        }
+      ],
+      "causesAndFixes": [
+        "Defektes Lüfterrelais -> Defekten Lüfter trennen.",
+        "Verschmutzte Lamellen -> Spannungsfrei reinigen.",
+        "Innerer Fehler -> Per DGA ausschließen."
+      ],
+      "tags": [
+        "transformator",
+        "oti",
+        "wti",
+        "radiator",
+        "überhitzung"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "MV-01",
+      "category": "wiring_panel",
+      "title": "MS-Schaltanlage Teilentladung / Korona / Erwärmung",
+      "summary": "Teilentladung an Endverschluss, Sammelschiene oder Wandler (6-36 kV).",
+      "symptoms": [
+        "Knister-/Ozongeruch",
+        "hoher TEV/Ultraschallwert",
+        "warme Zellentür"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "TEV/Ultraschall-Detektor",
+        "Wärmebild",
+        "Hygrometer"
+      ],
+      "safetyWarning": "MS-Zellentür unter Spannung nie öffnen. Störlichtbogen-PSA Pflicht.",
+      "steps": [
+        {
+          "title": "Raumfeuchte & Heizung",
+          "instruction": "Kondenswasser, Lecks und Zellenheizung prüfen.",
+          "expectedValue": "Rel. Feuchte ideal <60%"
+        },
+        {
+          "title": "TEV-/Ultraschallscan",
+          "instruction": "Geschlossene Zellen an Kabel, Schiene und LS scannen.",
+          "expectedValue": "Kein Sprung über Grundrauschen"
+        },
+        {
+          "title": "IR-Fenster prüfen",
+          "instruction": "Temperaturdifferenz zwischen Phasen erfassen.",
+          "expectedValue": "Geringes ΔT"
+        },
+        {
+          "title": "Spannungsfrei reinigen",
+          "instruction": "Staub/Kriechspuren entfernen, Bolzen anziehen.",
+          "expectedValue": "Trockene, saubere Flächen"
+        }
+      ],
+      "causesAndFixes": [
+        "Feuchte + Staub -> Heizung reparieren, entfeuchten.",
+        "Fehlerhafter Endverschluss -> Neu fertigen.",
+        "Lose Schiene -> Reinigen und nachziehen."
+      ],
+      "tags": [
+        "ms",
+        "mittelspannung",
+        "teilentladung",
+        "pd",
+        "korona",
+        "ozon"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "MV-02",
+      "category": "wiring_panel",
+      "title": "MS-Schutzrelais Überstrom (50/51) oder Erdschluss (50N/51N)",
+      "summary": "Abgang schaltet wegen Kurzschluss, Erdschluss oder Fehlkoordination ab.",
+      "symptoms": [
+        "50/51 oder 50N/51N LED",
+        "Abgang tot",
+        "hoher Fehlerstrom"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "Relaissoftware",
+        "Megger 2.5-5kV",
+        "Kabelfehlerorter",
+        "Plan"
+      ],
+      "safetyWarning": "Abgang nicht wiederholt ohne Ursachenklärung einschalten.",
+      "steps": [
+        {
+          "title": "Störschrieb auslesen",
+          "instruction": "Fehlerphase, Io und Abschaltzeit prüfen.",
+          "expectedValue": "3-Phasen vs. Erdschluss"
+        },
+        {
+          "title": "Kabeltrasse & Enden prüfen",
+          "instruction": "Auf Wasser, Bagger- oder Endverschlussschäden achten.",
+          "expectedValue": "Unbeschädigt"
+        },
+        {
+          "title": "Megger-Isolationstest",
+          "instruction": "Kabel frei schalten, Phase-Erde und Phase-Phase prüfen.",
+          "expectedValue": "Hohe MΩ/GΩ",
+          "warning": "Vor/nach Test erden."
+        },
+        {
+          "title": "Staffelung prüfen",
+          "instruction": "Wandlerverhältnis und Auslösekennlinie abgleichen.",
+          "expectedValue": "Saubere Selektivität"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekte Muffe/Endverschluss -> Neu setzen.",
+        "Einschaltstrom -> Kennlinie anpassen.",
+        "Falsche Wandlerpolarität -> Korrigieren."
+      ],
+      "tags": [
+        "ms",
+        "50/51",
+        "50n/51n",
+        "erdschluss",
+        "überstrom",
+        "relais"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "LV-01",
+      "category": "wiring_panel",
+      "title": "NS-Hauptverteilung ACB spannt nicht, schließt nicht oder wird heiß",
+      "summary": "Offener Leistungsschalter (400V) schließt nicht oder Sammelschiene überhitzt.",
+      "symptoms": [
+        "ACB schließt nicht",
+        "Spannmotor läuft/tot",
+        "heiße Schiene"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Wärmebild",
+        "Multimeter",
+        "Stromzange",
+        "LOTO"
+      ],
+      "safetyWarning": "Hohe Kurzschlussenergie! Beim Ausfahren Lichtbogen-PSA tragen.",
+      "steps": [
+        {
+          "title": "Federspeicher & Unterspannungsauslöser",
+          "instruction": "Hilfsspannung, UVR-Spule und 'Charged'-Anzeige prüfen.",
+          "expectedValue": "UVR angezogen, Feder gespannt"
+        },
+        {
+          "title": "Auslöser zurücksetzen",
+          "instruction": "Trip-Unit-Alarm und mechanischen Reset prüfen.",
+          "expectedValue": "Komplett quittiert"
+        },
+        {
+          "title": "Sammelschiene scannen",
+          "instruction": "Unter Last Anschlüsse per Wärmebild prüfen.",
+          "expectedValue": "Geringes, gleiches ΔT"
+        },
+        {
+          "title": "Kontakte & Einschub prüfen",
+          "instruction": "TEST/CONNECTED-Schalter und Tulpenkontakte prüfen.",
+          "expectedValue": "Kein Abbrand"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekter UVR -> Sicherung/Spule tauschen.",
+        "Defekter Spannmotor -> Baugruppe wechseln.",
+        "Lose Schiene -> Reinigen und drehmomentanziehen."
+      ],
+      "tags": [
+        "ns",
+        "acb",
+        "leistungsschalter",
+        "uvr",
+        "sammelschiene"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "LV-02",
+      "category": "wiring_panel",
+      "title": "NS-Kompensation Kondensator defekt / Oberschwingungen",
+      "summary": "Geblähte Kondensatoren, häufige Sicherungsauslösungen oder hohe THD.",
+      "symptoms": [
+        "schlechter cos phi",
+        "Sicherungen fallen",
+        "Schütz verschweißt"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Netzanalysator",
+        "Kapazitätsmessgerät",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Kondensatoren halten Ladung! Entladewiderstände abwarten/prüfen.",
+      "steps": [
+        {
+          "title": "Entladen & Sichtprüfung",
+          "instruction": "Auf Beulen, Ölverlust oder verbrannte Klemmen prüfen.",
+          "expectedValue": "Intakte Gehäuse"
+        },
+        {
+          "title": "Spannung & THD messen",
+          "instruction": "5., 7., 11. Oberschwingung prüfen.",
+          "expectedValue": "Resonanzgefahr beachten"
+        },
+        {
+          "title": "Kapazität & Strom messen",
+          "instruction": "µF und Phasenströme mit Typenschild vergleichen.",
+          "expectedValue": "±5-10% Toleranz"
+        },
+        {
+          "title": "Kondensatorschütz prüfen",
+          "instruction": "Auf verschweißte/abgebrannte Kontakte prüfen.",
+          "expectedValue": "Saubere Kontakte"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekter Kondensator -> Stufe tauschen.",
+        "Oberschwingungsresonanz -> 7%/14%-Drosseln nachrüsten.",
+        "Falsches Schütz -> Kondensatorschütze nutzen."
+      ],
+      "tags": [
+        "ns",
+        "kompensation",
+        "kondensator",
+        "oberschwingungen",
+        "thd"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "SWY-03",
+      "category": "power_supply",
+      "title": "Schaltanlage 110V/220V DC Batterie- / Gleichrichterstörung",
+      "summary": "DC-Erdschluss, Spannungsabfall oder heiße Batterieblöcke.",
+      "symptoms": [
+        "DC-Erdschluss (+/-)",
+        "Gleichrichter-Störung",
+        "heiße/geblähte Batterie"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Multimeter",
+        "DC-Stromzange",
+        "Batterietester",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Ein zweiter Erdschluss kann Fehlauslösungen verursachen! Funken im Batterieraum verboten.",
+      "steps": [
+        {
+          "title": "Gleichrichter prüfen",
+          "instruction": "Float/Boost-Spannung, AC-Eingang und Lüfter prüfen.",
+          "expectedValue": "Stabile Erhaltungsspannung"
+        },
+        {
+          "title": "Einzelblöcke messen",
+          "instruction": "Spannung und Temperatur jedes Blocks notieren.",
+          "expectedValue": "Gleichmäßige Werte"
+        },
+        {
+          "title": "DC-Erdschluss eingrenzen",
+          "instruction": "+/- gegen Erde messen, Abgänge gezielt trennen.",
+          "expectedValue": "Symmetrische Spannung",
+          "warning": "Schutzversorgung nicht blind abschalten."
+        },
+        {
+          "title": "Lüftung & Pole prüfen",
+          "instruction": "Wasserstoffabzug und Sulfatierung prüfen.",
+          "expectedValue": "Saubere Pole"
+        }
+      ],
+      "causesAndFixes": [
+        "Defektes Gleichrichtermodul -> Karte tauschen.",
+        "Schwache Zelle -> Gleichwertig ersetzen.",
+        "Feuchtes Feldkabel -> Isolieren und reparieren."
+      ],
+      "tags": [
+        "110v dc",
+        "220v dc",
+        "gleichrichter",
+        "batterie",
+        "dc-erdschluss"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "HV-02",
+      "category": "wiring_panel",
+      "title": "NGR-Erdungswiderstand oder Überspannungsableiter defekt",
+      "summary": "Schaden nach Blitzschlag oder Übertemperatur/Unterbrechung am NGR.",
+      "symptoms": [
+        "hoher Ableitstrom/Zähler",
+        "gerissener Ableiter",
+        "NGR überhitzt"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Leckstromzange",
+        "Wärmebild",
+        "Ohmmeter",
+        "Erdungsmesser"
+      ],
+      "safetyWarning": "Ohne NGR fehlt Erdschlussschutz. Ableiter nur geerdet nähern.",
+      "steps": [
+        {
+          "title": "Zähler & Leckstrom lesen",
+          "instruction": "Mit Basiswerten vergleichen.",
+          "expectedValue": "Steigender Wirkstrom zeigt Alterung"
+        },
+        {
+          "title": "Wärmebildvergleich",
+          "instruction": "Alle Phasen aus sicherer Distanz vergleichen.",
+          "expectedValue": "Gleiche Temperatur"
+        },
+        {
+          "title": "NGR messen (frei)",
+          "instruction": "Gesamtohmwert und Rahmenisolation prüfen.",
+          "expectedValue": "Passend zum Typenschild"
+        },
+        {
+          "title": "Erdungsband & Wandler",
+          "instruction": "Auf Korrosion und feste Schrauben prüfen.",
+          "expectedValue": "Feste Erdung"
+        }
+      ],
+      "causesAndFixes": [
+        "Gealterter Ableiter -> Tauschen, kurze Erdleitung.",
+        "Defektes NGR-Element -> Ersetzen, Relaiszeit prüfen.",
+        "Korrodierte Erdung -> Reinigen und testen."
+      ],
+      "tags": [
+        "ableiter",
+        "ngr",
+        "erdungswiderstand",
+        "blitz",
+        "erdung"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "MV-03",
+      "category": "wiring_panel",
+      "title": "HS/MS-Erdkabel Endverschluss- oder Muffenschaden",
+      "summary": "Feuchte, falsche Schirmerdung oder lose Klemme.",
+      "symptoms": [
+        "Kriechspuren/Rauch",
+        "Dauererdschluss",
+        "nasser Kabelgraben"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Wärmebild",
+        "TE-Detektor",
+        "Megger/Tan Delta",
+        "Presszange"
+      ],
+      "safetyWarning": "Vor und nach jedem HS-Test Kabel komplett entladen und erden.",
+      "steps": [
+        {
+          "title": "Sicht- & Wärmebild",
+          "instruction": "Schirme, Brandspuren und Erdungsgeflecht prüfen.",
+          "expectedValue": "Keine Kohlespuren"
+        },
+        {
+          "title": "Schirmerdung prüfen",
+          "instruction": "Ein- oder beidseitige Erdung laut Konzept.",
+          "expectedValue": "Keine unnötigen Mantelströme"
+        },
+        {
+          "title": "Isolation messen",
+          "instruction": "Alle 3 Phasen per Megger vergleichen.",
+          "expectedValue": "Symmetrisch hochohmig"
+        },
+        {
+          "title": "Graben & Biegeradius",
+          "instruction": "Stehendes Wasser und Knicke prüfen.",
+          "expectedValue": "Trockene Trasse"
+        }
+      ],
+      "causesAndFixes": [
+        "Feuchter Endverschluss -> Neu fertigen.",
+        "Schlechte Pressung -> Mit richtiger Matrize pressen.",
+        "Mantelschaden -> Wasserdichte Reparaturmuffe."
+      ],
+      "tags": [
+        "ms-kabel",
+        "hs-kabel",
+        "endverschluss",
+        "muffe",
+        "schirmerdung"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "GEN-01",
+      "category": "motor_drive",
+      "title": "Synchrongenerator erzeugt keine Spannung (Erregung / AVR)",
+      "summary": "Maschine läuft auf Nenndrehzahl ohne Ausgangsspannung.",
+      "symptoms": [
+        "0V oder Restspannung",
+        "AVR-Alarm",
+        "Erregersicherung defekt"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Multimeter",
+        "Stromzange",
+        "Megger",
+        "Diodentester"
+      ],
+      "safetyWarning": "Vor Arbeit an rotierenden Dioden/Wicklungen anhalten und sichern.",
+      "steps": [
+        {
+          "title": "Restspannung messen",
+          "instruction": "Spannung ohne Last/PMG prüfen.",
+          "expectedValue": "PMG liefert Spannung"
+        },
+        {
+          "title": "AVR-Sicherung & Sensing",
+          "instruction": "Zuleitung und Messleitungen prüfen.",
+          "expectedValue": "Intakt, durchgängig"
+        },
+        {
+          "title": "Rotierende Dioden testen",
+          "instruction": "Jede Diode und Varistor prüfen.",
+          "expectedValue": "Einseitige Durchlassrichtung"
+        },
+        {
+          "title": "Stator/Rotor meggern",
+          "instruction": "AVR abklemmen vor Megger-Test.",
+          "expectedValue": "Über OEM-Minimum",
+          "warning": "AVR nie meggern."
+        }
+      ],
+      "causesAndFixes": [
+        "Defekter AVR -> Tauschen und einstellen.",
+        "Defekte Diode/Varistor -> Satzweise wechseln.",
+        "Verlorener Restmagnetismus -> Nach Handbuch anregen."
+      ],
+      "tags": [
+        "generator",
+        "avr",
+        "erregung",
+        "pmg",
+        "rotierende diode"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "GEN-02",
+      "category": "motor_drive",
+      "title": "Generator Parallelschaltung / Synchronisationsfehler",
+      "summary": "Einheit synchronisiert nicht oder pendelt in kW/kVAr.",
+      "symptoms": [
+        "Synchroskop unruhig",
+        "Schalter schließt nicht",
+        "kW/kVAr-Pendeln"
+      ],
+      "severity": "critical",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Netzanalysator",
+        "Multimeter",
+        "Drehfeldmesser",
+        "SPS"
+      ],
+      "safetyWarning": "Fehlsynchronisation zerstört Welle! Synchrocheck (25) nie brücken.",
+      "steps": [
+        {
+          "title": "4 Bedingungen prüfen",
+          "instruction": "ΔV, Δf, Δφ und Drehfeld mit Schiene vergleichen.",
+          "expectedValue": "Im Toleranzfenster"
+        },
+        {
+          "title": "Regler-Droop prüfen",
+          "instruction": "Parallelbetrieb in Droop mit gleicher %.",
+          "expectedValue": "Gleichmäßige Lastverteilung"
+        },
+        {
+          "title": "VT/CT-Polarität prüfen",
+          "instruction": "Vorzeichen von kW/kVAr prüfen.",
+          "expectedValue": "Positiver kW unter Last"
+        },
+        {
+          "title": "Lastteilungsbus prüfen",
+          "instruction": "CAN/Ethernet und Abschluss prüfen.",
+          "expectedValue": "Gleiche Auslastung sichtbar"
+        }
+      ],
+      "causesAndFixes": [
+        "Unruhiger Regler/MPU -> Spalt & PID anpassen.",
+        "Falscher Droop-Wandler -> Polarität korrigieren.",
+        "Falsches Drehfeld -> Spannungsfrei prüfen."
+      ],
+      "tags": [
+        "synchronisation",
+        "parallelschaltung",
+        "droop",
+        "governor",
+        "avr",
+        "powership"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "GEN-03",
+      "category": "wiring_panel",
+      "title": "Rückleistung (32) oder Statorerdschluss (64G)",
+      "summary": "Paralleler Generator motorisiert oder hat Erdschluss.",
+      "symptoms": [
+        "32 Rückleistung",
+        "negativer kW",
+        "64G/59N Trip"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Relaislog",
+        "Multimeter",
+        "Megger"
+      ],
+      "safetyWarning": "Verzögerung nicht blind erhöhen; Antriebsproblem zuerst beheben.",
+      "steps": [
+        {
+          "title": "kW-Richtung im Log",
+          "instruction": "Höhe und Dauer des negativen kW prüfen.",
+          "expectedValue": "Echtes Motorisieren erkennen"
+        },
+        {
+          "title": "Antriebsseite prüfen",
+          "instruction": "Kraftstoff/Regler oder Dampf/Wasserventil prüfen.",
+          "expectedValue": "Stabile Zufuhr"
+        },
+        {
+          "title": "Stator meggern",
+          "instruction": "Vom Netz trennen und Isolation messen.",
+          "expectedValue": "Trocken und sauber"
+        },
+        {
+          "title": "Relaiseinstellungen prüfen",
+          "instruction": "2-10% und Zeitverzögerung prüfen.",
+          "expectedValue": "Keine Fehlauslösung"
+        }
+      ],
+      "causesAndFixes": [
+        "Klemmendes Ventil/Filter -> Reinigen/kalibrieren.",
+        "Niedrige Sync-Drehzahl -> Leicht über Netzfrequenz.",
+        "Feuchte Wicklung -> Heizung prüfen, trocknen."
+      ],
+      "tags": [
+        "rückleistung",
+        "32",
+        "64g",
+        "generator",
+        "statorerdschluss"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "DSL-01",
+      "category": "motor_drive",
+      "title": "Dieselgenerator dreht nicht an oder geht sofort aus",
+      "summary": "Schwache Batterie, Luft im Kraftstoff, Magnetventil oder Sicherheitskette.",
+      "symptoms": [
+        "langsames/kein Drehen",
+        "dreht ohne Zündung",
+        "stoppt nach 3-10s"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Multimeter",
+        "Batterietester",
+        "Handpumpe",
+        "ECM-Leser"
+      ],
+      "safetyWarning": "Not-Aus, Überdrehzahl und Öldruckschutz nie brücken. Starter abkühlen lassen.",
+      "steps": [
+        {
+          "title": "Startspannung messen",
+          "instruction": "Ruhe- und Startspannung an 12/24V-Batterie prüfen.",
+          "expectedValue": "Bei 24V >~18V beim Start"
+        },
+        {
+          "title": "Abstellmagnet & Sicherheit",
+          "instruction": "Not-Aus, Magnetventil und Ölschalter prüfen.",
+          "expectedValue": "Nenn-DC am Ventil"
+        },
+        {
+          "title": "Filter & Entlüften",
+          "instruction": "Wasserabscheider prüfen und entlüften.",
+          "expectedValue": "Ohne Luft/Wasser"
+        },
+        {
+          "title": "MPU-Signal/ECM prüfen",
+          "instruction": "Drehzahlsignal beim Start prüfen.",
+          "expectedValue": "Sauberes Signal (150-300 rpm)"
+        }
+      ],
+      "causesAndFixes": [
+        "Schwache Batterie -> Satz tauschen.",
+        "Verstopfter Filter/Wasser -> Wechseln & entlüften.",
+        "Defekter MPU -> Reinigen & Spalt einstellen."
+      ],
+      "tags": [
+        "dieselgenerator",
+        "startet nicht",
+        "luft",
+        "abstellmagnet",
+        "24v"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "DSL-02",
+      "category": "motor_drive",
+      "title": "Diesel/HFO Separator- oder Einspritzdruckstörung",
+      "summary": "Zu niedriger Raildruck, falsche Viskosität oder schlechte Trennung.",
+      "symptoms": [
+        "niedriger Raildruck",
+        "Separator-Alarm",
+        "starker Rauch"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Manometer",
+        "IR-Thermometer",
+        "Probeglas",
+        "Filterkit"
+      ],
+      "safetyWarning": "HFO hat 90-135°C unter Druck! Gesichtsschutz und Hitzehandschuhe tragen.",
+      "steps": [
+        {
+          "title": "HFO-Temperatur/Viskosität",
+          "instruction": "Heizer und Viskositätsregler prüfen.",
+          "expectedValue": "Im OEM-Fenster"
+        },
+        {
+          "title": "Booster & Filter-ΔP",
+          "instruction": "Druckdifferenz am Doppelfilter prüfen.",
+          "expectedValue": "Hohes ΔP = verstopft"
+        },
+        {
+          "title": "Separator prüfen",
+          "instruction": "Wasserdichtung, Entschlammung und Teller prüfen.",
+          "expectedValue": "Sauberer Kraftstoff"
+        },
+        {
+          "title": "Abgastemp. je Zylinder",
+          "instruction": "EGT-Vergleich zwischen Zylindern.",
+          "expectedValue": "Ausreißer = Injektorfehler"
+        }
+      ],
+      "causesAndFixes": [
+        "Verstopfter Filter -> Umschalten und tauschen.",
+        "Heizer defekt -> Ventil/Heizstab reparieren.",
+        "Defekter Injektor -> Prüfen und ersetzen."
+      ],
+      "tags": [
+        "diesel",
+        "hfo",
+        "separator",
+        "injektor",
+        "viskosität",
+        "powership"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "DSL-03",
+      "category": "motor_drive",
+      "title": "Dieselmotor niedriger Öldruck / hohe Lagertemperatur",
+      "summary": "Kritischer Alarm durch Ölpumpe, Ventil, Kühler oder Verdünnung.",
+      "symptoms": [
+        "Öldruck-Trip",
+        "hohe Öltemp.",
+        "überfüllt/milchig"
+      ],
+      "severity": "critical",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Mechanisches Manometer",
+        "Ölprobe",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Bei niedrigem Öldruck sofort stoppen — sonst Motorschaden in Sekunden!",
+      "steps": [
+        {
+          "title": "Mechanisch gegenprüfen",
+          "instruction": "Sensorwert mit Manometer vergleichen.",
+          "expectedValue": "Stimmt überein"
+        },
+        {
+          "title": "Stand, Geruch & Farbe",
+          "instruction": "Auf Diesel, Schaum oder Wasser prüfen.",
+          "expectedValue": "Sauberes Öl"
+        },
+        {
+          "title": "Filter & Ölkühler ΔP",
+          "instruction": "Filter und Kühler-ΔT messen.",
+          "expectedValue": "Saubere Kühlung"
+        },
+        {
+          "title": "Druckregelventil & Ölanalyse",
+          "instruction": "Auf Metallabrieb (Fe/Cu/Pb) testen.",
+          "expectedValue": "Geringe Verschleißwerte"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekter Sensor -> Bei normalem Manometer tauschen.",
+        "Kraftstoff/Wasser im Öl -> Ursache beheben, Ölwechsel.",
+        "Verschlissene Pumpe/Filter -> Filter tauschen, Pumpe prüfen."
+      ],
+      "tags": [
+        "öldruck",
+        "diesel",
+        "lagertemperatur",
+        "ölkühler",
+        "trip"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "RAD-01",
+      "category": "appliance_hvac",
+      "title": "Kühlersystem Überhitzung / Kühlmittelverlust",
+      "summary": "Hohe HT/LT-Temperatur durch schmutzige Lamellen, Thermostat oder Lüfter.",
+      "symptoms": [
+        "Überhitzungs-Trip",
+        "niedriger Ausgleichsbehälter",
+        "heißer Rücklauf"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Wärmebild",
+        "Druckprüfer",
+        "Refraktometer",
+        "Stromzange"
+      ],
+      "safetyWarning": "Heißen Kühlerdeckel NIEMALS öffnen! Erst abkühlen und drucklos machen.",
+      "steps": [
+        {
+          "title": "Stand & Lecks prüfen",
+          "instruction": "Schläuche, Schellen, Pumpe und Netz kontrollieren.",
+          "expectedValue": "Konstanter Stand"
+        },
+        {
+          "title": "Lamellen & Luftstrom",
+          "instruction": "Auf Staub, Öl, Pollen oder verbogene Lamellen achten.",
+          "expectedValue": "Freier Luftdurchsatz"
+        },
+        {
+          "title": "Thermostat prüfen",
+          "instruction": "Oberen und unteren Schlauch beim Aufwärmen messen.",
+          "expectedValue": "Rücklauf spürbar kühler"
+        },
+        {
+          "title": "Lüfter/Riemen/Kupplung",
+          "instruction": "Spannung, Visco-Kupplung und Motorstrom prüfen.",
+          "expectedValue": "Korrekte Richtung"
+        }
+      ],
+      "causesAndFixes": [
+        "Verschmutztes Netz -> Schonend reinigen.",
+        "Klemmender Thermostat -> Tauschen & entlüften.",
+        "Leck/Luft -> Abdichten, Frostschutz prüfen."
+      ],
+      "tags": [
+        "kühler",
+        "überhitzung",
+        "kühlmittel",
+        "thermostat",
+        "frostschutz"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "RAD-02",
+      "category": "appliance_hvac",
+      "title": "Kühlerlüfter / Pumpenkavitation & Luft im System",
+      "summary": "Temperaturschwankungen durch Lufteinschluss, defekten Deckel oder Saugproblem.",
+      "symptoms": [
+        "Temperatur schwankt stark",
+        "Blasen im Behälter",
+        "Pumpe rasselt"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Manometer",
+        "CO-Testkit",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Vor Entlüften abkühlen und Druck abbauen.",
+      "steps": [
+        {
+          "title": "Deckel & Behälter testen",
+          "instruction": "Öffnungsdruck und Membran prüfen.",
+          "expectedValue": "Hält Nenndruck"
+        },
+        {
+          "title": "Hochpunkte entlüften",
+          "instruction": "Entlüfter öffnen bis blasenfrei Flüssigkeit kommt.",
+          "expectedValue": "Keine Luft"
+        },
+        {
+          "title": "Saugseite prüfen",
+          "instruction": "Ventile offen, Schmutzfänger sauber?",
+          "expectedValue": "Ruhiger Lauf"
+        },
+        {
+          "title": "CO-Abgastest",
+          "instruction": "Bei anhaltenden Blasen Abgas im Wasser prüfen.",
+          "expectedValue": "Negativ"
+        }
+      ],
+      "causesAndFixes": [
+        "Luft im Kreis -> Sauber entlüften.",
+        "Defekter Deckel -> Ersetzen.",
+        "Kopfdichtung/Riss -> Bei positivem CO reparieren."
+      ],
+      "tags": [
+        "kühler",
+        "kavitation",
+        "entlüften",
+        "wasserpumpe"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TRB-01",
+      "category": "motor_drive",
+      "title": "Turbolader niedriger Ladedruck / schwarzer Rauch",
+      "summary": "Leck, verstopfter Filter/Ladeluftkühler oder Turboschaden.",
+      "symptoms": [
+        "schwarzer Rauch",
+        "niedriger Boost",
+        "hohe EGT, wenig Leistung"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Manometer/Rauchtester",
+        "Wärmebild",
+        "ΔP-Messer"
+      ],
+      "safetyWarning": "Turbo ist sehr heiß und dreht extrem schnell. Keine Fremdkörper einsaugen!",
+      "steps": [
+        {
+          "title": "Luftfilter & ΔP prüfen",
+          "instruction": "Filteranzeige und eingezogene Schläuche prüfen.",
+          "expectedValue": "Freier Einlass"
+        },
+        {
+          "title": "Ladeluftkühler & Schläuche",
+          "instruction": "Auf Öl, Risse und Pfeifen unter Druck achten.",
+          "expectedValue": "Dicht"
+        },
+        {
+          "title": "Wastegate / VGT prüfen",
+          "instruction": "Gängigkeit der Verstellung testen.",
+          "expectedValue": "Kein Klemmen"
+        },
+        {
+          "title": "Abgasgegendruck prüfen",
+          "instruction": "Auf Verkokung achten.",
+          "expectedValue": "Druck steigt mit Last"
+        }
+      ],
+      "causesAndFixes": [
+        "Verstopfter Filter/LLK -> Ersetzen/reinigen.",
+        "Defekter Schlauch -> Tauschen und Schellen anziehen.",
+        "Schwergängige VGT -> Reinigen/kalibrieren."
+      ],
+      "tags": [
+        "turbolader",
+        "ladedruck",
+        "llk",
+        "schwarzer rauch",
+        "vgt"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TRB-02",
+      "category": "motor_drive",
+      "title": "Turbolader Pumpen (Surge), Vibration oder Ölleck",
+      "summary": "Verunreinigte Turbine, Lagerschaden oder verstopfter Ölrücklauf.",
+      "symptoms": [
+        "Pumpen/Husten (Surge)",
+        "starke Vibration",
+        "Öl in Einlass/Abgas"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Vibrationsanalysator",
+        "Endoskop",
+        "Manometer"
+      ],
+      "safetyWarning": "Bei Schleifgeräusch oder starker Vibration sofort stoppen!",
+      "steps": [
+        {
+          "title": "Ölrücklauf & Kurbelgehäuse",
+          "instruction": "Rücklauf und Entlüftung auf Verstopfung prüfen.",
+          "expectedValue": "Freier Ablauf"
+        },
+        {
+          "title": "Laufrad & Spiel (kalt)",
+          "instruction": "Schaufeln und Axialspiel prüfen.",
+          "expectedValue": "Kein Anlaufen/Schaden"
+        },
+        {
+          "title": "Surge-Ursache prüfen",
+          "instruction": "Filter, LLK und Zylindergleichlauf prüfen.",
+          "expectedValue": "Freie Strömung"
+        },
+        {
+          "title": "Waschhistorie prüfen",
+          "instruction": "Bei HFO OEM-Waschprotokoll prüfen.",
+          "expectedValue": "Wiederhergestellter Wirkungsgrad"
+        }
+      ],
+      "causesAndFixes": [
+        "Verstopfter Rücklauf -> Reinigen.",
+        "Verschmutzte Turbine -> Fachgerecht waschen.",
+        "Defekte Lager -> Rumpfgruppe überholen."
+      ],
+      "tags": [
+        "turbolader",
+        "surge",
+        "ölverlust",
+        "vibration"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PWS-01",
+      "category": "appliance_hvac",
+      "title": "Powership Seewasserkühlung / Plattenwärmetauscher verstopft",
+      "summary": "Bewuchs, Muscheln oder Belag senken die Kühlleistung.",
+      "symptoms": [
+        "steigende LT/HT-Temp.",
+        "hohes Tauscher-ΔP",
+        "wenig Durchfluss"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Manometer",
+        "Wärmebild",
+        "Absperrkit"
+      ],
+      "safetyWarning": "Vor Öffnen doppelte Absperrung der Seeventile sicherstellen!",
+      "steps": [
+        {
+          "title": "ΔP messen",
+          "instruction": "Pumpe und Tauscherdruckverlust prüfen.",
+          "expectedValue": "Hohes ΔP = Belag"
+        },
+        {
+          "title": "Schmutzfänger reinigen",
+          "instruction": "Auf Reserve umschalten und Korb säubern.",
+          "expectedValue": "Freie Siebe"
+        },
+        {
+          "title": "Temperaturdifferenz prüfen",
+          "instruction": "See- vs. Frischwassertemp. vergleichen.",
+          "expectedValue": "Normale Wärmeabfuhr"
+        },
+        {
+          "title": "Platten & Anoden prüfen",
+          "instruction": "Platten reinigen, Opferanoden prüfen.",
+          "expectedValue": "Sauber & dicht"
+        }
+      ],
+      "causesAndFixes": [
+        "Bewuchs/Müll -> Reinigen, Anti-Fouling prüfen.",
+        "Verbrauchte Anoden -> Ersetzen.",
+        "Verschlissenes Laufrad -> Tauschen."
+      ],
+      "tags": [
+        "powership",
+        "seewasser",
+        "wärmetauscher",
+        "schmutzfänger"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PWS-02",
+      "category": "motor_drive",
+      "title": "Powership Generator Vibration & Wellenausrichtung",
+      "summary": "Vibration durch Schiffselastik, lose Lagerböcke oder Fehlausrichtung.",
+      "symptoms": [
+        "hohe mm/s-Werte",
+        "Poltern",
+        "Gummistaub an Kupplung"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "FFT-Analysator",
+        "Laserausrichtung",
+        "Fühlerlehre"
+      ],
+      "safetyWarning": "Kupplungsschutz nie im Lauf öffnen. LOTO einhalten.",
+      "steps": [
+        {
+          "title": "FFT-Frequenz prüfen",
+          "instruction": "1X, 2X und Axialanteile bewerten.",
+          "expectedValue": "1X=Unwucht; 2X=Fluchtfehler"
+        },
+        {
+          "title": "Kupplung & Soft-Foot",
+          "instruction": "Elastomer und Befestigungen prüfen.",
+          "expectedValue": "Keine Risse/Spiel"
+        },
+        {
+          "title": "Elastische Lager prüfen",
+          "instruction": "Auf Setzung/Verschiebung prüfen.",
+          "expectedValue": "Fester Sitz"
+        },
+        {
+          "title": "Laser ausrichten",
+          "instruction": "Winkel- und Parallelversatz korrigieren.",
+          "expectedValue": "Im Toleranzbereich"
+        }
+      ],
+      "causesAndFixes": [
+        "Verschlissene Kupplung -> Element tauschen.",
+        "Loser Fuß -> Anziehen & unterlegen.",
+        "Lagerschaden -> Austausch planen."
+      ],
+      "tags": [
+        "powership",
+        "vibration",
+        "ausrichtung",
+        "kupplung",
+        "fft"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "GES-01",
+      "category": "power_supply",
+      "title": "PV-Stringwechselrichter Isolationsfehler (Low Riso)",
+      "summary": "Erdschluss durch feuchte MC4, beschädigtes DC-Kabel oder Modul.",
+      "symptoms": [
+        "Iso Fault / Low Riso",
+        "Morgentau-Fehler",
+        "0W Export"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "1000/1500V-Iso-Tester",
+        "DC-Zange",
+        "MC4-Werkzeug",
+        "HS-Handschuhe"
+      ],
+      "safetyWarning": "PV-Strings führen bei Licht immer 600-1500V DC!",
+      "steps": [
+        {
+          "title": "Feuchte-Muster prüfen",
+          "instruction": "Log auf Morgenfeuchte prüfen.",
+          "expectedValue": "Feuchte = Außenleck"
+        },
+        {
+          "title": "Strings sicher trennen",
+          "instruction": "DC-Schalter aus, dann MC4 einzeln prüfen.",
+          "expectedValue": "Fehlerstring isolieren",
+          "warning": "MC4 nie unter Last trennen."
+        },
+        {
+          "title": "Riso gegen Erde messen",
+          "instruction": "Isolierte (+) und (-) Leitungen prüfen.",
+          "expectedValue": "Mehrere MΩ oder mehr"
+        },
+        {
+          "title": "Kabel & MC4 sichten",
+          "instruction": "Auf UV-/Nagerschäden und verbrannte MC4 achten.",
+          "expectedValue": "Trockene, passende MC4"
+        }
+      ],
+      "causesAndFixes": [
+        "Feuchte/gemischte MC4 -> Passende Marke neu pressen.",
+        "Defektes Kabel -> UV-Kabel ersetzen.",
+        "Modul-Rückseite defekt -> Modul tauschen."
+      ],
+      "tags": [
+        "pv",
+        "solar",
+        "wechselrichter",
+        "iso fault",
+        "mc4",
+        "dc"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "GES-02",
+      "category": "power_supply",
+      "title": "PV-Modul Hotspot, Bypass-Diode oder MC4-Erwärmung",
+      "summary": "Lokale Überhitzung durch Schatten, Riss, Schmutz oder losen MC4.",
+      "symptoms": [
+        "Hotspot",
+        "geringer Stringstrom",
+        "geschmolzener MC4"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Wärmebildkamera",
+        "DC-Zange",
+        "IV-Tester"
+      ],
+      "safetyWarning": "Heiße Gläser/MC4 nicht anfassen. Nie unter Last trennen.",
+      "steps": [
+        {
+          "title": "Wärmebild (>600 W/m²)",
+          "instruction": "Zellen, Dosen und MC4 scannen.",
+          "expectedValue": "Homogene Temperatur"
+        },
+        {
+          "title": "Schatten/Schmutz prüfen",
+          "instruction": "Vogelkot, Unkraut, Staub prüfen.",
+          "expectedValue": "Freie Einstrahlung"
+        },
+        {
+          "title": "Stringströme vergleichen",
+          "instruction": "Gleiche Ausrichtung messen.",
+          "expectedValue": "Gleichmäßige Ströme"
+        },
+        {
+          "title": "Diode/MC4 reparieren",
+          "instruction": "Defekte Teile tauschen.",
+          "expectedValue": "Kühle Kontakte"
+        }
+      ],
+      "causesAndFixes": [
+        "Verschmutzung -> Reinigen.",
+        "Lose/gemischte MC4 -> Beide Seiten tauschen.",
+        "Defekte Diode/Riss -> Modul ersetzen."
+      ],
+      "tags": [
+        "pv",
+        "solar",
+        "hotspot",
+        "bypass-diode",
+        "mc4"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "GES-03",
+      "category": "power_supply",
+      "title": "PV DC-Sicherung defekt oder MPPT-Minderleistung",
+      "summary": "Ausgelöste gPV-Sicherung oder unbelasteter MPPT-Kanal.",
+      "symptoms": [
+        "0A auf String",
+        "dunkler Halter",
+        "wenig MPPT-Leistung"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 25,
+      "tools": [
+        "DC-Zange",
+        "1500V-Multimeter",
+        "Wärmebild",
+        "gPV-Sicherung"
+      ],
+      "safetyWarning": "DC-Sicherungen nur spannungsfrei tauschen. Nie AC-Sicherungen nutzen!",
+      "steps": [
+        {
+          "title": "Stringströme messen",
+          "instruction": "0A-String identifizieren.",
+          "expectedValue": "Positive Ströme"
+        },
+        {
+          "title": "Voc & Polarität messen",
+          "instruction": "Mit gesunden Strings abgleichen.",
+          "expectedValue": "Passende Voc"
+        },
+        {
+          "title": "Halter thermisch prüfen",
+          "instruction": "Federspannung & Verfärbung prüfen.",
+          "expectedValue": "Kühle Klemmen"
+        },
+        {
+          "title": "MPPT querprüfen",
+          "instruction": "Gesunden String testen.",
+          "expectedValue": "MPPT regelt normal"
+        }
+      ],
+      "causesAndFixes": [
+        "Ausgeleierter Halter -> Halter & Sicherung neu (gPV).",
+        "Kurzschluss/Verpolung -> Erst Fehler beheben.",
+        "MPPT defekt -> Hersteller-Ticket."
+      ],
+      "tags": [
+        "pv",
+        "dc-sicherung",
+        "gpv",
+        "combiner box",
+        "mppt"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "RES-01",
+      "category": "motor_drive",
+      "title": "Windkraftanlage Pitch-System / Blattwinkelfehler",
+      "summary": "Abweichung durch schwache Akkus, Encoder oder Antrieb.",
+      "symptoms": [
+        "Pitch-Fehler",
+        "Not-Fahnenstellung",
+        "Winkelabweichung"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "SCADA/PLC",
+        "Multimeter",
+        "Batterietester",
+        "Rotorsperre"
+      ],
+      "safetyWarning": "Nabenarbeiten nur mit mechanischer Rotorsperre und GWO-PSA.",
+      "steps": [
+        {
+          "title": "SCADA-Winkel vergleichen",
+          "instruction": "Soll/Ist und Ströme aller 3 Blätter prüfen.",
+          "expectedValue": "Gleichlauf"
+        },
+        {
+          "title": "Backup-Akkus testen",
+          "instruction": "Spannung und Kapazität je Blatt prüfen.",
+          "expectedValue": "Genügend Reserve für Fahnenstellung"
+        },
+        {
+          "title": "Encoder & Endschalter",
+          "instruction": "0°/90° mechanisch mit Software prüfen.",
+          "expectedValue": "Übereinstimmend"
+        },
+        {
+          "title": "Lager & Getriebe prüfen",
+          "instruction": "Schwergang/Fettmangel prüfen.",
+          "expectedValue": "Ruhiger Lauf"
+        }
+      ],
+      "causesAndFixes": [
+        "Schwache Akkus -> Satzweise tauschen.",
+        "Encoder-Drift -> Reinigen/nullen.",
+        "Antrieb/Bremse -> Modul/Spule tauschen."
+      ],
+      "tags": [
+        "windkraft",
+        "pitch",
+        "blattwinkel",
+        "encoder",
+        "nabe"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "RES-02",
+      "category": "motor_drive",
+      "title": "Windkraftanlage Getriebe / Hauptlager Temp. & Vibration",
+      "summary": "Hohe Temperatur/CMS-Vibration durch Öl, Kühlung oder Verschleiß.",
+      "symptoms": [
+        "Getriebe überhitzt",
+        "CMS-Alarm",
+        "Filter-ΔP / Späne"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "CMS-Trend",
+        "Ölanalyse",
+        "Endoskop",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Rotor und Yaw vor Betreten beweglicher Bereiche sperren.",
+      "steps": [
+        {
+          "title": "CMS & Temp. prüfen",
+          "instruction": "Temperatur zur Wind/Last-Kurve abgleichen.",
+          "expectedValue": "Lastproportional"
+        },
+        {
+          "title": "Öl, Pumpe & Kühler",
+          "instruction": "Filter-ΔP, Druck und Lüfter prüfen.",
+          "expectedValue": "Saubere Kühlung"
+        },
+        {
+          "title": "Magnetstopfen prüfen",
+          "instruction": "Auf Stahl-/Bronzespäne achten.",
+          "expectedValue": "Kaum Abrieb"
+        },
+        {
+          "title": "Endoskop / Derating",
+          "instruction": "Bei Verdacht Leistung drosseln.",
+          "expectedValue": "Kein Pitting/Riss"
+        }
+      ],
+      "causesAndFixes": [
+        "Verschmutzter Kühler -> Reinigen.",
+        "Verstopfter Filter -> Tauschen & Ölprobe.",
+        "Lager-/Zahnverschleiß -> Revision planen."
+      ],
+      "tags": [
+        "windkraft",
+        "getriebe",
+        "hauptlager",
+        "cms",
+        "vibration"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "RES-03",
+      "category": "automation_sensor",
+      "title": "Windkraftanlage Yaw / Anemometer-Fehler",
+      "summary": "Anlage dreht nicht in den Wind (Eis, Sensor, Kabelverdrillung).",
+      "symptoms": [
+        "Yaw-Fehler / Cable Twist",
+        "Anemometer 0 m/s",
+        "keine Erzeugung"
+      ],
+      "severity": "medium",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "SCADA",
+        "Multimeter",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Bei defektem Verdrillungsschalter nie endlos in eine Richtung drehen!",
+      "steps": [
+        {
+          "title": "Mit Nachbarn vergleichen",
+          "instruction": "Geschwindigkeit & Richtung abgleichen.",
+          "expectedValue": "Plausibel"
+        },
+        {
+          "title": "Heizung & 24V prüfen",
+          "instruction": "Enteisung und DC-Speisung messen.",
+          "expectedValue": "Dreht frei"
+        },
+        {
+          "title": "Yaw-Bremsen & Motoren",
+          "instruction": "Bremsdruck und Ströme prüfen.",
+          "expectedValue": "Gleichmäßig"
+        },
+        {
+          "title": "Twist-Zähler prüfen",
+          "instruction": "Softwarestand mit echten Umdrehungen prüfen.",
+          "expectedValue": "Korrekt"
+        }
+      ],
+      "causesAndFixes": [
+        "Vereister/defekter Sensor -> Heizung/Sensor tauschen.",
+        "Klemmende Bremse -> Nachstellen.",
+        "Twist-Limit -> Zurückdrehen & nullen."
+      ],
+      "tags": [
+        "windkraft",
+        "yaw",
+        "anemometer",
+        "cable twist"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "HES-01",
+      "category": "motor_drive",
+      "title": "Wasserkraft Turbinenregler (Governor) Druck & Pendeln",
+      "summary": "Hydraulikdruckabfall, klemmendes Ventil oder Lastpendeln.",
+      "symptoms": [
+        "niedriger Reglerdruck",
+        "MW/Hz pendelt",
+        "träge Leitschaufeln"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Manometer",
+        "Wärmebild",
+        "SCADA",
+        "Multimeter"
+      ],
+      "safetyWarning": "Speicher stehen unter Hochdruck! Vor Arbeit drucklos machen & sperren.",
+      "steps": [
+        {
+          "title": "Pumpe & Stickstoff prüfen",
+          "instruction": "Schaltpunkte und Vordruck messen.",
+          "expectedValue": "Kein Takten"
+        },
+        {
+          "title": "Filter-ΔP & Öl",
+          "instruction": "Ölklarheit und Wasser prüfen.",
+          "expectedValue": "Sauberes Öl"
+        },
+        {
+          "title": "Servo vs. LVDT prüfen",
+          "instruction": "Ventilstrom und Stellung vergleichen.",
+          "expectedValue": "Kein Totgang"
+        },
+        {
+          "title": "PID/Totband prüfen",
+          "instruction": "Regelparameter glätten.",
+          "expectedValue": "Ruhiger Lauf"
+        }
+      ],
+      "causesAndFixes": [
+        "Zu wenig Stickstoff -> Nachfüllen, Blase prüfen.",
+        "Schmutz im Servo -> Öl filtern, Ventil reinigen.",
+        "LVDT-Spiel -> Spielfrei einstellen."
+      ],
+      "tags": [
+        "wasserkraft",
+        "governor",
+        "hydraulik",
+        "speicher",
+        "leitschaufel"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "HES-02",
+      "category": "motor_drive",
+      "title": "Wasserkraft Lagerüberhitzung, Wellendichtung oder Kavitation",
+      "summary": "Ausfall Kühlwasser, verschlissene Dichtung oder Kavitation.",
+      "symptoms": [
+        "hohe Lagertemperatur",
+        "Wasser tritt aus",
+        "Kieselgeräusch"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Wärmebild",
+        "Vibrationsmesser",
+        "Durchflussmesser"
+      ],
+      "safetyWarning": "Bei durchgehender Spurlagertemperatur sofort abstellen!",
+      "steps": [
+        {
+          "title": "Kühlwasser prüfen",
+          "instruction": "Ventile, Sieb und ΔT kontrollieren.",
+          "expectedValue": "Normales ΔT"
+        },
+        {
+          "title": "Ölstand & Wasser",
+          "instruction": "Auf milchige Emulsion achten.",
+          "expectedValue": "Klares Öl"
+        },
+        {
+          "title": "Wellendichtung prüfen",
+          "instruction": "Spülwasser und Verschleiß prüfen.",
+          "expectedValue": "Nur minimaler Tropf"
+        },
+        {
+          "title": "Lastbereich prüfen",
+          "instruction": "Kavitationszone meiden.",
+          "expectedValue": "Ruhiger Punkt"
+        }
+      ],
+      "causesAndFixes": [
+        "Verstopfter Kühler -> Reinigen.",
+        "Defekte Dichtung -> Tauschen.",
+        "Ungünstige Last -> Im OEM-Band fahren."
+      ],
+      "tags": [
+        "wasserkraft",
+        "spurlager",
+        "wellendichtung",
+        "kavitation"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "HES-03",
+      "category": "wiring_panel",
+      "title": "Wasserkraft Einlaufventil / Schütz öffnet oder schließt nicht",
+      "summary": "Bypass, Endschalter oder Hydraulikfehler.",
+      "symptoms": [
+        "Stellungsfehler",
+        "Bypass füllt nicht",
+        "Pumpe fällt aus"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Manometer",
+        "Multimeter",
+        "SCADA"
+      ],
+      "safetyWarning": "Hauptventil nie ohne Druckausgleich über Bypass öffnen!",
+      "steps": [
+        {
+          "title": "Bypass-Druckausgleich",
+          "instruction": "Vor- und Nachdruck vergleichen.",
+          "expectedValue": "Im erlaubten ΔP"
+        },
+        {
+          "title": "Endschalter prüfen",
+          "instruction": "Schaltpunkt und SPS-LED prüfen.",
+          "expectedValue": "Stimmt überein"
+        },
+        {
+          "title": "Magnetventil & Pumpe",
+          "instruction": "Spannung und Strom messen.",
+          "expectedValue": "Druck liegt an"
+        },
+        {
+          "title": "Führungen prüfen",
+          "instruction": "Holz/Steine ausschließen.",
+          "expectedValue": "Freier Weg"
+        }
+      ],
+      "causesAndFixes": [
+        "Verstopfter Bypass -> Reinigen.",
+        "Feuchter Schalter -> Trocknen/IP67.",
+        "Fremdkörper -> Sicher entfernen."
+      ],
+      "tags": [
+        "wasserkraft",
+        "drosselklappe",
+        "kugelschieber",
+        "bypass",
+        "schütz"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "JES-01",
+      "category": "appliance_hvac",
+      "title": "Geothermie Separator Scaling & Druckstörung",
+      "summary": "Silikat-/Kalkablagerung verursacht Druckabfall oder unruhigen Pegel.",
+      "symptoms": [
+        "schwankender Pegel",
+        "Feuchtigkeitsmitriss",
+        "steigendes ΔP"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "DP-Trend",
+        "Thermometer",
+        "Chemieprotokoll"
+      ],
+      "safetyWarning": "Heißes, giftiges H2S möglich! Gaswarngerät tragen.",
+      "steps": [
+        {
+          "title": "DP-Pegel & Schauglas",
+          "instruction": "Transmitter mit Glas vergleichen.",
+          "expectedValue": "Keine verstopfte Impulsleitung"
+        },
+        {
+          "title": "Inhibitor-Dosierung",
+          "instruction": "Pumpe und Tankstand prüfen.",
+          "expectedValue": "Dauerhafte Dosierung"
+        },
+        {
+          "title": "ΔP-Trend beobachten",
+          "instruction": "Steigender Abfall bei konstanter Menge.",
+          "expectedValue": "Stabiler Trend"
+        },
+        {
+          "title": "Dampfleitfähigkeit",
+          "instruction": "Demister prüfen.",
+          "expectedValue": "Kein Solemitriss"
+        }
+      ],
+      "causesAndFixes": [
+        "Scaling -> Reinigung planen, Inhibitor optimieren.",
+        "Verstopfte Leitung -> Sicher spülen.",
+        "Defektes Ventil -> Positioner prüfen."
+      ],
+      "tags": [
+        "geothermie",
+        "separator",
+        "sole",
+        "scaling",
+        "inhibitor",
+        "h2s"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "JES-02",
+      "category": "appliance_hvac",
+      "title": "Geothermie Binary-Tauscher / Kühlturm Leistungsverlust",
+      "summary": "Weniger MW durch Verschmutzung, ACC-Lamellen oder NCG.",
+      "symptoms": [
+        "weniger NettomW",
+        "hoher Kondensatordruck",
+        "hohes ΔP"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Trends",
+        "Wärmebild",
+        "Ex-Detektor"
+      ],
+      "safetyWarning": "Organische Arbeitsmittel sind brennbar — nur Ex-Werkzeug nutzen!",
+      "steps": [
+        {
+          "title": "Kühlturm/ACC-Lüfter",
+          "instruction": "Alle Lüfter und Lamellen prüfen.",
+          "expectedValue": "Freier Luftstrom"
+        },
+        {
+          "title": "Pinch-Point & ΔP",
+          "instruction": "Sole vs. Arbeitsmittel vergleichen.",
+          "expectedValue": "Geringes Pinch-ΔT"
+        },
+        {
+          "title": "NCG-Absaugung prüfen",
+          "instruction": "Vakuumsystem kontrollieren.",
+          "expectedValue": "Kein Gasstau"
+        },
+        {
+          "title": "Stand & Lecksuche",
+          "instruction": "Tankstand und Ex-Alarme prüfen.",
+          "expectedValue": "Dicht"
+        }
+      ],
+      "causesAndFixes": [
+        "Schmutz -> Reinigen.",
+        "Defekter FU/Lüfter -> Reparieren.",
+        "Schlechte NCG-Abfuhr -> Vakuumpumpe warten."
+      ],
+      "tags": [
+        "geothermie",
+        "binary",
+        "wärmetauscher",
+        "kühlturm",
+        "ncg"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "JES-03",
+      "category": "automation_sensor",
+      "title": "Geothermie NCG / H2S-Überwachung & Absaugung",
+      "summary": "H2S-Sensorfehler oder fallendes Kondensatorvakuum.",
+      "symptoms": [
+        "H2S-Fehler/Alarm",
+        "Vakuum fällt",
+        "NCG-Alarm"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Kalibriergas",
+        "Pers. H2S-Warner",
+        "Vakuummeter",
+        "Multimeter"
+      ],
+      "safetyWarning": "H2S ist lebensgefährlich! Fluchtmaske und Warner Pflicht.",
+      "steps": [
+        {
+          "title": "Fest vs. tragbar prüfen",
+          "instruction": "Echtes Gas ausschließen.",
+          "expectedValue": "Sichere Luft bestätigt"
+        },
+        {
+          "title": "24V & 4-20mA prüfen",
+          "instruction": "Stromschleife messen.",
+          "expectedValue": "4-20mA proportional"
+        },
+        {
+          "title": "Vakuumleitung prüfen",
+          "instruction": "Luftlecks und Sperrwasser prüfen.",
+          "expectedValue": "Vakuum auf Soll"
+        },
+        {
+          "title": "Filter & Korrosion",
+          "instruction": "Schwefel/Feuchte entfernen.",
+          "expectedValue": "Sauberer Messpfad"
+        }
+      ],
+      "causesAndFixes": [
+        "Vergiftete Zelle -> Tauschen & kalibrieren.",
+        "Korrosion -> Reinigen & IP67 abdichten.",
+        "Luftleck -> Dichtung tauschen."
+      ],
+      "tags": [
+        "geothermie",
+        "h2s",
+        "ncg",
+        "gaswarner",
+        "vakuum"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TMP-01",
+      "category": "automation_sensor",
+      "title": "RTD (Pt100 / Pt1000) Abweichung oder Unterbrechung",
+      "summary": "Falsche Temperatur durch Korrosion, 3-Leiter-Fehler oder Feuchte.",
+      "symptoms": [
+        "-200/+850°C oder Open",
+        "fester Offset",
+        "Sprünge"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Ohmmeter",
+        "RTD-Kalibrator",
+        "Referenz"
+      ],
+      "safetyWarning": "Drucklose, abgekühlte Tauchhülse vor Ausbau sicherstellen.",
+      "steps": [
+        {
+          "title": "3/4-Leiter prüfen",
+          "instruction": "Farben und Klemmen kontrollieren.",
+          "expectedValue": "Zwei gleiche Farben gemeinsam"
+        },
+        {
+          "title": "Widerstand messen",
+          "instruction": "Pt100: ~100Ω@0°C, ~109.7Ω@25°C.",
+          "expectedValue": "Passt zur Kurve"
+        },
+        {
+          "title": "Isolation gegen Hülle",
+          "instruction": "MΩ zwischen Adern und Körper prüfen.",
+          "expectedValue": "Keine Feuchte"
+        },
+        {
+          "title": "Mit Kalibrator testen",
+          "instruction": "100°C einspeisen.",
+          "expectedValue": "Anzeige ±0.5-1°C"
+        }
+      ],
+      "causesAndFixes": [
+        "Korrodierter Draht -> Kabel tauschen.",
+        "Feuchte im Fühler -> Fühler/Dichtung neu.",
+        "Falsche Karte -> Pt100/1000 anpassen."
+      ],
+      "tags": [
+        "temperatursensor",
+        "rtd",
+        "pt100",
+        "pt1000",
+        "tauchhülse"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TMP-02",
+      "category": "automation_sensor",
+      "title": "Thermoelement (K/J) Bruch oder CJC-Fehler",
+      "summary": "Messfehler durch falsches Kabel, Verpolung oder offene Spitze.",
+      "symptoms": [
+        "Extremwert",
+        "fällt beim Heizen",
+        "Umgebungsdrift"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "mV/Ω-Multimeter",
+        "TC-Kalibrator"
+      ],
+      "safetyWarning": "Abgas-/Ofenanschluss abkühlen lassen.",
+      "steps": [
+        {
+          "title": "Typ & Ausgleichsleitung",
+          "instruction": "K/J/S exakt durchgängig.",
+          "expectedValue": "Kein Kupferkabel nutzen"
+        },
+        {
+          "title": "Polarität prüfen",
+          "instruction": "Bei umgekehrter Anzeige +/- tauschen.",
+          "expectedValue": "Positive mV beim Heizen"
+        },
+        {
+          "title": "Durchgang prüfen",
+          "instruction": "OL = Spitze defekt.",
+          "expectedValue": "Niederohmig durchgängig"
+        },
+        {
+          "title": "CJC-Temperatur prüfen",
+          "instruction": "Keine Fremdwärme an Klemme.",
+          "expectedValue": "Gekurzschlossen = Raumtemp."
+        }
+      ],
+      "causesAndFixes": [
+        "Normalkabel -> Ausgleichsleitung verlegen.",
+        "Verpolt -> Adern tauschen.",
+        "Spitze verbrannt -> Tauschen."
+      ],
+      "tags": [
+        "temperatursensor",
+        "thermoelement",
+        "k-typ",
+        "j-typ",
+        "cjc"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TMP-03",
+      "category": "automation_sensor",
+      "title": "IR-Pyrometer / Oberflächentemperatursensor falsch",
+      "summary": "Zu niedriger Wert durch glänzendes Metall, Schmutz oder falsches ε.",
+      "symptoms": [
+        "zu niedrig",
+        "Dampf-/Staubsprünge",
+        "Linse schmutzig"
+      ],
+      "severity": "low",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Kontaktthermometer",
+        "Linsentuch/IPA",
+        "Mattes Band"
+      ],
+      "safetyWarning": "Abstand zu heißen/bewegten Teilen halten.",
+      "steps": [
+        {
+          "title": "Linse & Sperrluft",
+          "instruction": "Sanft reinigen.",
+          "expectedValue": "Klare Linse"
+        },
+        {
+          "title": "Emissionsgrad (ε) prüfen",
+          "instruction": "Mit mattem Band/Kontakt vergleichen.",
+          "expectedValue": "Passendes ε"
+        },
+        {
+          "title": "Messfleck prüfen",
+          "instruction": "Ziel füllt Kegel aus.",
+          "expectedValue": "Kein Hintergrund"
+        }
+      ],
+      "causesAndFixes": [
+        "Schmutzige Linse -> Reinigen.",
+        "Falsches ε -> Einstellen.",
+        "Dampf -> Position ändern/RTD."
+      ],
+      "tags": [
+        "temperatursensor",
+        "pyrometer",
+        "emissionsgrad"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "LVL-01",
+      "category": "automation_sensor",
+      "title": "Ultraschall-/Radar-Füllstand Echoverlust / Schaum",
+      "summary": "Fehlmessung durch Schaum, Rührwerk, Dampf oder Totzone.",
+      "symptoms": [
+        "hängt bei 0%/100%",
+        "springt",
+        "Echo Lost"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "HART/Menü",
+        "Bandmaß",
+        "mA-Meter"
+      ],
+      "safetyWarning": "Geschlossene Tanks vor Öffnen auf Gas prüfen!",
+      "steps": [
+        {
+          "title": "Mit Realwert vergleichen",
+          "instruction": "Totzone prüfen.",
+          "expectedValue": "Außerhalb Totzone"
+        },
+        {
+          "title": "Einbauort prüfen",
+          "instruction": "Zulauf, Leiter, Rührer frei?",
+          "expectedValue": "Freier Strahl"
+        },
+        {
+          "title": "Schaum/Dampf prüfen",
+          "instruction": "Echogüte im Menü ablesen.",
+          "expectedValue": "Starkes Nutzecho"
+        },
+        {
+          "title": "Störecho-Ausblendung",
+          "instruction": "Feste Einbauten ausblenden.",
+          "expectedValue": "Echte Oberfläche"
+        }
+      ],
+      "causesAndFixes": [
+        "Starker Schaum -> GWR oder DP nutzen.",
+        "Zulauf stört -> Versetzen.",
+        "In Totzone -> Höher montieren."
+      ],
+      "tags": [
+        "füllstand",
+        "ultraschall",
+        "radar",
+        "echo lost",
+        "schaum"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "LVL-02",
+      "category": "automation_sensor",
+      "title": "Schwimmer- / Magnetschalter klemmt",
+      "summary": "Ablagerung, Metallspäne oder verschweißter Reedkontakt.",
+      "symptoms": [
+        "Pumpe stoppt nicht",
+        "Daueralarm",
+        "geht durch Klopfen"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Ohmmeter",
+        "Lappen/Reiniger"
+      ],
+      "safetyWarning": "Tank isolieren, belüften und entleeren.",
+      "steps": [
+        {
+          "title": "NO/NC testen",
+          "instruction": "Manuell bewegen, 0Ω/OL prüfen.",
+          "expectedValue": "Sauberes Schalten"
+        },
+        {
+          "title": "Schlamm/Späne prüfen",
+          "instruction": "Schaft und Magnet reinigen.",
+          "expectedValue": "Leichtgängig"
+        },
+        {
+          "title": "Kabel/Dichtung prüfen",
+          "instruction": "Auf Feuchte achten.",
+          "expectedValue": "Trocken"
+        }
+      ],
+      "causesAndFixes": [
+        "Ablagerung -> Reinigen/Schwinggabel.",
+        "Defekter Reed -> Tauschen + Relais.",
+        "Falsch herum -> UP-Pfeil beachten."
+      ],
+      "tags": [
+        "füllstand",
+        "schwimmerschalter",
+        "reed",
+        "klemmt"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "LVL-03",
+      "category": "automation_sensor",
+      "title": "DP-Füllstand Impulsleitung verstopft / Wet Leg",
+      "summary": "Eingefrorener Pegel durch Verstopfung, Luft oder trockenes Wet Leg.",
+      "symptoms": [
+        "Wert eingefroren",
+        "weicht vom Glas ab",
+        "springt beim Abblasen"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 40,
+      "tools": [
+        "HART",
+        "Ventilblockschlüssel",
+        "mA-Meter"
+      ],
+      "safetyWarning": "Dampf-Abblasen nur mit voller PSA!",
+      "steps": [
+        {
+          "title": "Nullpunkt über Block",
+          "instruction": "HP/LP zu, Ausgleich auf = 4.00 mA.",
+          "expectedValue": "4.00 mA"
+        },
+        {
+          "title": "Impulsleitungen prüfen",
+          "instruction": "Wet Leg voll, flüssige Seite luftfrei?",
+          "expectedValue": "Saubere Leitungen"
+        },
+        {
+          "title": "LRV/URV & Dichte",
+          "instruction": "Skalierung prüfen.",
+          "expectedValue": "Passt zum Tank"
+        },
+        {
+          "title": "Schauglas abgleichen",
+          "instruction": "Im Betrieb vergleichen.",
+          "expectedValue": "Toleranz eingehalten"
+        }
+      ],
+      "causesAndFixes": [
+        "Verstopfung -> Sicher spülen.",
+        "Leeres Wet Leg -> Füllen, abdichten.",
+        "Drift -> Kalibrieren/tauschen."
+      ],
+      "tags": [
+        "füllstand",
+        "dp-transmitter",
+        "impulsleitung",
+        "wet leg"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PRS-01",
+      "category": "automation_sensor",
+      "title": "4-20mA Drucktransmitter Nullpunktdrift / falsch",
+      "summary": "Fehler durch Überdruck, verstopften Port oder Schleifenfehler.",
+      "symptoms": [
+        "nicht 0 bar",
+        "0/3.2/>21 mA",
+        "keine Reaktion"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "mA-Multimeter",
+        "Handpumpe",
+        "HART"
+      ],
+      "safetyWarning": "Vor Ausbau absperren und drucklos machen!",
+      "steps": [
+        {
+          "title": "Schleifenstrom messen",
+          "instruction": "In Serie mA lesen.",
+          "expectedValue": "4.0 mA = 0 bar, 20.0 = Voll"
+        },
+        {
+          "title": "24V-Versorgung prüfen",
+          "instruction": "Spannung unter Last messen.",
+          "expectedValue": "12-30V DC"
+        },
+        {
+          "title": "Nullpunkt abgleichen",
+          "instruction": "Atmosphärendruck -> 4.00 mA.",
+          "expectedValue": "Exakt 4.00 mA"
+        },
+        {
+          "title": "Membran & Port prüfen",
+          "instruction": "Auf Schmutz/Beulen prüfen.",
+          "expectedValue": "Frei & plan"
+        }
+      ],
+      "causesAndFixes": [
+        "Verstopfter Port -> Reinigen/Druckmittler.",
+        "Überdruck -> Tauschen & Drossel.",
+        "Feuchter Stecker -> IP67 neu."
+      ],
+      "tags": [
+        "drucksensor",
+        "drucktransmitter",
+        "4-20ma",
+        "nullpunkt"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PRS-02",
+      "category": "automation_sensor",
+      "title": "Druckschalter (PS) Prellen, Fehlalarm oder kein Schaltpunkt",
+      "summary": "Flattern am Schaltpunkt, Federermüdung oder Pulsation.",
+      "symptoms": [
+        "Relais flattert",
+        "kein Alarm",
+        "Drift"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Prüfpumpe",
+        "Manometer",
+        "Ohmmeter"
+      ],
+      "safetyWarning": "Sicherheitsdruckschalter nie brücken!",
+      "steps": [
+        {
+          "title": "Ein-/Ausschaltpunkt testen",
+          "instruction": "Langsam rampe mit Referenz.",
+          "expectedValue": "Passend zum Soll"
+        },
+        {
+          "title": "Hysterese anpassen",
+          "instruction": "Differenz leicht erhöhen.",
+          "expectedValue": "Ruhiges Schalten"
+        },
+        {
+          "title": "Pulsation prüfen",
+          "instruction": "Drossel/Kapillare einsetzen.",
+          "expectedValue": "Gedämpft"
+        },
+        {
+          "title": "Membran & Kontakt",
+          "instruction": "Auf Leck/Oxidation achten.",
+          "expectedValue": "Trocken"
+        }
+      ],
+      "causesAndFixes": [
+        "Pulsation -> Drossel & Hysterese.",
+        "Ermüdete Feder -> Tauschen.",
+        "Oxidierter Kontakt -> Ersetzen."
+      ],
+      "tags": [
+        "drucksensor",
+        "druckschalter",
+        "hysterese",
+        "prellen"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "AUT-03",
+      "category": "automation_sensor",
+      "title": "Drehzahl- (MPU) & Vibrationssensor Signalverlust",
+      "summary": "Großer Luftspalt, Späne, Schirmfehler oder Spulenschaden.",
+      "symptoms": [
+        "0 rpm / Sprünge",
+        "Überdrehzahlalarm",
+        "Sensorfehler"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimeter",
+        "Fühlerlehre",
+        "Drehmoment"
+      ],
+      "safetyWarning": "Schwungrad/Welle vor Einstellung sichern!",
+      "steps": [
+        {
+          "title": "Luftspalt messen",
+          "instruction": "Typisch 0.5-1.5 mm zum Zahn.",
+          "expectedValue": "Korrekter Abstand"
+        },
+        {
+          "title": "Magnetspitze reinigen",
+          "instruction": "Späne und Öl abwischen.",
+          "expectedValue": "Saubere Fläche"
+        },
+        {
+          "title": "Ohm & AC-Signal",
+          "instruction": "Widerstand und AC-Ausgang prüfen.",
+          "expectedValue": "Sauberes Signal"
+        },
+        {
+          "title": "Einseitiger Schirm",
+          "instruction": "Nur schaltschrankseitig erden.",
+          "expectedValue": "Getrennt von Leistung"
+        }
+      ],
+      "causesAndFixes": [
+        "Zu großer Spalt -> Einstellen & kontern.",
+        "Spulendefekt -> Tauschen.",
+        "EMV -> Geschirmt paarverseilt."
+      ],
+      "tags": [
+        "drehzahl",
+        "mpu",
+        "luftspalt",
+        "vibrationssensor",
+        "emv"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "AUT-04",
+      "category": "automation_sensor",
+      "title": "SPS/SCADA Analogeingang Rauschen, 0 mA & Erdschleife",
+      "summary": "Mehrere Kanäle schwanken durch EMV, 24V-Ripple oder Erdschleife.",
+      "symptoms": [
+        "Kanalflattern",
+        "Sprung bei FU-Start",
+        "ein Kanal 0 mA"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "mA-Multimeter",
+        "Kalibrator",
+        "Schaltplan"
+      ],
+      "safetyWarning": "Regelkreis vor Abklemmen auf Hand stellen!",
+      "steps": [
+        {
+          "title": "Einzel vs. gesamt prüfen",
+          "instruction": "Gemeinsam = 24V/EMV/Schleife.",
+          "expectedValue": "Quelle eingrenzen"
+        },
+        {
+          "title": "24V AC-Ripple messen",
+          "instruction": "AC-Anteil am DC-Ausgang.",
+          "expectedValue": "<0.2V AC"
+        },
+        {
+          "title": "Schirmung & Verlegung",
+          "instruction": "Von FU/Motorkabeln trennen.",
+          "expectedValue": "Einseitige Schirmerdung"
+        },
+        {
+          "title": "4-12-20 mA einspeisen",
+          "instruction": "Mit Kalibrator prüfen.",
+          "expectedValue": "0/50/100% exakt"
+        }
+      ],
+      "causesAndFixes": [
+        "FU-EMV -> Schirm & Ferrit.",
+        "Erdschleife -> Galvanischer Trenner.",
+        "Defekte Karte -> Kanal wechseln."
+      ],
+      "tags": [
+        "sps",
+        "scada",
+        "analogeingang",
+        "4-20ma",
+        "erdschleife"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TRM-01",
+      "category": "motor_drive",
+      "title": "Gasturbine Zündungs- / Flammenausfall",
+      "summary": "Startabbruch durch Gasdruck, Zündkerze oder UV-Wächter.",
+      "symptoms": [
+        "Ignition Fail / No Flame",
+        "EGT steigt nicht",
+        "UV-Signal weg"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "SCADA",
+        "Gasmanometer",
+        "Multimeter",
+        "Gaswarner"
+      ],
+      "safetyWarning": "Vor neuem Start immer komplett spülen (Purge) — Explosionsgefahr!",
+      "steps": [
+        {
+          "title": "Purge-Zyklus prüfen",
+          "instruction": "Warten bis Spülzeit abgelaufen.",
+          "expectedValue": "Unverbranntes Gas raus",
+          "warning": "Nie überspringen."
+        },
+        {
+          "title": "Gasdruck & Ventile",
+          "instruction": "Skid-Druck, Filter-ΔP und Absperrventil prüfen.",
+          "expectedValue": "Stabiler Zünddruck"
+        },
+        {
+          "title": "Zündtrafo & Kerze",
+          "instruction": "HS-Kabel, Abstand und Ruß prüfen.",
+          "expectedValue": "Sauberer Funke"
+        },
+        {
+          "title": "UV/IR-Flammenwächter",
+          "instruction": "Linse reinigen und vergleichen.",
+          "expectedValue": "Starkes Signal"
+        }
+      ],
+      "causesAndFixes": [
+        "Schmutzige UV-Linse -> Reinigen.",
+        "Niedriger Gasdruck -> Filter wechseln.",
+        "Defekter Zünder -> Set tauschen."
+      ],
+      "tags": [
+        "gasturbine",
+        "kraftwerk",
+        "flammenausfall",
+        "zündung",
+        "uv"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TRM-02",
+      "category": "appliance_hvac",
+      "title": "Dampfturbine Kondensator-Vakuumverlust",
+      "summary": "Hoher Gegendruck durch Luftleck, verschmutzte Rohre oder Ejektor.",
+      "symptoms": [
+        "Vakuum fällt",
+        "hohe Abdampftemp.",
+        "weniger MW"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Vakuummeter",
+        "Ultraschall",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Nicht mit hohem Gegendruck weiterfahren — Schaufelüberhitzung!",
+      "steps": [
+        {
+          "title": "Kühlwasser & ΔT prüfen",
+          "instruction": "Pumpen, Ventile und ΔT kontrollieren.",
+          "expectedValue": "Normale Wärmeabfuhr"
+        },
+        {
+          "title": "Vakuumpumpe / Ejektor",
+          "instruction": "Sperrwasser und Treibdampf prüfen.",
+          "expectedValue": "Stabile NCG-Abfuhr"
+        },
+        {
+          "title": "Sperrdampf prüfen",
+          "instruction": "Gland-Steam-Druck auf Soll?",
+          "expectedValue": "Verhindert Lufteinzug"
+        },
+        {
+          "title": "Ultraschall-Lecksuche",
+          "instruction": "Flansche und Ablässe scannen.",
+          "expectedValue": "Kein Pfeifen"
+        }
+      ],
+      "causesAndFixes": [
+        "Verschmutzte Rohre -> Spülen/reinigen.",
+        "Zu wenig Sperrdampf -> Regler einstellen.",
+        "Luftleck -> Dichtungen tauschen."
+      ],
+      "tags": [
+        "dampfturbine",
+        "kondensator",
+        "vakuumverlust",
+        "sperrdampf"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "TRM-03",
+      "category": "appliance_hvac",
+      "title": "Dampfleitung Wasserschlag / Kondensatableiter defekt",
+      "summary": "Kondensatstau führt zu harten Schlägen oder Dampfverlust.",
+      "symptoms": [
+        "Wasserschlag",
+        "kalter/blasennder Ableiter",
+        "Flanschleck"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Wärmebild",
+        "Ultraschall",
+        "Dampf-PSA"
+      ],
+      "safetyWarning": "Wasserschlag kann Flansche sprengen! Vor Öffnen abkühlen/drucklos.",
+      "steps": [
+        {
+          "title": "Ein-/Ausgang messen",
+          "instruction": "Per IR-Kamera vergleichen.",
+          "expectedValue": "Kalt=zu; dauerheiß=offen"
+        },
+        {
+          "title": "Ultraschall abhören",
+          "instruction": "Intermittierend vs. Dauerblasen.",
+          "expectedValue": "Taktendes Ableiten"
+        },
+        {
+          "title": "Schmutzfänger & Gefälle",
+          "instruction": "Sieb reinigen, Senken prüfen.",
+          "expectedValue": "Freier Ablauf"
+        },
+        {
+          "title": "Anfahrentwässerung",
+          "instruction": "Tiefpunkte langsam öffnen.",
+          "expectedValue": "Kein Restwasser"
+        }
+      ],
+      "causesAndFixes": [
+        "Blockiert -> Sieb reinigen, Ableiter neu.",
+        "Dauernd offen -> Tauschen.",
+        "Zu schnelles Öffnen -> Langsam anwärmen."
+      ],
+      "tags": [
+        "dampfleitung",
+        "wasserschlag",
+        "kondensatableiter",
+        "kraftwerk"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PWS-03",
+      "category": "appliance_hvac",
+      "title": "Powership Hilfskessel / Steam Tracing (HFO-Heizung)",
+      "summary": "Wärmeverlust kühlt HFO ab und überlastet Pumpen.",
+      "symptoms": [
+        "HFO-Temp. fällt",
+        "Brenner aus/niedriger Druck",
+        "Pumpe zieht viel A"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Wärmebild",
+        "Manometer",
+        "Stromzange"
+      ],
+      "safetyWarning": "Schwere Verbrennungsgefahr! Kaltes HFO nicht mit Gewalt pumpen.",
+      "steps": [
+        {
+          "title": "Hilfskessel prüfen",
+          "instruction": "Dampfdruck, Wasserstand, Brenner.",
+          "expectedValue": "Konstanter Druck"
+        },
+        {
+          "title": "Tracing & Isolierung",
+          "instruction": "Kalte Stellen/nasse Wolle suchen.",
+          "expectedValue": "Gleichmäßige Wärme"
+        },
+        {
+          "title": "Kondensat auf Öl prüfen",
+          "instruction": "Ölfilm = Heizschlangenleck!",
+          "expectedValue": "Klares Kondensat"
+        },
+        {
+          "title": "Pumpendruck/Strom",
+          "instruction": "Nicht überlasten vor Aufheizung.",
+          "expectedValue": "Normalwerte"
+        }
+      ],
+      "causesAndFixes": [
+        "Brenner/Fotozelle -> Reinigen & prüfen.",
+        "Verstopfter Ableiter -> Tauschen.",
+        "Heizschlangenleck -> Tank sofort isolieren."
+      ],
+      "tags": [
+        "powership",
+        "hilfskessel",
+        "steam tracing",
+        "hfo"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "PWS-04",
+      "category": "wiring_panel",
+      "title": "Powership Landanschluss / Kabelübergabe gestört",
+      "summary": "HS/MS-Kabel, Zugspannung oder Verriegelung zwischen Schiff und Land.",
+      "symptoms": [
+        "Schalter schließt nicht",
+        "Verriegelung aktiv",
+        "heißer Stecker"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Wärmebild",
+        "TE-Detektor",
+        "Drehfeldmesser"
+      ],
+      "safetyWarning": "Beide Seiten offen & geerdet vor Berühren der Kabelstecker!",
+      "steps": [
+        {
+          "title": "Schiff-Land-Interlock",
+          "instruction": "Türkontakt und Fiber-Trip prüfen.",
+          "expectedValue": "Beide 'Ready to Close'"
+        },
+        {
+          "title": "Tide/Zugspannung",
+          "instruction": "Genügend Durchhang bei Welle/Tide?",
+          "expectedValue": "Kein Knick/Scheuern"
+        },
+        {
+          "title": "Wärmebild & TE",
+          "instruction": "Stecker und Übergabe unter Last scannen.",
+          "expectedValue": "Geringes ΔT"
+        },
+        {
+          "title": "Schirm & Erdung",
+          "instruction": "Potentialausgleich prüfen.",
+          "expectedValue": "Durchgehende Erde"
+        }
+      ],
+      "causesAndFixes": [
+        "Defekter Interlock -> Link prüfen/reparieren.",
+        "Zug durch Tide -> Durchhang nachstellen.",
+        "Lose Klemme -> Spannungsfrei anziehen."
+      ],
+      "tags": [
+        "powership",
+        "landanschluss",
+        "shore connection",
+        "interlock"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    },
+    {
+      "code": "HV-03",
+      "category": "wiring_panel",
+      "title": "HS-Leiterseil / Erdseil Schaden, Eislast & Durchhang",
+      "summary": "Gerissene Drähte, Eis oder zu großer Durchhang (Sag).",
+      "symptoms": [
+        "zu großer Durchhang",
+        "Drahtbruch/Korbbildung",
+        "Baumannäherung"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Fernglas/Drohne",
+        "Laser-Sag-Messer",
+        "Wärmebild"
+      ],
+      "safetyWarning": "Heruntergefallenes HS-Seil erzeugt tödliche Schrittspannung! Absperren & fernabschalten.",
+      "steps": [
+        {
+          "title": "Absperrung & Last prüfen",
+          "instruction": "Gefahrenbereich räumen, Stromlast prüfen.",
+          "expectedValue": "Sicherer Abstand"
+        },
+        {
+          "title": "Drohnen-/Sichtprüfung",
+          "instruction": "Drahtbrüche, Eis und Abstände messen.",
+          "expectedValue": "Mindestabstand gewahrt"
+        },
+        {
+          "title": "OPGW & Klemmen prüfen",
+          "instruction": "Abspann-/Tragklemmen thermisch scannen.",
+          "expectedValue": "Keine Hotspots"
+        },
+        {
+          "title": "Spannungsfrei reparieren",
+          "instruction": "Reparaturhülse setzen oder entlasten.",
+          "expectedValue": "Normale Spannung/Abstand",
+          "warning": "Vor Berührung erden."
+        }
+      ],
+      "causesAndFixes": [
+        "Hohe Last + Hitze -> Umlasten, Freischneiden.",
+        "Wind/Eis -> Dämpfer & Klemmen prüfen.",
+        "Blitzschaden -> Reparaturhülse setzen."
+      ],
+      "tags": [
+        "hochspannung",
+        "durchhang",
+        "eislast",
+        "leiterseil",
+        "opgw"
+      ],
+      "isCustom": false,
+      "lang": "de"
+    }
+  ]
+}

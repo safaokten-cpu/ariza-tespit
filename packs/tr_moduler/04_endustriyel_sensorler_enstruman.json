@@ -1,0 +1,585 @@
+{
+  "app": "ariza_tespit",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-31T20:05:11",
+  "packType": "industrial_sensors",
+  "guides": [
+    {
+      "code": "TMP-01",
+      "category": "automation_sensor",
+      "title": "RTD (Pt100 / Pt1000) Sıcaklık Sensörü Sapması veya Açık Devre",
+      "summary": "Kablo oksitlenmesi, 3-telli bağlantı hatası, nem girişi veya eleman arızası nedeniyle yanlış sıcaklık.",
+      "symptoms": [
+        "Ekranda −200 °C / +850 °C / 'Open'",
+        "Sıcaklık gerçek değerden birkaç °C sabit sapıyor",
+        "Değer sürekli sıçrıyor"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimetre (Ω)",
+        "Proses kalibratörü (RTD simülatörü)",
+        "Referans termometre",
+        "Klemens tornavidası"
+      ],
+      "safetyWarning": "Basınçlı boru veya tank üzerindeki daldırma kovanından (thermowell) sensörü sökmek gerekiyorsa önce sistemin basıncını/sıcaklığını düşürün.",
+      "steps": [
+        {
+          "title": "Klemens ve 3/4-telli bağlantı kontrolü",
+          "instruction": "Terminal kutusundaki nem, gevşek vida ve aynı renkteki tel eşleşmesini kontrol et.",
+          "expectedValue": "3-telli Pt100'de iki aynı renk aynı tarafta bağlı olmalı."
+        },
+        {
+          "title": "Direnç ölçümü (enerjisiz/ayrılmış)",
+          "instruction": "Sensörü karttan ayırıp multimetre ile ölç; Pt100 için 0 °C'de 100 Ω, ~25 °C'de ~109.7 Ω beklenir.",
+          "expectedValue": "Pt1000 için aynı sıcaklıkta 10 katı direnç görülmeli."
+        },
+        {
+          "title": "İzolasyon ve kısa devre testi",
+          "instruction": "Sensör uçları ile metal kılıf arasında MΩ seviyesinde izolasyon kontrol et.",
+          "expectedValue": "Kısa devre veya düşük izolasyon nem girişini gösterir."
+        },
+        {
+          "title": "Simülatörle PLC/kart doğrulama",
+          "instruction": "Kablo ucuna RTD kalibratörü bağlayıp sabit sıcaklık (ör. 100 °C) vererek ekranı doğrula.",
+          "expectedValue": "Ekran kalibratör değerini ±0.5–1 °C içinde okumalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kablo korozyonu veya tek tel kopması → 3-tel kompanzasyon bozulur; kabloyu yenile.",
+        "Kılıfa nem girmiş → Sensörün kafa contasını ve elemanını değiştir.",
+        "Yanlış kart tipi (Pt100 yerine Pt1000 seçimi) → PLC/transmitter konfigürasyonunu düzelt."
+      ],
+      "tags": [
+        "sıcaklık sensörü",
+        "rtd",
+        "pt100",
+        "pt1000",
+        "thermowell",
+        "direnç",
+        "sapma",
+        "açık devre",
+        "kalibrasyon"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TMP-02",
+      "category": "automation_sensor",
+      "title": "Termokupl (K/J Tip) Kopukluk veya Soğuk Nokta (CJC) Hatası",
+      "summary": "Yanlış kompanzasyon kablosu, ters polarite veya kopuk uç nedeniyle sıcaklık ölçüm hatası.",
+      "symptoms": [
+        "Ekranda aşırı yüksek/negatif değer",
+        "Sıcaklık arttıkça okuma düşüyor",
+        "Klemens sıcaklığına bağlı kayma"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimetre (mV ve Ω)",
+        "Termokupl kalibratörü",
+        "Referans termometre"
+      ],
+      "safetyWarning": "Yüksek sıcaklıklı egzoz, kazan veya fırın hatlarında termokupl değişimi öncesi yanık riskine karşı soğuma/KKD uygulayın.",
+      "steps": [
+        {
+          "title": "Tip ve kablo uyumluluğunu doğrula",
+          "instruction": "Sensörün K/J/S tipi ile uzatma kablosunun ve PLC kart ayarının birebir aynı olduğundan emin ol.",
+          "expectedValue": "Farklı tip kablo kullanımı sahte mV üretir."
+        },
+        {
+          "title": "Polarite kontrolü",
+          "instruction": "Sıcaklık artınca okuma düşüyorsa (+/−) uçlar ters bağlanmıştır.",
+          "expectedValue": "Doğru polaritede sıcaklık artışıyla pozitif mV artışı görülür."
+        },
+        {
+          "title": "Süreklilik ve direnç ölçümü",
+          "instruction": "Termokuplu devreden ayırıp düşük Ω direnç ölç; açık devre (OL) ise uç kopmuştur.",
+          "expectedValue": "Sağlam termokupl birkaç Ω ile onlarca Ω arasında okunur."
+        },
+        {
+          "title": "Soğuk nokta kompanzasyonu (CJC) kontrolü",
+          "instruction": "Standart bakır klemens yerine uygun kompanzasyon klemens/kartı kullanıldığını ve ortamın aşırı ısınmadığını kontrol et.",
+          "expectedValue": "Kısa devre edilmiş giriş ortam sıcaklığını okumalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kablo uzatmada normal bakır kablo kullanılması → Doğru tipte kompanzasyon kablosuyla değiştir.",
+        "Ters polarite → Artı/eksi bağlantıyı düzelt.",
+        "Kırık/yanık sensör ucu → Termokuplu yenile."
+      ],
+      "tags": [
+        "sıcaklık sensörü",
+        "termokupl",
+        "thermocouple",
+        "k tipi",
+        "j tipi",
+        "cjc",
+        "kompanzasyon",
+        "egzoz",
+        "egt"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TMP-03",
+      "category": "automation_sensor",
+      "title": "Temassız / Yüzey Sıcaklık Sensörü (IR Pirometre) Yanlış Okuma",
+      "summary": "Parlak metal yüzey, tozlu lens veya yanlış emisyon (emissivity) ayarı nedeniyle sapmalı ölçüm.",
+      "symptoms": [
+        "Gerçek sıcaklıktan çok düşük okuma",
+        "Toz/buhar geçince dalgalanma",
+        "Lens önü kirli"
+      ],
+      "severity": "low",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 20,
+      "tools": [
+        "Kontakt termometre",
+        "Lens temizleme bezi/izopropil alkol",
+        "Mat siyah bant (referans)"
+      ],
+      "safetyWarning": "Dönen parça veya sıcak yüzeye temas etmeden önce güvenli mesafeyi koruyun.",
+      "steps": [
+        {
+          "title": "Lens ve hava üfleme (air purge) kontrolü",
+          "instruction": "Optik camda yağ, toz veya buhar yoğuşması var mı kontrol edip yumuşak bezle temizle.",
+          "expectedValue": "Cam berrak ve çiziksiz olmalı."
+        },
+        {
+          "title": "Emisyon (ε) ayarını doğrula",
+          "instruction": "Parlak metal yüzeyler düşük emisyonludur; referans olarak küçük mat bant veya kontakt ölçümle kıyasla.",
+          "expectedValue": "Emisyon katsayısı malzemeye uygun ayarlanmalı."
+        },
+        {
+          "title": "Görüş alanı (spot ratio / D:S) kontrolü",
+          "instruction": "Sensörün hedefe mesafesinde arka planın ölçüm konisine girmediğinden emin ol.",
+          "expectedValue": "Hedef, ölçüm noktasından büyük olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kirli lens → Temizle ve gerekiyorsa air purge hattını aç.",
+        "Yanlış emisyon ayarı → Referans yüzeyle kalibre et.",
+        "Buhar/duman engeli → Ölçüm açısını değiştir veya daldırmalı RTD kullan."
+      ],
+      "tags": [
+        "sıcaklık sensörü",
+        "ir pirometre",
+        "kızılötesi",
+        "emissivity",
+        "emisyon",
+        "temassız",
+        "optik"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "LVL-01",
+      "category": "automation_sensor",
+      "title": "Ultrasonik veya Radar Seviye Sensörü Yankı Kaybı / Köpük Hatası",
+      "summary": "Tank içindeki köpük, karıştırıcı kanadı, buhar veya kör bölge (dead zone) nedeniyle hatalı seviye.",
+      "symptoms": [
+        "Seviye %100'de veya %0'da takılı kalıyor",
+        "Karıştırıcı çalışınca seviye sıçrıyor",
+        "'Echo Lost' alarmı"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Sensör konfigürasyon ekranı/HART",
+        "Şerit metre/daldırma ölçümü",
+        "Multimetre (mA)"
+      ],
+      "safetyWarning": "Kapalı veya kimyasal/yakıt tankı kapağını açarken gaz riskine karşı dedektör ve KKD kullanın.",
+      "steps": [
+        {
+          "title": "Fiziksel seviye ile kıyasla",
+          "instruction": "Tanktaki gerçek sıvı seviyesini metre veya gözetleme camıyla ölçüp ekranla karşılaştır.",
+          "expectedValue": "Ölü bölge (blanking distance) içine girilmediğinden emin ol."
+        },
+        {
+          "title": "Montaj konumu ve iç engelleri incele",
+          "instruction": "Sensörün dolum ağzına, merdivene, ısıtma serpantinine veya karıştırıcıya çarpan yankı alıp almadığına bak.",
+          "expectedValue": "Dikey ve engelden uzak konumda olmalı."
+        },
+        {
+          "title": "Yüzey köpüğü ve buhar kontrolü",
+          "instruction": "Yoğun köpük veya buhar ultrasonik sinyali söndürür; yankı kalitesi/gücünü cihaz menüsünden kontrol et.",
+          "expectedValue": "Yankı sinyali gürültünün belirgin üzerinde olmalı."
+        },
+        {
+          "title": "Yanlış yankı bastırma (false echo mapping)",
+          "instruction": "Sabit tank içi engeller için üretici menüsünden false echo öğrenmesini çalıştır.",
+          "expectedValue": "Gerçek yüzey yankısı doğru seçilmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Köpük/buhar kaynaklı zayıf yankı → Ultrasonik yerine guided wave radar (GWR) veya DP kullan.",
+        "Dolum akışının altından geçmesi → Sensörü giriş nozulundan uzağa taşı.",
+        "Kör bölgeye giren yüksek seviye → Sensörü daha yüksek nozula monte et."
+      ],
+      "tags": [
+        "seviye sensörü",
+        "ultrasonik",
+        "radar",
+        "gwr",
+        "echo lost",
+        "köpük",
+        "tank",
+        "kör bölge",
+        "4-20ma"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "LVL-02",
+      "category": "automation_sensor",
+      "title": "Şamandıralı / Manyetik Seviye Şalteri Takılma veya Hatalı Alarm",
+      "summary": " Tortu, yağ birikimi, manyetik yapışma veya bükülmüş şamandıra kolu nedeniyle seviye şalteri tepkisiz.",
+      "symptoms": [
+        "Tank dolu ama pompa durmuyor",
+        "Düşük seviye alarmı hiç susmuyor",
+        "Sallayınca düzelip tekrar takılıyor"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimetre (süreklilik)",
+        "Temizlik bezi/solvent",
+        "Kısa devre test mıknatısı (varsa)"
+      ],
+      "safetyWarning": "Yakıt/kimyasal veya basınçlı tankta söküm öncesi izolasyon, seviye düşürme ve havalandırma sağlayın.",
+      "steps": [
+        {
+          "title": "NO/NC kontak mantığını doğrula",
+          "instruction": "Şamandırayı manuel yukarı-aşağı hareket ettirip multimetre ile kontak açma/kapama ölç.",
+          "expectedValue": "Her konum değişiminde net geçiş (0 Ω / OL) olmalı."
+        },
+        {
+          "title": "Tortu, yağ ve kabuk kontrolü",
+          "instruction": "Gövdede ağır tortu, kireç, çamur veya metal talaşı (mıknatısa yapışan) olup olmadığını incele.",
+          "expectedValue": "Şamandıra mil üzerinde serbest kaymalı."
+        },
+        {
+          "title": "Kablo ve sızdırmazlık kontrolü",
+          "instruction": "Su alan gövde/rakor veya kırılmış kablo kılıfı olup olmadığını kontrol et.",
+          "expectedValue": "Kutu içi kuru ve oksitsiz olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Tortu/metal tozu yapışması → Temizle, gerekirse titreşimli çatal (tuning fork) şaltere geç.",
+        "Yapışmış reed kontak → Şalteri yenile; endüktif yüklerde röle/snubber kullan.",
+        "Ters monte edilmiş şamandıra → Yön işaretine (UP) göre düzelt."
+      ],
+      "tags": [
+        "seviye sensörü",
+        "şamandıra",
+        "level switch",
+        "reed kontak",
+        "manyetik seviye",
+        "takılma",
+        "pompa"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "LVL-03",
+      "category": "automation_sensor",
+      "title": "Diferansiyel Basınç (DP) ile Seviye Ölçümünde İmpuls Hattı Tıkanması",
+      "summary": "Kazan, separatör veya kapalı tanklarda DP transmitter impuls hattı tıkanması, hava veya yoğuşma kaybı.",
+      "symptoms": [
+        "Seviye donmuş gibi sabit kalıyor",
+        "Aynı tanktaki gözetleme camı ile büyük fark var",
+        "Blöf sonrası seviye aniden değişiyor"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 40,
+      "tools": [
+        "HART el terminali / kalibratör",
+        "3/5-yollu manifold anahtarı",
+        "Basınç el pompası",
+        "Multimetre (mA)"
+      ],
+      "safetyWarning": "Buhar/kazan veya sıcak basınçlı tankta manifold blöf işlemi ciddi yanık riski taşır; basınç ve sıcaklığa uygun KKD kullanın.",
+      "steps": [
+        {
+          "title": "3/5-yollu manifold ile sıfır kontrolü",
+          "instruction": "HP ve LP vanalarını izole edip eşitleme (equalize) vanasını açarak sıfır akımını (4 mA) doğrula.",
+          "expectedValue": "Basınç farkı yokken çıkış 4.00 mA olmalı."
+        },
+        {
+          "title": "İmpuls hatlarını ve yoğuşma kabını kontrol et",
+          "instruction": "Buhar sisteminde ıslak bacak (wet leg) dolu mu, sıvı hatta hava var mı veya tortu tıkalı mı kontrol et.",
+          "expectedValue": "Hatlar temiz ve doğru akışkanla dolu olmalı."
+        },
+        {
+          "title": "Yoğunluk ve ölçeklendirme (URV/LRV) kontrolü",
+          "instruction": "Sıcaklık/yoğunluk değişiminin seviye hesabına etkisini PLC parametrelerinde doğrula.",
+          "expectedValue": "LRV ve URV değerleri tank geometrisiyle uyumlu olmalı."
+        },
+        {
+          "title": "Yedek gözetleme ile çapraz doğrulama",
+          "instruction": "Manifoldu normal işletmeye alıp fiziksel gözetleme camı ile farkı kaydet.",
+          "expectedValue": "Sapma izin verilen toleransta kalmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Tortu/kabuk ile tıkalı impuls hattı → Güvenli şekilde blöf/temizlik yap.",
+        "Boşalmış ıslak bacak (wet leg) → Yoğuşma kabını tekrar doldur ve sızıntıyı gider.",
+        "Diyafram hasarı veya sıfır kayması → Yeniden kalibre et, kalıcı sapmada değiştir."
+      ],
+      "tags": [
+        "seviye sensörü",
+        "dp transmitter",
+        "diferansiyel basınç",
+        "impuls hattı",
+        "manifold",
+        "wet leg",
+        "kazan",
+        "separatör"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "PRS-01",
+      "category": "automation_sensor",
+      "title": "4–20 mA Basınç Transmitteri Sıfır Kayması / Yanlış Basınç Okuma",
+      "summary": "Mekanik darbe, aşırı basınç, nem veya kablo/güç kaynağı sorunu nedeniyle basınç ölçüm hatası.",
+      "symptoms": [
+        "Atmosferde 0 bar yerine farklı değer okuyor",
+        "Ekranda 0 mA / 3.2 mA veya >21 mA",
+        "Basınç değişince değer tepki vermiyor"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimetre (mA DC)",
+        "Basınç kalibrasyon pompası",
+        "HART/konfigüratör",
+        "Uygun anahtar"
+      ],
+      "safetyWarning": "Basınç altındaki transmitteri sökmeyin. Önce izole edip hat basıncını tahliye edin.",
+      "steps": [
+        {
+          "title": "Döngü (loop) akımını ölç",
+          "instruction": "Seri bağlı ampermetreyle veya test terminaliyle gerçek mA değerini oku.",
+          "expectedValue": "0 bar'da ~4.0 mA, tam skalada ~20.0 mA beklenir."
+        },
+        {
+          "title": "24V DC besleme ve kablo direnci",
+          "instruction": "Transmitter terminalindeki DC voltajı yük altındayken ölç.",
+          "expectedValue": "Genellikle 12–30V DC arasında yeterli gerilim olmalı."
+        },
+        {
+          "title": "Sıfır noktası (zero trim) kontrolü",
+          "instruction": "Hattı atmosfere açıp (0 bar) okuma sapmasını kaydet; uygunsa sıfır trim yap.",
+          "expectedValue": "0 bar'da çıkış 4.00 mA'ya oturmalı."
+        },
+        {
+          "title": "Diyafram ve proses portunu incele",
+          "instruction": "Sökülen sensörde diyaframda ezilme, yağ/tortu tıkanması veya korozyon ara.",
+          "expectedValue": "Port açık, diyafram hasarsız olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Tıkalı proses portu → Temizle, gerekirse diyafram contalı (diaphragm seal) tip kullan.",
+        "Aşırı basınç darbesi görmüş sensör → Zero kayması büyükse değiştir, snubber/siphon ekle.",
+        "Nemli kablo veya gevşek terminal → IP67 soket ve contayı yenile."
+      ],
+      "tags": [
+        "basınç sensörü",
+        "basınç transmitteri",
+        "4-20ma",
+        "sıfır kayması",
+        "zero trim",
+        "bar",
+        "kalibrasyon",
+        "loop"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "PRS-02",
+      "category": "automation_sensor",
+      "title": "Basınç Şalteri (PS) Sahte Alarm, Titreme (Chatter) veya Açmama",
+      "summary": "Hysteresis ayarı, mekanik diyafram yorgunluğu veya pompa kaynaklı basınç darbesi nedeniyle hatalı şalterleme.",
+      "symptoms": [
+        "Basınç sınırdayken röle sürekli açıp kapatıyor",
+        "Basınç düşük ama alarm vermiyor",
+        "Set değeri kaymış"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Basınç test pompası",
+        "Manometre",
+        "Multimetre (Ω)",
+        "Tornavida"
+      ],
+      "safetyWarning": "Emniyet/koruma basınç şalterini devre dışı bırakarak tesis çalıştırmayın.",
+      "steps": [
+        {
+          "title": "Referans manometreyle geçiş testi",
+          "instruction": "Test pompasıyla basıncı yavaşça artırıp azaltarak kontak açma (cut-in) ve kapama (cut-out) noktalarını ölç.",
+          "expectedValue": "Geçişler etiket/proje değerleriyle uyuşmalı."
+        },
+        {
+          "title": "Ölü bant (differential/hysteresis) ayarı",
+          "instruction": "Şalter sınırda titriyorsa ölü bandı makul ölçüde genişlet.",
+          "expectedValue": "Röle kararsız aç-kapa yapmamalı."
+        },
+        {
+          "title": "Basınç darbesi (pulsation) kontrolü",
+          "instruction": "Hattaki pompa/kompresör titreşimini azaltmak için snubber/kılcal boru olup olmadığını kontrol et.",
+          "expectedValue": "Darbe doğrudan diyaframa vurmamalı."
+        },
+        {
+          "title": "Kontak yüzeyi ve diyafram kontrolü",
+          "instruction": "Mikroswitch oksitlenmesini ve diyaframda sızıntı olup olmadığını kontrol et.",
+          "expectedValue": "Kutu içine yağ/su sızmışsa şalter yenilenmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Pulsasyon kaynaklı chatter → Snubber/sönümleyici ekle ve hysteresis artır.",
+        "Yorulmuş yay/diyafram → Basınç şalterini değiştir.",
+        "Oksitli mikroswitch → Kuru kontak veya şalter grubunu yenile."
+      ],
+      "tags": [
+        "basınç sensörü",
+        "basınç şalteri",
+        "pressure switch",
+        "hysteresis",
+        "chatter",
+        "snubber",
+        "diyafram"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "AUT-03",
+      "category": "automation_sensor",
+      "title": "Devir (RPM / MPU) ve Titreşim Sensörü Sinyal Kaybı",
+      "summary": "Hava boşluğu (air gap) açılması, metal talaşı birikmesi, ekranlı kablo hatası veya sensör arızası.",
+      "symptoms": [
+        "Devir 0 veya rastgele sıçrıyor",
+        "Overspeed/speed mismatch alarmı",
+        "Titreşim kanalı 'Sensor Fault'"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 25,
+      "tools": [
+        "Multimetre (AC/DC V ve Ω)",
+        "Osiloskop (opsiyonel)",
+        "Sentil/boşluk ölçer",
+        "Tork anahtarı"
+      ],
+      "safetyWarning": "Dönen dişli (flywheel/shaft) çevresinde ayar yaparken makine tamamen durdurulup kilitlenmelidir.",
+      "steps": [
+        {
+          "title": "Sensör hava boşluğunu (air gap) kontrol et",
+          "instruction": "Dişli tepe noktasıyla sensör ucu arasındaki mesafeyi üretici değerine göre ölç.",
+          "expectedValue": "Tipik MPU boşluğu ~0.5–1.5 mm aralığındadır."
+        },
+        {
+          "title": "Sensör ucu temizliği",
+          "instruction": "Manyetik uca yapışmış metal toz/çapak veya yağ tabakasını temizle.",
+          "expectedValue": "Sensör yüzeyi pürüzsüz ve temiz olmalı."
+        },
+        {
+          "title": "Sargı direnci ve AC sinyal testi",
+          "instruction": "MPU direncini ölç; marş veya dönüşte oluşan AC mV/V sinyalini kontrol et.",
+          "expectedValue": "Dönüş hızıyla orantılı temiz AC sinyal görülmeli."
+        },
+        {
+          "title": "Ekran (shield) topraklamasını doğrula",
+          "instruction": "Sinyal kablosu ekranının sadece kontrol paneli tarafında tek noktadan topraklandığını kontrol et.",
+          "expectedValue": "Güç kablolarından ayrı güzergah kullanılmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Hava boşluğu açılmış → Dişliye değmeyecek şekilde yeniden ayarla ve kontra somunu sık.",
+        "Sensör bobini açık/kısa devre → Sensörü değiştir.",
+        "EMI gürültüsü / kopuk ekran → Ekranlı bükümlü kablo (twisted shielded pair) ile yenile."
+      ],
+      "tags": [
+        "devir sensörü",
+        "rpm",
+        "mpu",
+        "magnetic pickup",
+        "air gap",
+        "titreşim sensörü",
+        "emi",
+        "shield"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "AUT-04",
+      "category": "automation_sensor",
+      "title": "PLC / SCADA Analog Giriş Kartında Gürültü, 0 mA ve Toprak Döngüsü",
+      "summary": "Aynı panoda birden fazla 4–20 mA sinyalin sapması, yüksek EMI veya ortak DC toprak döngüsü.",
+      "symptoms": [
+        "Tüm veya birkaç kanal birlikte dalgalanıyor",
+        "Motor/VFD çalışınca ölçüm bozuluyor",
+        "Tek kanalda 0 mA / kart arızası"
+      ],
+      "severity": "medium",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Multimetre (mA ve AC/DC V)",
+        "Proses kalibratörü",
+        "Topraklama/EMI kontrol kiti",
+        "Pano şeması"
+      ],
+      "safetyWarning": "Canlı PLC panosunda kablo ayırırken ilgili kontrol çevrimini manuel moda alın; istenmeyen duruş (trip) oluşmasın.",
+      "steps": [
+        {
+          "title": "Tek kanal mı tüm kart mı ayrımı yap",
+          "instruction": "Birçok kanal aynı anda dalgalanıyorsa ortak 24V DC kaynak, VFD EMI veya toprak döngüsü şüphelidir.",
+          "expectedValue": "Diğer sağlam kanallar sabit kalmalı."
+        },
+        {
+          "title": "24V DC güç kaynağında AC ripple ölç",
+          "instruction": "Güç kaynağı çıkışında AC kademesinde dalgalanma gerilimini kontrol et.",
+          "expectedValue": "AC ripple düşük (tercihen <0.2 V AC) olmalı."
+        },
+        {
+          "title": "Ekranlama (shield) ve kablo ayrımı",
+          "instruction": "Analog kabloların VFD/motor güç kablolarına paralel geçip geçmediğini ve tek nokta topraklamayı kontrol et.",
+          "expectedValue": "Sinyal ve güç kabloları ayrı tavada olmalı."
+        },
+        {
+          "title": "Kalibratörle kanal giriş testi",
+          "instruction": "Şüpheli kanalı ayırıp 4-12-20 mA enjekte et.",
+          "expectedValue": "SCADA okumasında %0, %50, %100 birebir görülmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "VFD/kontaktör EMI girişimi → Ekranlı kablo, ferrite core ve tek nokta topraklama uygula.",
+        "Toprak döngüsü (ground loop) → İlgili kanala 4–20 mA sinyal izolatörü (galvanik izolatör) ekle.",
+        "Kart kanal sigortası veya ADC arızası → Yedek kanala taşı veya I/O modülünü değiştir."
+      ],
+      "tags": [
+        "plc",
+        "scada",
+        "analog giriş",
+        "4-20ma",
+        "toprak döngüsü",
+        "ground loop",
+        "emi",
+        "gürültü",
+        "sinyal izolatörü"
+      ],
+      "isCustom": true
+    }
+  ]
+}

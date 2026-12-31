@@ -1,0 +1,725 @@
+{
+  "app": "ariza_tespit",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-31T20:05:11",
+  "packType": "plants_powership_diesel",
+  "guides": [
+    {
+      "code": "GEN-01",
+      "category": "motor_drive",
+      "title": "Senkron Jeneratör Gerilim Üretmiyor (İkaz / AVR Arızası)",
+      "summary": "Türbin veya dizel devirde olmasına rağmen alternatör terminalinde nominal gerilim oluşmuyor.",
+      "symptoms": [
+        "Devir nominal ama voltaj 0V veya artık voltaj (<20V)",
+        "AVR alarm LED'i yanıyor",
+        "İkaz sigortası atmış"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Multimetre",
+        "Pens ampermetre",
+        "İzolasyon ölçer (Megger)",
+        "Diyot test modlu ölçü aleti"
+      ],
+      "safetyWarning": "İkaz devresi yüksek endüktif enerji içerir. Döner diyot ve sargılara yalnızca makine tamamen durdurulup kilitlendikten sonra dokunulur.",
+      "steps": [
+        {
+          "title": "Artık (residual) gerilimi ölç",
+          "instruction": "AVR bağlantısını ayırmadan veya kılavuza uygun şekilde yüksüz devirde terminal voltajını kontrol et.",
+          "expectedValue": "Sağlam PMG/yardımcı sargılı alternatörde belirgin artık gerilim/PMG çıkışı olmalı."
+        },
+        {
+          "title": "AVR besleme sigortası ve algılama (sensing) hatları",
+          "instruction": "AVR'ye gelen PMG/shunt beslemesini, sigortaları ve voltaj algılama kablolarını ölç.",
+          "expectedValue": "Kopuk kablo veya atmış sigorta olmamalı."
+        },
+        {
+          "title": "Fırçasız ikaz (exciter) ve döner diyot testi",
+          "instruction": "Durdurulmuş ünitede döner diyot köprüsünü ve varistörü tek tek diyot kademesinde ölç.",
+          "expectedValue": "Her diyot tek yönde iletmeli; kısa/açık devre olmamalı."
+        },
+        {
+          "title": "Stator ve rotor izolasyon kontrolü",
+          "instruction": "Ana stator, rotor ve ikaz sargılarını Megger ile şaseye karşı kontrol et.",
+          "expectedValue": "İzolasyon değeri üretici alt sınırının üzerinde olmalı.",
+          "warning": "Megger öncesi AVR'yi mutlaka ayırın."
+        }
+      ],
+      "causesAndFixes": [
+        "AVR arızası veya ayarı bozuk → Yedek AVR tak, V/Hz ve kararlılık potlarını ayarla.",
+        "Döner diyot/varistör kısa devre → Takım halinde değiştir, gevşek köprü vidasını torkla.",
+        "Kayıp mıknatıslanma (flashing ihtiyacı) → Üretici kılavuzuna uygun DC aküyle kısa süreli ikaz ver."
+      ],
+      "tags": [
+        "jeneratör",
+        "alternatör",
+        "avr",
+        "ikaz",
+        "exciter",
+        "pmg",
+        "döner diyot",
+        "voltaj yok",
+        "santral"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "GEN-02",
+      "category": "motor_drive",
+      "title": "Jeneratör Paralelleme / Senkronizasyon Hatası",
+      "summary": "Ünite şebekeye veya ana baraya paralel giremiyor; yük paylaşımı (kW/kVAr) dengesiz.",
+      "symptoms": [
+        "Senkronoskop dönmüyor veya sabitlenmiyor",
+        "Paralel kesici kapanmıyor",
+        "kW veya kVAr salınımı / ters güç alarmı"
+      ],
+      "severity": "critical",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Güç/senkron analizörü",
+        "Multimetre",
+        "Faz sırası ölçer",
+        "PLC/governor ekranı"
+      ],
+      "safetyWarning": "Faz dışı (out-of-phase) paralelleme jeneratör şaftına ve ana kesiciye yıkıcı darbe verir. Senkron check rölesini (25) asla bypass etmeyin.",
+      "steps": [
+        {
+          "title": "Dört senkron şartını karşılaştır",
+          "instruction": "Gerilim farkı (ΔV), frekans farkı (Δf), faz açısı (Δφ) ve faz sırasını bara ile kıyasla.",
+          "expectedValue": "ΔV, Δf ve Δφ cihaz tolerans penceresi içinde olmalı."
+        },
+        {
+          "title": "Governor (devir) ve AVR droop ayarları",
+          "instruction": "Paralel çalışma modunun 'Droop' olduğundan ve tüm ünitelerde % droop değerinin uyumlu olduğundan emin ol.",
+          "expectedValue": "Eşit yük paylaşımı için droop eğimleri uyuşmalı."
+        },
+        {
+          "title": "Ölçüm trafosu (VT/CT) polaritesini doğrula",
+          "instruction": "Bakım sonrası değişim olduysa kW/kVAr yönünü ve PT faz sırasını kontrol et.",
+          "expectedValue": "Yüklü ünite pozitif kW okumalı."
+        },
+        {
+          "title": "Haberleşme (CAN/Ethernet load-sharing) hattı",
+          "instruction": "Otomatik yük paylaşım hattında kopma, sonlandırma direnci veya paket kaybı ara.",
+          "expectedValue": "Tüm üniteler aynı bara yük yüzdesini görmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Governor kararsız/sensör gürültüsü → MPU devir sensörü aralığını ve PID ayarını düzelt.",
+        "AVR droop/cross-current CT yanlış → CT yönünü ve AVR bağlantı şemasını düzelt.",
+        "Faz sırası değişmiş (bakım sonrası) → Enerjisiz ortamda faz sırasını doğrula."
+      ],
+      "tags": [
+        "paralelleme",
+        "senkronizasyon",
+        "senkronoskop",
+        "droop",
+        "governor",
+        "avr",
+        "kvar",
+        "yük paylaşımı",
+        "powership"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "GEN-03",
+      "category": "wiring_panel",
+      "title": "Ters Güç (Reverse Power / 32) veya Jeneratör Toprak Kaçağı Trip",
+      "summary": "Paralel çalışan jeneratör yakıt/buhar kaybederek motorize oldu veya stator toprak hatası oluştu.",
+      "symptoms": [
+        "Rölede 32 (Reverse Power) alarmı/trip",
+        "Yakıt kesintisi sonrası güç negatif",
+        "Stator toprak rölesi (64G/59N) açması"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Röle olay kayıtları",
+        "Multimetre",
+        "Megger",
+        "Yakıt/buhar valf göstergeleri"
+      ],
+      "safetyWarning": "Ters güç açması mekanik kaynağı (türbin/dizel) korur. Neden giderilmeden koruma gecikmesini artırmak tehlikelidir.",
+      "steps": [
+        {
+          "title": "Olay kaydında aktif güç (kW) yönünü incele",
+          "instruction": "Trip anında gücün kaç kW negatife düştüğünü ve süresini kontrol et.",
+          "expectedValue": "Gerçek motorizasyon mu kısa süreli geçiş salınımı mı ayrılmalı."
+        },
+        {
+          "title": "Tahrik tarafını kontrol et",
+          "instruction": "Dizelde yakıt/enjektör/governor; türbinde buhar/su/gaz valf pozisyonunu doğrula.",
+          "expectedValue": "Yük altında yakıt/buhar akışı kesilmemeli."
+        },
+        {
+          "title": "Stator toprak hatası varsa izolasyon ölç",
+          "instruction": "Jeneratörü baradan ayırıp stator sargısını Megger ile test et.",
+          "expectedValue": "Nem, karbon tozu veya izolasyon hasarı olmamalı."
+        },
+        {
+          "title": "Koruma rölesi ayarını gözden geçir",
+          "instruction": "Üretici tavsiyesine göre ters güç yüzdesi (%2–10) ve gecikme süresini doğrula.",
+          "expectedValue": "Normal paralelleme geçişinde sahte trip vermemeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Yakıt/buhar valfi sıkışması veya filtresi tıkalı → Mekanik beslemeyi temizle ve kalibre et.",
+        "Paralel öncesi governor devri çok düşük → Senkron hızı bara frekansının hafif üzerinde ayarla.",
+        "Nemli sargı (toprak kaçağı) → Alan ısıtıcısını kontrol et, kontrollü kurutma yap."
+      ],
+      "tags": [
+        "ters güç",
+        "reverse power",
+        "32",
+        "64g",
+        "jeneratör",
+        "motorize",
+        "stator toprak",
+        "santral",
+        "powership"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "DSL-01",
+      "category": "motor_drive",
+      "title": "Dizel Jeneratör Marş Almıyor veya İlk Çalışmada Stop Ediyor",
+      "summary": "Akü voltaj düşümü, hava yapmış yakıt hattı, yakıt kesme solenoidi veya acil stop kilidi nedeniyle çalışmama.",
+      "symptoms": [
+        "Marş motoru ağır dönüyor veya hiç dönmüyor",
+        "Marş dönüyor ama ateşleme/duman yok",
+        "Çalışıp 3–10 saniye sonra stop"
+      ],
+      "severity": "high",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Multimetre",
+        "Akü yük test cihazı",
+        "Yakıt el pompası",
+        "Diagnostik/ECM okuyucu"
+      ],
+      "safetyWarning": "Acil stop, overspeed ve düşük yağ basıncı güvenliklerini bypass etmeyin. Marş motorunu aşırı ısıtmamak için 15–20 sn dinlenme aralıkları bırakın.",
+      "steps": [
+        {
+          "title": "Akü voltajı ve marş düşümünü ölç",
+          "instruction": "Dinlenme ve marş anında 12V/24V akü voltajını, kutup başı gevşekliğini kontrol et.",
+          "expectedValue": "24V sistemde marş anında voltaj ~18V altına sert düşmemeli."
+        },
+        {
+          "title": "Güvenlik ve yakıt kesme devresi",
+          "instruction": "Acil stop butonu, yakıt kesme (shut-off) solenoidi ve yağ seviye/basınç şalterlerini kontrol et.",
+          "expectedValue": "Marş sırasında yakıt solenoidine nominal DC voltaj gelmeli."
+        },
+        {
+          "title": "Yakıt hattı, filtre ve hava kontrolü",
+          "instruction": "Ön filtre/su ayırıcıyı kontrol et, gerekiyorsa el pompası ile hattın havasını al.",
+          "expectedValue": "Yakıtta hava kabarcığı veya yoğun su olmamalı."
+        },
+        {
+          "title": "Sensör/ECM arıza kodu kontrolü",
+          "instruction": "Krank/eksantrik (MPU) devir sinyali ve yakıt ray basıncını kontrol et.",
+          "expectedValue": "Marş sırasında devir sinyali okunmalı (150–300 rpm tipik)."
+        }
+      ],
+      "causesAndFixes": [
+        "Zayıf akü / bozuk şarj dinamosu → Aküleri yük testine al, eşleştirip değiştir.",
+        "Tıkalı yakıt filtresi veya su → Filtreyi yenile, tank dibini drene et ve hava al.",
+        "Bozuk MPU devir sensörü → Mesafeyi ayarla, ucunu temizle veya yenile."
+      ],
+      "tags": [
+        "dizel jeneratör",
+        "marş almıyor",
+        "yakıt",
+        "hava yapma",
+        "solenoid",
+        "24v akü",
+        "mpu",
+        "jeneratör",
+        "stop"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "DSL-02",
+      "category": "motor_drive",
+      "title": "Dizel/HFO Üretim Alanında Yakıt Separatörü veya Enjektör Basınç Sorunu",
+      "summary": "Ağır yakıt (HFO) veya dizel santralde düşük yakıt basıncı, yüksek viskozite veya su/tortu ayrışmama.",
+      "symptoms": [
+        "Enjektör rail basıncı düşük / dalgalı",
+        "Separatör alarmı veya çamur dolması",
+        "Yüksek egzoz dumanı / güç düşüşü"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Basınç manometresi",
+        "Sıcaklık ölçer/termal kamera",
+        "Numune kabı",
+        "Filtre bakım takımı"
+      ],
+      "safetyWarning": "HFO yakıtı yüksek sıcaklıkta (genelde 90–135 °C) dolaşır; ciddi yanık ve basınçlı sprey riski vardır. Koruyucu siperlik ve eldiven kullanın.",
+      "steps": [
+        {
+          "title": "Yakıt sıcaklığı ve viskozite kontrolü",
+          "instruction": "HFO ısıtıcıları (steam/electric heater) ve viskozite regülatörünü kontrol et.",
+          "expectedValue": "Enjeksiyon öncesi sıcaklık/viskozite üretici penceresinde olmalı."
+        },
+        {
+          "title": "Besleme (booster) pompa ve filtre ΔP ölç",
+          "instruction": "Filtre giriş/çıkış fark basıncını kaydet.",
+          "expectedValue": "ΔP aşırı yüksekse filtre/eleman tıkalıdır."
+        },
+        {
+          "title": "Separatör hızı ve su sızdırmazlığı",
+          "instruction": "Separatörün su contası, çamur tahliye çevrimi ve disk grubunu kontrol et.",
+          "expectedValue": "Temiz yakıt çıkışında su/tortu alarmı olmamalı."
+        },
+        {
+          "title": "Enjektör geri dönüş ve silindir dengesi",
+          "instruction": "Egzoz sıcaklıklarını (EGT) silindir bazında karşılaştır.",
+          "expectedValue": "Sıcaklığı aşırı düşük/yüksek silindir enjektör arızasına işaret eder."
+        }
+      ],
+      "causesAndFixes": [
+        "Tıkalı dupleks filtre / çamurlu tank → Yedek filtreye geç, elemanı temizle/değiştir.",
+        "HFO ısıtıcı arızası → Viskozite yükselince pompa yüklenir; ısıtıcı kontrol vanasını/rezistansını onar.",
+        "İşeyen veya tıkalı enjektör → Test tezgahında açma basıncı ve püskürtme formunu kontrol edip yenile."
+      ],
+      "tags": [
+        "dizel",
+        "hfo",
+        "ağır yakıt",
+        "separatör",
+        "enjektör",
+        "viskozite",
+        "yakıt basıncı",
+        "powership",
+        "egt"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "DSL-03",
+      "category": "motor_drive",
+      "title": "Dizel Motor Düşük Yağlama Yağı Basıncı / Yüksek Yatak Sıcaklığı",
+      "summary": "Yağ pompası, basınç regülatörü, yağ soğutucu veya yakıt karışması nedeniyle kritik koruma alarmı.",
+      "symptoms": [
+        "Düşük yağ basıncı alarmı/trip",
+        "Yağ sıcaklığı yüksek",
+        "Yağ seviyesi normalin üstünde veya köpüklü"
+      ],
+      "severity": "critical",
+      "voltageLevel": "low_dc",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Mekanik yağ basınç manometresi",
+        "Yağ numune şişesi",
+        "Termal kamera",
+        "Multimetre"
+      ],
+      "safetyWarning": "Düşük yağ basıncında motoru asla yükte tutmayın; saniyeler içinde krank/yatak sarmasına yol açabilir.",
+      "steps": [
+        {
+          "title": "Sensör arızasını mekanik manometreyle ayır",
+          "instruction": "Motor durdurulmuşken kontrol amaçlı mekanik manometre bağlayıp karşılaştır.",
+          "expectedValue": "Elektrikli sensör ile mekanik değer uyumlu olmalı."
+        },
+        {
+          "title": "Yağ seviyesi, koku ve renk kontrolü",
+          "instruction": "Seviye çubuğundan aşırı yükselme (yakıt/su karışması) veya köpürme olup olmadığını kontrol et.",
+          "expectedValue": "Yağ süt kıvamında (su) veya mazot kokulu olmamalı."
+        },
+        {
+          "title": "Yağ filtresi ve yağ soğutucu ΔP kontrolü",
+          "instruction": "Filtre tıkanıklığı ve yağ soğutucu giriş/çıkış sıcaklık farkını ölç.",
+          "expectedValue": "Bypass açılmamış, soğutucu ısı atabiliyor olmalı."
+        },
+        {
+          "title": "Basınç regülatör valfi ve yatak kontrolü",
+          "instruction": "Harici nedenler normalse yağ analizinde metal talaşı (Fe/Cu/Pb) kontrolü yap.",
+          "expectedValue": "Anormal metal artışı varsa karter/yatak muayenesi gerekir."
+        }
+      ],
+      "causesAndFixes": [
+        "Arızalı basınç transmitteri/kablo → Mekanik ölçüm normalse sensörü değiştir.",
+        "Yakıt/soğutma suyu yağa karışmış → Enjektör O-ringi, eşanjör veya conta kaçağını gider ve yağı değiştir.",
+        "Tıkalı yağ filtresi / aşınmış pompa → Filtreyi yenile, pompa ve relief valfini revizyona al."
+      ],
+      "tags": [
+        "yağ basıncı",
+        "dizel motor",
+        "yatak sıcaklığı",
+        "yağ soğutucu",
+        "krank",
+        "yağ filtresi",
+        "trip",
+        "powership"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "RAD-01",
+      "category": "appliance_hvac",
+      "title": "Radyatör Sistemi Aşırı Hararet / Soğutma Suyu Kaybı",
+      "summary": "Radyatör petek tıkanıklığı, termostat sıkışması, hava yapması veya fan arızası nedeniyle yüksek HT/LT su sıcaklığı.",
+      "symptoms": [
+        "Yüksek su sıcaklığı alarmı/trip",
+        "Genleşme tankında seviye düşüşü",
+        "Radyatör giriş sıcak ama çıkış da aşırı sıcak"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Termal kamera / IR termometre",
+        "Basınçlı soğutma sistemi test kiti",
+        "Refraktometre (antifriz oranı)",
+        "Pens ampermetre"
+      ],
+      "safetyWarning": "Sıcak ve basınçlı radyatör kapağını asla açmayın. Haşlanma riski vardır; sistemin soğumasını ve basıncın düşmesini bekleyin.",
+      "steps": [
+        {
+          "title": "Genleşme tankı seviyesi ve kaçak kontrolü",
+          "instruction": "Hortumlar, kelepçeler, su pompası salmastrası ve radyatör alt yüzeyinde ıslaklık/korozyon ara.",
+          "expectedValue": "Seviye nominal aralıkta sabit kalmalı."
+        },
+        {
+          "title": "Petek hava akışı ve temizlik",
+          "instruction": "Dış yüzeyde toz, yağ buharı, polen veya ezilmiş kanatçık kontrolü yap.",
+          "expectedValue": "Hava akışı peteğin her noktasından rahat geçmeli."
+        },
+        {
+          "title": "Termostat ve devirdaim kontrolü",
+          "instruction": "Isınma sırasında radyatör üst-alt hortum sıcaklık farkını termal kamera ile kontrol et.",
+          "expectedValue": "Termostat açtığında alt hortum belirgin soğuk kalmalı."
+        },
+        {
+          "title": "Fan, kayış/kaplin veya elektrikli fan kontrolü",
+          "instruction": "Kayış gerginliği, viskoz kaplin veya elektrikli fan motor akımı/dönüş yönünü doğrula.",
+          "expectedValue": "Fan doğru yönde ve yeterli debide hava çekmeli/itmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Kirli radyatör peteği → Kanatçıkları eğmeden uygun kimyasal/düşük basınçlı yıkama yap.",
+        "Kapalı konumda sıkışmış termostat → Termostatı değiştir ve sistemin havasını al.",
+        "Hava yapması veya su kaçağı → Kaçağı onar, antifriz/su oranını refraktometreyle ayarla."
+      ],
+      "tags": [
+        "radyatör",
+        "hararet",
+        "soğutma suyu",
+        "termostat",
+        "ht su",
+        "lt su",
+        "antifriz",
+        "aşırı ısınma",
+        "fan kayışı"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "RAD-02",
+      "category": "appliance_hvac",
+      "title": "Radyatör Fan / Pompa Kavitasyonu ve Sistemde Hava Birikimi",
+      "summary": "Kapalı devre soğutma hattında hava cebi, yetersiz basınç kapağı veya su pompası sorunu nedeniyle sıcaklık dalgalanması.",
+      "symptoms": [
+        "Su sıcaklığı hızla yükselip düşüyor",
+        "Genleşme tankında kabarcık/köpük",
+        "Devirdaim pompasında çıtırtı/titreşim"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Basınç manometresi",
+        "CO/egzoz gazı kaçak test sıvısı",
+        "Termal kamera",
+        "Hava alma anahtarı"
+      ],
+      "safetyWarning": "Basınç altındaki sıcak soğutma devresine müdahale etmeden önce sistemi soğutup kademeli basınç tahliyesi yapın.",
+      "steps": [
+        {
+          "title": "Basınç kapağı ve genleşme tankını test et",
+          "instruction": "Kapağın açma basıncını test et; tank içi membran/seviye durumunu kontrol et.",
+          "expectedValue": "Sistem nominal basınçta tutunabilmeli."
+        },
+        {
+          "title": "Yüksek noktalardan hava tahliyesi",
+          "instruction": "Hava alma (bleed) valflerinden ve eşanjör üst noktalarından hava tahliyesi yap.",
+          "expectedValue": "Kesintisiz sıvı gelmeli, hava sesi kesilmeli."
+        },
+        {
+          "title": "Pompa emiş basıncı ve titreşim",
+          "instruction": "Pompa girişinde kısmi vana kapalılığı veya tıkanmış pislik tutucu (strainer) olup olmadığını kontrol et.",
+          "expectedValue": "Pompa sessiz ve düzenli debiyle çalışmalı."
+        },
+        {
+          "title": "Egzoz gazı karışımı (silindir kapak/gömlek)",
+          "instruction": "Sürekli kabarcık ve aşırı basınçlanma varsa soğutma suyunda CO testi uygula.",
+          "expectedValue": "Soğutma suyuna yanma gazı karışmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Hava yapmış soğutma devresi → Üst noktalardan hava al ve dolum prosedürünü uygula.",
+        "Bozuk radyatör basınç kapağı → Kaynama noktası düşer; etikete uygun kapakla değiştir.",
+        "Kapak contası veya çatlak kafa → CO testi pozitifse silindir kapağı/gömlek onarımı planla."
+      ],
+      "tags": [
+        "radyatör",
+        "hava alma",
+        "kavitasyon",
+        "genleşme tankı",
+        "devirdaim pompası",
+        "soğutma",
+        "kabarcık"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TRB-01",
+      "category": "motor_drive",
+      "title": "Turbocharger Düşük Boost Basıncı / Güç Kaybı ve Siyah Duman",
+      "summary": "Şarj havası kaçağı, tıkalı intercooler/hava filtresi veya aşınmış turbo nedeniyle yetersiz hava beslemesi.",
+      "symptoms": [
+        "Egzozda yoğun siyah duman",
+        "Charge air / boost basıncı düşük",
+        "Motor tam yük alamıyor, EGT yüksek"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Basınç manometresi / duman kaçak cihazı",
+        "Termal kamera",
+        "ΔP ölçer",
+        "Tork anahtarı"
+      ],
+      "safetyWarning": "Turboşarj yüzlerce °C sıcaklıkta ve çok yüksek devirde çalışır. Emme ağzı açıkken yabancı cisim (FOD) kaçmamasına dikkat edin.",
+      "steps": [
+        {
+          "title": "Hava filtresi ve emme hattı ΔP kontrolü",
+          "instruction": "Filtre kirlilik göstergesini ve emme kanalındaki körük/kelebek durumunu incele.",
+          "expectedValue": "Tıkalı filtre veya ezilmiş hortum olmamalı."
+        },
+        {
+          "title": "İntercooler (charge air cooler) ve hortum kaçakları",
+          "instruction": "Turbo çıkışı-intercooler-manifold arasındaki kelepçeleri ve petekte çatlak/yağ izi ara.",
+          "expectedValue": "Basınç altında ıslık/hava kaçağı duyulmamalı."
+        },
+        {
+          "title": "Wastegate / VGT aktüatör kontrolü",
+          "instruction": "Varsa wastegate kolu veya VGT kanatçık mekanizmasının sıkışıp sıkışmadığını kontrol et.",
+          "expectedValue": "Aktüatör komuta göre tam hareket etmeli."
+        },
+        {
+          "title": "Egzoz ve nozül halkası kontrolü",
+          "instruction": "Düşük boost ile birlikte aşırı egzoz geri basıncı veya kirlenme izini değerlendir.",
+          "expectedValue": "Turbo devri yük ile uyumlu artmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Hava filtresi veya intercooler tıkalı → Filtreyi yenile, soğutucu peteği temizle.",
+        "Boost hortumu veya conta kaçağı → Yırtık körüğü değiştir, kelepçeleri torkla.",
+        "Kurumlanmış VGT / açık kalan wastegate → Mekanizmayı temizle, aktüatörü kalibre et."
+      ],
+      "tags": [
+        "turbocharger",
+        "turboşarj",
+        "boost basıncı",
+        "intercooler",
+        "siyah duman",
+        "wastegate",
+        "vgt",
+        "charge air",
+        "egt"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TRB-02",
+      "category": "motor_drive",
+      "title": "Turbocharger Surge (Dalgalanma), Titreşim veya Yağ Kaçağı",
+      "summary": "Kirlenmiş türbin/kompresör, tıkalı hava soğutucu, ani yük atımı veya aşınmış yatak/keçe arızası.",
+      "symptoms": [
+        "Emme tarafından 'pof-pof / öksürme' sesi (surge)",
+        "Yüksek titreşim veya ıslık/sürtme sesi",
+        "Emme veya egzozda yoğun yağlanma"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Titreşim analizörü",
+        "Endoskop / boroskop",
+        "Manometre",
+        "Yağ tahliye kontrol kiti"
+      ],
+      "safetyWarning": "Sürtme sesi veya aşırı titreşim varsa üniteyi derhal kontrollü durdurun. Turbo kanat kopması ağır hasar ve güvenlik riski yaratır.",
+      "steps": [
+        {
+          "title": "Emme ve egzoz yağ tahliye hattını kontrol et",
+          "instruction": "Turbo altındaki yağ geri dönüş borusunda tıkanıklık veya karter basıncı yüksekliği ara.",
+          "expectedValue": "Yağ serbestçe kartere dönebilmeli."
+        },
+        {
+          "title": "Kompresör kanatları ve eksenel boşluk (enerjisiz)",
+          "instruction": "Soğumuş turboda hava filtresini söküp kanat ucu hasarı, yağ filmi ve mil boşluğunu kontrol et.",
+          "expectedValue": "Kanatlar gövdeye sürtmemeli; talaş/yamulma olmamalı."
+        },
+        {
+          "title": "Surge nedenlerini değerlendir",
+          "instruction": "Hava filtresi, intercooler kirlenmesi ve emme sıcaklığı/silindir dengesini gözden geçir.",
+          "expectedValue": "Kompresör akış yolu açık ve dengeli olmalı."
+        },
+        {
+          "title": "Turbo yıkama (su/kuru) geçmişini kontrol et",
+          "instruction": "HFO/dizel büyük turbolarda üretici prosedürüne göre düzenli yıkama yapılıp yapılmadığına bak.",
+          "expectedValue": "Türbin/kompresör verimi normal seviyeye dönmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Tıkalı yağ geri dönüş hattı / yüksek karter basıncı → Geri dönüşü temizle, karter havalandırmayı aç.",
+        "Kirli türbin veya charge air cooler → Prosedüre uygun yıkama/bakım yap.",
+        "Aşınmış yatak/sızdırmazlık halkası → Turbo kartuşu/rotor grubunu revizyona gönder."
+      ],
+      "tags": [
+        "turbocharger",
+        "turbo",
+        "surge",
+        "yağ kaçağı",
+        "titreşim",
+        "kompresör",
+        "yatak aşınması",
+        "hfo",
+        "dizel"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "PWS-01",
+      "category": "appliance_hvac",
+      "title": "Powership Deniz Suyu Soğutma / Plakalı Eşanjör Tıkanması",
+      "summary": "Yüzer enerji santralinde deniz suyu pislik tutucu, midye/yosun veya plaka kirlenmesi nedeniyle ısı transfer kaybı.",
+      "symptoms": [
+        "LT/HT su veya yağ sıcaklığı artıyor",
+        "Eşanjör giriş-çıkış ΔP yükseliyor",
+        "Deniz suyu çıkış debisi düşük"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Basınç manometreleri",
+        "Termal kamera",
+        "Kilit/körleme (isolation) takımı",
+        "Yumuşak fırça/yıkama kiti"
+      ],
+      "safetyWarning": "Deniz suyu vanasını (sea chest/overboard) izole edip çift emniyet doğrulaması yapmadan pislik tutucu veya eşanjör kapağını açmayın; su basması riski vardır.",
+      "steps": [
+        {
+          "title": "Eşanjör ve sea chest ΔP ölçümü",
+          "instruction": "Deniz suyu pompası emiş/basma basıncı ile eşanjör giriş/çıkış farkını kaydet.",
+          "expectedValue": "Yüksek ΔP tıkanıklık, düşük emiş basıncı sea chest tıkanıklığına işaret eder."
+        },
+        {
+          "title": "Pislik tutucu (strainer) temizliği",
+          "instruction": "Yedek pislik tutucuya geçip tıkalı olanı izole ederek temizle.",
+          "expectedValue": "Sepet delikleri tamamen açık, conta sağlam olmalı."
+        },
+        {
+          "title": "Sıcaklık yaklaşımı (approach) kontrolü",
+          "instruction": "Deniz suyu giriş/çıkışı ile tatlı su giriş/çıkış sıcaklıklarını kıyasla.",
+          "expectedValue": "Isı değişimi normal değerde olmalı."
+        },
+        {
+          "title": "Plaka temizliği ve korozyon kontrolü",
+          "instruction": "Termal düşüş sürüyorsa plakaları kimyasal/mekanik temizle, anotları (tutya) kontrol et.",
+          "expectedValue": "Plakalar sağlam ve sızdırmaz olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Midye/yosun/plastik atık birikimi → Strainer ve eşanjörü temizle, anti-fouling sistemini kontrol et.",
+        "Tükenmiş kurban anot (tutya) → Korozyon ilerlemeden yenile.",
+        "Deniz suyu pompa çarkı aşınması → Debi ve basma yüksekliği testiyle çarkı değiştir."
+      ],
+      "tags": [
+        "powership",
+        "yüzer santral",
+        "deniz suyu",
+        "eşanjör",
+        "plakalı eşanjör",
+        "strainer",
+        "sea chest",
+        "soğutma"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "PWS-02",
+      "category": "motor_drive",
+      "title": "Powership / Santral Jeneratör Titreşim ve Şaft Hizalama Sorunu",
+      "summary": "Deniz hareketi, gevşek elastik takoz, esnek kaplin yıpranması veya ısıl genleşme kaynaklı yüksek titreşim.",
+      "symptoms": [
+        "Yatak titreşim alarmı (mm/s yükseliyor)",
+        "Anormal uğultu/vuruntu sesi",
+        "Kaplinde kauçuk tozu veya ısınma"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "Titreşim analizörü (FFT)",
+        "Lazer şaft hizalama cihazı",
+        "Sentil / komparatör",
+        "Tork anahtarı"
+      ],
+      "safetyWarning": "Dönen şaft ve kaplin muhafazasını ünite çalışırken sökmeyin. Hizalama ve sıkma işleri LOTO altında yapılır.",
+      "steps": [
+        {
+          "title": "Titreşim yönü ve frekans analizi",
+          "instruction": "Horizontal/vertical/axial yönde 1X, 2X veya yüksek frekanslı pikleri kaydet.",
+          "expectedValue": "1X dengesizlik, 2X/aksiyel hizalama hatasına işaret eder."
+        },
+        {
+          "title": "Kaplin ve muhafaza kontrolü (enerjisiz)",
+          "instruction": "Esnek kaplin elemanlarında çatlak, boşluk, kauçuk tozu veya gevşek cıvata ara.",
+          "expectedValue": "Kaplin elemanları esnek ve eksiksiz olmalı."
+        },
+        {
+          "title": "Ayak ve takoz (soft foot) kontrolü",
+          "instruction": "Ankraj/elastik takoz cıvatalarını kontrol et; powership gövde esnemesine bağlı kaymayı değerlendir.",
+          "expectedValue": "Gevşek veya çatlak takoz olmamalı."
+        },
+        {
+          "title": "Sıcak ve soğuk şaft hizalama",
+          "instruction": "Lazer hizalama ile açısal ve paralel kaçıklığı üretici toleransı içine al.",
+          "expectedValue": "Açısal/paralel değerler tolerans içinde olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Yıpranmış esnek kaplin → Kaplin elemanını değiştir ve hizalamayı yenile.",
+        "Gevşek temel/elastik takoz → Torkla, gerekirse takozu değiştir ve şimleme yap.",
+        "Yatak aşınması → Yüksek frekanslı pik ve yağ analiziyle yatak değişimi planla."
+      ],
+      "tags": [
+        "powership",
+        "titreşim",
+        "hizalama",
+        "alignment",
+        "kaplin",
+        "soft foot",
+        "yatak",
+        "fft",
+        "jeneratör"
+      ],
+      "isCustom": true
+    }
+  ]
+}

@@ -180,6 +180,7 @@ class FaultGuide {
     this.isCustom = false,
     this.lastViewedAt,
     this.createdAt,
+    this.lang = 'tr',
   });
 
   final int? id;
@@ -200,11 +201,13 @@ class FaultGuide {
   final bool isCustom;
   final DateTime? lastViewedAt;
   final DateTime? createdAt;
+  final String lang;
 
   FaultGuide copyWith({
     int? id,
     bool? isFavorite,
     DateTime? lastViewedAt,
+    String? lang,
   }) {
     return FaultGuide(
       id: id ?? this.id,
@@ -225,6 +228,7 @@ class FaultGuide {
       isCustom: isCustom,
       lastViewedAt: lastViewedAt ?? this.lastViewedAt,
       createdAt: createdAt,
+      lang: lang ?? this.lang,
     );
   }
 
@@ -249,6 +253,7 @@ class FaultGuide {
       'is_custom': isCustom ? 1 : 0,
       'last_viewed_at': lastViewedAt?.toIso8601String(),
       'created_at': (createdAt ?? DateTime.now()).toIso8601String(),
+      'lang': lang,
     };
   }
 
@@ -310,6 +315,9 @@ class FaultGuide {
       createdAt: map['created_at'] != null
           ? DateTime.tryParse(map['created_at'] as String)
           : null,
+      lang: (map['lang'] as String? ?? 'tr').trim().isEmpty
+          ? 'tr'
+          : (map['lang'] as String).trim(),
     );
   }
 

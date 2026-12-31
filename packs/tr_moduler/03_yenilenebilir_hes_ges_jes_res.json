@@ -1,0 +1,723 @@
+{
+  "app": "ariza_tespit",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-31T20:05:11",
+  "packType": "renewables_hes_ges_jes_res",
+  "guides": [
+    {
+      "code": "GES-01",
+      "category": "power_supply",
+      "title": "GES String İnverter İzolasyon Direnci Hatası (Iso Fault / Ground Fault)",
+      "summary": "Güneş santralinde DC kablo hasarı, ıslak MC4 konnektör veya panel arızası nedeniyle düşük Riso alarmı.",
+      "symptoms": [
+        "İnverterde 'Isolation Fault / Low Riso' alarmı",
+        "Özellikle sabah nemli havada şebekeye bağlanamama",
+        "Üretim durması veya sıfır AC güç"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "DC yalıtım test cihazı (1000/1500V)",
+        "DC pens ampermetre",
+        "MC4 sökme anahtarı",
+        "Yüksek voltaj izole eldiven"
+      ],
+      "safetyWarning": "Güneş panelleri ışık altında her zaman yüksek DC gerilim (600–1500V DC) üretir. İnverteri kapatsanız bile string kabloları enerjilidir.",
+      "steps": [
+        {
+          "title": "Nem ve saat ilişkisini kontrol et",
+          "instruction": "Hata sadece sabah çiği/yağmurda mı yoksa sürekli mi oluşuyor inverter loglarından doğrula.",
+          "expectedValue": "Sadece nemliyken düşüyorsa dış mekanda su alan ek/konnektör vardır."
+        },
+        {
+          "title": "Stringleri sırayla izole et",
+          "instruction": "Yük altında MC4 açmayın! Önce DC kesiciyi kapatıp her stringi tek tek izole ederek hatalı stringi bul.",
+          "expectedValue": "Sağlam stringler inverteri hatasız kaldırır.",
+          "warning": "DC yük altında konnektör ayrılmaz; ark riski vardır."
+        },
+        {
+          "title": "Hatalı stringde Riso ölçümü yap",
+          "instruction": "İzole stringin (+) ve (−) uçlarını toprağa karşı izolasyon ölçerle test et.",
+          "expectedValue": "Değer genellikle birkaç MΩ ve üzeri olmalı."
+        },
+        {
+          "title": "Kablo güzergahı ve MC4 görsel tarama",
+          "instruction": "Tavada ezilmiş kablo, kemirgen ısırığı, su dolu kanal ve kararmış MC4 ara.",
+          "expectedValue": "Tüm MC4'ler kuru, kilitli ve aynı marka/tip olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Su almış veya uyumsuz MC4 konnektör → Kesip yenisini doğru krimp penseyle bas.",
+        "Kablo kılıfı hasarı (güneş/kemirgen) → Hasarlı string kablosunu UV dayanımlı kabloyla yenile.",
+        "Arızalı panel arka yüzeyi (backsheet) → Termal/Riso bölme yöntemiyle tek paneli ayırıp değiştir."
+      ],
+      "tags": [
+        "ges",
+        "güneş enerjisi",
+        "solar",
+        "string inverter",
+        "izolasyon hatası",
+        "iso fault",
+        "mc4",
+        "dc",
+        "mppt"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "GES-02",
+      "category": "power_supply",
+      "title": "GES Panel Sıcak Nokta (Hot Spot), Bypass Diyot veya MC4 Isınması",
+      "summary": "Gölgeleme, hücre çatlağı, kirlenme veya gevşek MC4 nedeniyle yerel aşırı ısınma ve üretim kaybı.",
+      "symptoms": [
+        "Termal kamerada tek hücre veya bağlantı kutusu çok sıcak",
+        "String akımı diğerlerine göre düşük",
+        "MC4'te erime/yanık kokusu"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Termal kamera (drone veya el)",
+        "DC pens ampermetre",
+        "IV-curve test cihazı (opsiyonel)",
+        "İzole eldiven"
+      ],
+      "safetyWarning": "Erimiş MC4 konnektöre veya sıcak panel camına çıplak elle dokunmayın. Yük varken bağlantı ayırmayın.",
+      "steps": [
+        {
+          "title": "Termal tarama ile sıcak noktaları işaretle",
+          "instruction": "Mümkünse yüksek ışınımda (>600 W/m²) tek hücre, diyot kutusu ve MC4 noktalarını tara.",
+          "expectedValue": "Sağlıklı paneller homojen sıcaklıkta olmalı."
+        },
+        {
+          "title": "Dış gölgeleme ve kirlenmeyi kontrol et",
+          "instruction": "Kuş pisliği, ot büyümesi, toz bandı veya yan sıra gölge etkisini kontrol et.",
+          "expectedValue": "Kısmi gölgeleme hot spot oluşturur."
+        },
+        {
+          "title": "String akımlarını kıyasla",
+          "instruction": "Aynı yön/eğimli stringlerin DC akımlarını ölçüp karşılaştır.",
+          "expectedValue": "Paralel stringler birbirine çok yakın akım üretmeli."
+        },
+        {
+          "title": "Bozuk bypass diyot veya MC4 onarımı",
+          "instruction": "Gerekirse stringi açıp junction box/MC4 bağlantısını değiştir veya paneli servise ayır.",
+          "expectedValue": "Temas direnci düşük ve sıkı olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kuş pisliği / yerel kirlenme → Temizleyip tekrar termal kontrol yap.",
+        "Gevşek/uyumsuz MC4 → Yüksek dirençten yanar; iki ucu aynı marka yeni konnektörle değiştir.",
+        "Kısa/açık bypass diyot veya mikroçatlak hücre → Üretim kaybı büyükse paneli değiştir."
+      ],
+      "tags": [
+        "ges",
+        "güneş paneli",
+        "hot spot",
+        "sıcak nokta",
+        "bypass diyot",
+        "mc4",
+        "termal kamera",
+        "string akımı"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "GES-03",
+      "category": "power_supply",
+      "title": "GES DC Sigorta Atması veya MPPT Verim Düşüşü",
+      "summary": "Combiner box içinde DC sigorta açması, aşırı akım veya MPPT girişinin yük alamaması.",
+      "symptoms": [
+        "Bir stringde 0 A akım",
+        "Combiner box içinde kararmış sigorta yuvası",
+        "İnverter MPPT girişi düşük güç"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 25,
+      "tools": [
+        "DC pens ampermetre",
+        "Multimetre (1500V CAT III/IV)",
+        "Termal kamera",
+        "Yedek DC gPV sigorta"
+      ],
+      "safetyWarning": "DC sigorta yalnızca string akımı kesilip yük yokken değiştirilir. Standart AC sigortası DC devrede kesinlikle kullanılmaz.",
+      "steps": [
+        {
+          "title": "String akımlarını ölç",
+          "instruction": "Tüm stringleri DC pens ampermetreyle ölçüp 0 A olanı belirle.",
+          "expectedValue": "Aktif her string ışınıma uygun pozitif akım vermeli."
+        },
+        {
+          "title": "Açık devre gerilimini (Voc) kontrol et",
+          "instruction": "Atan sigortalı stringin DC gerilimini polariteyle birlikte ölç.",
+          "expectedValue": "Voc diğer sağlam stringlerle uyumlu olmalı; ters polarite olmamalı."
+        },
+        {
+          "title": "Sigorta yuvası termal kontrolü",
+          "instruction": "Yuva yaylarının gevşeyip gevşemediğini ve kararma/erime izini incele.",
+          "expectedValue": "Sigorta uçlarında aşırı ısınma olmamalı."
+        },
+        {
+          "title": "MPPT giriş değiştirme/doğrulama",
+          "instruction": "Sigorta ve string sağlamsa inverter MPPT girişini test için yedek/komşu girişle çapraz kontrol et.",
+          "expectedValue": "MPPT akımı takip edebilmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Korozyonlu/gevşek sigorta yuvası → Hem sigortayı hem yuvayı gPV sınıfıyla yenile.",
+        "Kablo kısa devresi veya ters polarite → Onarılmadan yeni sigorta takma.",
+        "İnverter MPPT kart arızası → Teknik servis müdahalesi ve garanti kaydı aç."
+      ],
+      "tags": [
+        "ges",
+        "dc sigorta",
+        "gpv",
+        "combiner box",
+        "mppt",
+        "voc",
+        "string",
+        "güneş santrali"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "RES-01",
+      "category": "motor_drive",
+      "title": "Rüzgar Türbini (RES) Pitch Sistemi / Kanat Açı Hatası",
+      "summary": "Kanat açı kontrolünde akü/süperkapasitör düşüklüğü, motor/enkoder veya sürücü arızası.",
+      "symptoms": [
+        "Pitch fault / blade angle deviation alarmı",
+        "Türbin acil duruş / tüy (feather) konumuna geçme",
+        "Kanatlar arası açı farkı"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "Türbin SCADA/PLC servis arayüzü",
+        "Multimetre",
+        "Akü yük test cihazı",
+        "Mekanik kilit ekipmanı"
+      ],
+      "safetyWarning": "Hub (göbek) içinde çalışma yalnızca rotor mekanik kilitle sabitlenip yüksekten çalışma (GWO/İSG) önlemleri alındıktan sonra yapılır.",
+      "steps": [
+        {
+          "title": "SCADA pitch açı ve akım trendini incele",
+          "instruction": "Üç kanadın hedef-gerçek açı farkını ve pitch motor akımlarını karşılaştır.",
+          "expectedValue": "Normalde üç kanat birbirine çok yakın açıda hareket etmeli."
+        },
+        {
+          "title": "Acil durum yedek akü/süperkapasitör kontrolü",
+          "instruction": "Her kanadın pitch backup voltajını ve yük test değerini ölç.",
+          "expectedValue": "Yüksek rüzgarda kanadı feather konumuna götürecek kapasite olmalı."
+        },
+        {
+          "title": "Enkoder / limit switch doğrulaması",
+          "instruction": "Kanat 0° ve 90° referans anahtarları ile enkoder okumasını kontrol et.",
+          "expectedValue": "Mekanik işaret ile yazılım açısı örtüşmeli."
+        },
+        {
+          "title": "Dişli ve yağlama kontrolü",
+          "instruction": "Pitch yatağı ve dişli boşluğunu, sürtünme veya aşırı akım çeken kanadı incele.",
+          "expectedValue": "Aşırı akım ve vuruntu olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Zayıf backup akü grubu → Set halinde değiştir ve şarj modülünü kontrol et.",
+        "Enkoder/limit switch kayması veya kirlilik → Temizle, yeniden sıfır (calibration) yap.",
+        "Pitch motor sürücü/fren arızası → Fren bobinini ve sürücü modülünü değiştir."
+      ],
+      "tags": [
+        "res",
+        "rüzgar türbini",
+        "pitch",
+        "kanat açısı",
+        "feather",
+        "hub",
+        "enkoder",
+        "süperkapasitör"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "RES-02",
+      "category": "motor_drive",
+      "title": "Rüzgar Türbini Gearbox (Şanzıman) / Ana Yatak Sıcaklık ve Titreşim",
+      "summary": "Yağlama/soğutma yetersizliği, dişli/yatak aşınması veya jeneratör hizalama sorunu.",
+      "symptoms": [
+        "Gearbox yağ/yatak yüksek sıcaklık alarmı",
+        "CMS titreşim uyarısı",
+        "Yağ filtresi ΔP yüksek veya metal partikül"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "CMS titreşim verileri",
+        "Yağ analiz kiti",
+        "Boroskop",
+        "Termal kamera"
+      ],
+      "safetyWarning": "Nasel (nacelle) içinde hareketli aksam ve yüksek rüzgar riski vardır. Kontrol öncesi rotor ve yaw kilitlenir.",
+      "steps": [
+        {
+          "title": "CMS ve sıcaklık trendlerini incele",
+          "instruction": "Rüzgar hızı ve yüke göre yatak/yağ sıcaklığındaki sapmayı karşılaştır.",
+          "expectedValue": "Sıcaklık artışı yükle orantısız olmamalı."
+        },
+        {
+          "title": "Yağ seviyesi, pompa ve soğutucu kontrolü",
+          "instruction": "Gearbox yağ seviyesi, soğutma fanı/radyatörü ve filtre ΔP göstergesini doğrula.",
+          "expectedValue": "Yağ basıncı ve soğutma akışı nominal olmalı."
+        },
+        {
+          "title": "Manyetik tapa ve filtre incelemesi",
+          "instruction": "Filtre ve manyetik tapada metal çapak veya bronz/çelik pul ara.",
+          "expectedValue": "Belirgin metal birikimi ciddi aşınma işaretidir."
+        },
+        {
+          "title": "Boroskop / yağ laboratuvar kararı",
+          "instruction": "İleri aşınma şüphesi varsa yük kısıtlaması (derating) uygulayıp boroskop planla.",
+          "expectedValue": "Dişli yüzeyinde pitting/kırık olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kirli yağ soğutucu / arızalı pompa → Soğutucuyu temizle, pompa/valfi yenile.",
+        "Tıkalı yağ filtresi → Elemanı değiştir ve yağ numunesi gönder.",
+        "Yatak/dişli aşınması → Derating ile güvenli işlet ve revizyon planla."
+      ],
+      "tags": [
+        "res",
+        "rüzgar türbini",
+        "gearbox",
+        "şanzıman",
+        "ana yatak",
+        "cms",
+        "titreşim",
+        "yağ sıcaklığı",
+        "boroskop"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "RES-03",
+      "category": "automation_sensor",
+      "title": "Rüzgar Türbini Yaw Sistemi / Rüzgar Sensörü (Anemometre) Hatası",
+      "summary": "Buzlanma, mekanik hasar veya haberleşme kaybı nedeniyle türbinin rüzgara dönememesi.",
+      "symptoms": [
+        "Yaw error / cable twist alarmı",
+        "Anemometre 0 m/s veya sabit değer",
+        "Türbin üretim yapamıyor"
+      ],
+      "severity": "medium",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 30,
+      "tools": [
+        "SCADA trend ekranı",
+        "Multimetre",
+        "Termal kamera",
+        "Gözlem dürbünü"
+      ],
+      "safetyWarning": "Kablo burulma (cable twist) limit switchi bozuksa türbini manuel sürekli aynı yöne döndürmeyin; güç kabloları kopabilir.",
+      "steps": [
+        {
+          "title": "Anemometre ve rüzgar gülü (vane) kıyaslaması",
+          "instruction": "Komşu türbinlerin rüzgar hızı ve yönüyle karşılaştır.",
+          "expectedValue": "Değerler çevre türbinlerle tutarlı olmalı."
+        },
+        {
+          "title": "Sensör ısıtıcısı ve besleme kontrolü",
+          "instruction": "Soğuk havalarda buzlanmaya karşı ısıtıcı devresini ve 24V DC beslemeyi ölç.",
+          "expectedValue": "Isıtıcı akım çekmeli, sensör serbest dönmeli."
+        },
+        {
+          "title": "Yaw freni ve motor aşırı akım kontrolü",
+          "instruction": "Yaw fren basıncı/bobinini ve dönüş motorlarının akımını kontrol et.",
+          "expectedValue": "Dönüş sırasında dengeli akım ve aşırı sürtünme olmamalı."
+        },
+        {
+          "title": "Cable twist sensörü",
+          "instruction": "Kablo sarım sayacını ve son konum şalterlerini kontrol et.",
+          "expectedValue": "Sayaç gerçek tur sayısıyla uyuşmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Buzlanmış/kırık anemometre → Isıtıcıyı onar, arızalı sensörü değiştir.",
+        "Yaw fren balatası aşınması/sıkışması → Kaliperi veya hidrolik basıncı ayarla.",
+        "Kablo burulma limiti → Manuel güvenli yönde geri sarım yap, sayacı sıfırla."
+      ],
+      "tags": [
+        "res",
+        "rüzgar türbini",
+        "yaw",
+        "anemometre",
+        "rüzgar sensörü",
+        "cable twist",
+        "buzlanma",
+        "nasel"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "HES-01",
+      "category": "motor_drive",
+      "title": "HES Türbin Regülatör (Governor) Yağ Basıncı ve Salınım Arızası",
+      "summary": "Hidroelektrik santralde yüksek basınçlı hidrolik ünitede basınç düşüşü, valf sıkışması veya güç salınımı.",
+      "symptoms": [
+        "Governor yağ basıncı düşük alarmı",
+        "Frekansta/yükte düzenli salınım (hunting)",
+        "Ayar kanatları (guide vane) gecikmeli tepki veriyor"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Hidrolik manometre",
+        "Termal kamera",
+        "SCADA/governor trend",
+        "Multimetre"
+      ],
+      "safetyWarning": "Governor akümülatörleri çok yüksek basınçlı yağ/azot depolar. Bakım öncesi basınç tamamen tahliye edilir ve mekanik kilit uygulanır.",
+      "steps": [
+        {
+          "title": "Hidrolik pompa ve akümülatör azot basıncı",
+          "instruction": "Ana/yedek pompaların devreye girme-çıkma basınçlarını ve akümülatör ön şarjını kontrol et.",
+          "expectedValue": "Pompa sık devreye girmemeli; basınç sabit tutulmalı."
+        },
+        {
+          "title": "Filtre ΔP ve yağ sıcaklığı",
+          "instruction": "Hidrolik filtre tıkanıklık göstergesini, yağ seviyesini ve su karışımını incele.",
+          "expectedValue": "Yağ temiz, berrak ve nominal sıcaklıkta olmalı."
+        },
+        {
+          "title": "Oransal/servo valf ve geri besleme (LVDT)",
+          "instruction": "Servo valf akım komutunu ve ayar kanadı LVDT konum sinyalini trendde karşılaştır.",
+          "expectedValue": "Komut ile gerçek konum gecikmesiz örtüşmeli."
+        },
+        {
+          "title": "PID / ölü bant (deadband) kontrolü",
+          "instruction": "Salınım mekanik değil kontrol kaynaklıysa governor PID/ölü bant ayarını gözden geçir.",
+          "expectedValue": "Kararlı yükte gereksiz sürekli valf hareketi olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Azot basıncı düşmüş akümülatör → Uygun basınçta azot şarjı yap, diyafram kaçağını kontrol et.",
+        "Kirli hidrolik yağ / takılan servo valf → Yağı filtrele/değiştir, valfi temizle.",
+        "LVDT veya bağlantı kolu boşluğu → Mekanik boşluğu giderip yeniden kalibre et."
+      ],
+      "tags": [
+        "hes",
+        "hidroelektrik",
+        "governor",
+        "hidrolik",
+        "akümülatör",
+        "ayar kanadı",
+        "guide vane",
+        "hunting",
+        "salınım"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "HES-02",
+      "category": "motor_drive",
+      "title": "HES Türbin Yatak Isınması, Salmastra Kaçağı veya Kavitasyon",
+      "summary": "Soğutma suyu kesintisi, aşınmış salmastra veya düşük emme basıncı kaynaklı türbin hasarı riski.",
+      "symptoms": [
+        "Klavuz/itki (thrust) yatağı sıcaklığı yükseliyor",
+        "Şaft salmastrasından aşırı su fışkırması",
+        "Emme borusunda taş çarpması gibi ses (kavitasyon)"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Termal kamera",
+        "Titreşim ölçer",
+        "Debi/basınç göstergeleri",
+        "RTD ölçüm cihazı"
+      ],
+      "safetyWarning": "Aşırı ısınmış itki yatağında (thrust bearing) üniteyi derhal durdurun. Salmastra çevresinde basınçlı su riski vardır.",
+      "steps": [
+        {
+          "title": "Yatak soğutma suyu akışı ve sıcaklığını kontrol et",
+          "instruction": "Soğutma hattı vanaları, pislik tutucu ve debi şalterini doğrula.",
+          "expectedValue": "Yatak soğutucu giriş-çıkış ΔT normal olmalı."
+        },
+        {
+          "title": "Yatak yağ seviyesi ve su karışımı",
+          "instruction": "Yağ gözetleme camından seviye ve emülsiyon (beyazlaşma) kontrolü yap.",
+          "expectedValue": "Yağda su olmamalı; seviye işaretli aralıkta olmalı."
+        },
+        {
+          "title": "Şaft salmastrası (shaft seal) durumu",
+          "instruction": "Sızıntı miktarını, temiz yıkama suyu basıncını ve aşınmış karbon/salmastra durumunu incele.",
+          "expectedValue": "Yalnızca kontrollü damlama/sızıntı olabilir."
+        },
+        {
+          "title": "Kavitasyon koşullarını değerlendir",
+          "instruction": "Düşük yük/yüksek yük bölgesi ve kuyruk suyu seviyesini üretici işletme eğrisiyle karşılaştır.",
+          "expectedValue": "Türbin kavitasyon/titreşim bölgesinde uzun süre çalıştırılmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Tıkalı soğutma eşanjörü/filtresi → Temizle, debi şalterini doğrula.",
+        "Aşınmış şaft salmastrası → Yedek üniteye geçip salmastra elemanını yenile.",
+        "Uygunsuz çalışma noktası (kavitasyon) → Üniteyi önerilen MW aralığında çalıştır."
+      ],
+      "tags": [
+        "hes",
+        "hidroelektrik",
+        "yatak ısınması",
+        "thrust bearing",
+        "salmastra",
+        "kavitasyon",
+        "soğutma suyu",
+        "emme borusu"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "HES-03",
+      "category": "wiring_panel",
+      "title": "HES Kapak / Vana (Kelebek / Küresel Vana) Açılmıyor veya Kapanmıyor",
+      "summary": "Giriş vanası veya dolusavak kapağında hidrolik basınç, limit switch veya kilit arızası.",
+      "symptoms": [
+        "Vana tam açık/kapalı sinyali vermiyor",
+        "Dengeleme (by-pass) hattı dolmuyor",
+        "Hidrolik motor termik/sigorta atıyor"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Basınç manometresi",
+        "Multimetre",
+        "SCADA/PLC ekranı",
+        "Emniyet kilidi"
+      ],
+      "safetyWarning": "Ana vana basınç dengelenmeden (by-pass) zorla açılmamalıdır. Acil kapatma karşı ağırlık/yay sisteminin önü boş tutulmalıdır.",
+      "steps": [
+        {
+          "title": "Dengeleme (by-pass) basıncını doğrula",
+          "instruction": "Ana vana ön ve arka basınç göstergelerini karşılaştır.",
+          "expectedValue": "İzin verilen basınç farkı içine inmeden ana vana açılmaz."
+        },
+        {
+          "title": "Limit switch ve konum vericisini kontrol et",
+          "instruction": "Açık/kapalı uç şalterlerin fiziksel temasını ve PLC dijital giriş LED'ini incele.",
+          "expectedValue": "Mekanik konum ile SCADA durumu birebir uyuşmalı."
+        },
+        {
+          "title": "Hidrolik solenoid ve pompayı test et",
+          "instruction": "Yön valfi bobin voltajını ve pompa çekiş akımını ölç.",
+          "expectedValue": "Bobin enerjili, pompa basınç üretiyor olmalı."
+        },
+        {
+          "title": "Kılavuz ray ve yabancı cisim kontrolü",
+          "instruction": "Dolusavak/ızgara tarafında dal, taş veya tortu sıkışması olup olmadığını değerlendir.",
+          "expectedValue": "Hareket hattında engel olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "By-pass vanası tıkalı/arızalı → By-pass hattını açıp basınç eşitlemesini sağla.",
+        "Sıkışmış solenoid veya ıslak limit switch → Kurula/temizle veya IP67 sınıfıyla yenile.",
+        "Ters akım/çöp sıkışması → Güvenli koşullarda temizlik yap."
+      ],
+      "tags": [
+        "hes",
+        "kelebek vana",
+        "küresel vana",
+        "dolusavak",
+        "kapak",
+        "by-pass",
+        "limit switch",
+        "hidrolik"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "JES-01",
+      "category": "appliance_hvac",
+      "title": "Jeotermal Santral (JES) Buhar/Brine Separatör Basınç ve Kabuklaşma Sorunu",
+      "summary": "Yüksek mineralli jeotermal akışkanda silika/kalsit kabuklaşması nedeniyle basınç düşüşü veya seviye kararsızlığı.",
+      "symptoms": [
+        "Separatör seviyesi hızla dalgalanıyor",
+        "Buhar hattında nem/sürüklenme (carryover) uyarısı",
+        "Kuyu başı veya vana ΔP artıyor"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "Basınç/DP transmitter verileri",
+        "Sıcaklık ölçer",
+        "Su/akışkan kimya analizi",
+        "Termal kamera"
+      ],
+      "safetyWarning": "Jeotermal akışkan yüksek basınç, yüksek sıcaklık ve toksik H2S gazı içerebilir. Kuyu başı ve separatör çevresinde gaz dedektörü zorunludur.",
+      "steps": [
+        {
+          "title": "Separatör seviye ve DP hatlarını kontrol et",
+          "instruction": "Seviye transmitteri impuls hatlarında kabuklaşma/tıkanma olup olmadığını doğrula.",
+          "expectedValue": "Yedek/yerel gözetleme camı ile elektronik okuma uyumlu olmalı."
+        },
+        {
+          "title": "İnhibitör dozaj sistemini doğrula",
+          "instruction": "Kabuklaşma önleyici (scale inhibitor) pompa debisini ve tank seviyesini kontrol et.",
+          "expectedValue": "Dozaj kesintisiz ve kimya reçetesine uygun olmalı."
+        },
+        {
+          "title": "Kuyu başı ve kontrol vanası ΔP trendi",
+          "instruction": "Aynı debide vana açıklığı ve basınç düşüşündeki artışı incele.",
+          "expectedValue": "Kademeli ΔP artışı kabuklaşmayı gösterir."
+        },
+        {
+          "title": "Buhar nem/sürüklenme kontrolü",
+          "instruction": "Türbin girişinde buhar kalitesi/iletkenlik ve demister durumunu takip et.",
+          "expectedValue": "Türbine brine damlacığı sürüklenmemeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Silika/kalsit kabuklaşması → Planlı duruşta mekanik/kimyasal temizlik yap, inhibitörü optimize et.",
+        "Tıkalı impuls hattı → Güvenli izolasyonla hattı temizle/yıkama yap.",
+        "Arızalı seviye kontrol vanası → Pozisyoner ve trim yüzeyini kontrol et."
+      ],
+      "tags": [
+        "jes",
+        "jeotermal",
+        "separatör",
+        "brine",
+        "kabuklaşma",
+        "scaling",
+        "inhibitör",
+        "h2s",
+        "carryover"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "JES-02",
+      "category": "appliance_hvac",
+      "title": "JES İkili Çevrim (Binary) Eşanjör veya Soğutma Kulesi Verim Düşüşü",
+      "summary": "Brine eşanjöründe fouling, fan/hava soğutmalı kondenserde kirlilik veya çalışma akışkanı (n-pentan/izobütan) basıncı sapması.",
+      "symptoms": [
+        "Net MW üretimi mevsim normalinin altında",
+        "Kondenser basıncı ve sıcaklığı yüksek",
+        "Eşanjör ΔP artmış"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "Sıcaklık/basınç trendleri",
+        "Termal kamera",
+        "Gaz kaçak dedektörü (Ex-proof)",
+        "Pens ampermetre"
+      ],
+      "safetyWarning": "Binary santrallerde organik çalışma akışkanı (ör. n-pentan, izobütan) yanıcı/patlayıcıdır. Bölgede yalnızca Ex-proof ekipman kullanın.",
+      "steps": [
+        {
+          "title": "Soğutma kulesi / ACC fanlarını kontrol et",
+          "instruction": "Tüm fanların çalıştığını, kanatçıkların temizliğini ve hava sıcaklığına göre devrini doğrula.",
+          "expectedValue": "Yüksek ortam/kirli petek kondenser basıncını yükseltir."
+        },
+        {
+          "title": "Eşanjör ısı dengesi ve ΔP analizi",
+          "instruction": "Brine giriş-çıkışı ile çalışma akışkanı buharlaşma sıcaklığı arasındaki yaklaşım (pinch point) farkını incele.",
+          "expectedValue": "Pinch farkı artıyorsa yüzey kirlenmiştir."
+        },
+        {
+          "title": "Yoğuşmayan gaz (NCG) tahliye kontrolü",
+          "instruction": "Kondenserde biriken gazların vakum/NCG sistemince atıldığını doğrula.",
+          "expectedValue": "NCG birikimi ısı transferini ciddi düşürür."
+        },
+        {
+          "title": "Sızıntı ve seviye kontrolü",
+          "instruction": "Çalışma akışkanı tank seviyesinde düşüş veya Ex-proof dedektörde alarm var mı bak.",
+          "expectedValue": "Sızdırmazlık tam olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kirli hava kondenseri / eşanjör → Planlı temizlik ve kimyasal yıkama uygula.",
+        "Arızalı VFD/fan grubu → Arızalı fanı onar, kayış/kaplin kontrolü yap.",
+        "NCG tahliye yetersizliği → Vakum pompası/ejektör hattını kontrol et."
+      ],
+      "tags": [
+        "jes",
+        "jeotermal",
+        "binary",
+        "eşanjör",
+        "soğutma kulesi",
+        "acc",
+        "ncg",
+        "kondenser",
+        "ex-proof"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "JES-03",
+      "category": "automation_sensor",
+      "title": "JES Yoğuşmayan Gaz (NCG) / H2S İzleme ve Tahliye Sistemi Arızası",
+      "summary": "H2S gaz dedektöründe sapma/hata, NCG kompresör veya vakum ejektör performans düşüşü.",
+      "symptoms": [
+        "H2S dedektörü 'Fault' veya sürekli yüksek okuma",
+        "Kondenser vakumu düşüyor",
+        "NCG fan/kompresör alarmı"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "H2S kalibrasyon gazı kiti",
+        "Taşınabilir kişisel gaz dedektörü",
+        "Basınç/vakum manometresi",
+        "Multimetre"
+      ],
+      "safetyWarning": "H2S çok düşük ppm'lerde bile öldürücüdür. Kalibrasyon veya bakım sırasında mutlaka kişisel gaz dedektörü ve kaçış maskesi taşıyın.",
+      "steps": [
+        {
+          "title": "Sabit ve taşınabilir dedektörü karşılaştır",
+          "instruction": "Alarm gerçek gaz mı yoksa sensör arızası mı iki bağımsız ölçümle doğrula.",
+          "expectedValue": "Taşınabilir cihaz güvenli sınırı göstermeden bölgeye girilmez."
+        },
+        {
+          "title": "Sensör besleme ve 4–20 mA döngüsü",
+          "instruction": "Dedektörün 24V DC beslemesini ve kontrol odasındaki mA okumasını kontrol et.",
+          "expectedValue": "Arıza durumunda tipik <3.5 mA veya >21 mA görülür."
+        },
+        {
+          "title": "Vakum/NCG tahliye hattı kontrolü",
+          "instruction": "Vakum hattı sızıntısı, su halkası pompası su sıcaklığı ve çekvalf durumunu incele.",
+          "expectedValue": "Kondenser vakumu tasarım değerinde kalmalı."
+        },
+        {
+          "title": "Korozyon ve filtre kontrolü",
+          "instruction": "Gaz numune hattı filtresinde nem/kükürt birikimini ve klemens korozyonunu kontrol et.",
+          "expectedValue": "Numune yolu açık ve kuru olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Ömrü dolmuş/zehirlenmiş H2S sensör hücresi → Değiştir ve sertifikalı gazla kalibre et.",
+        "Kükürt/nem kaynaklı klemens oksitlenmesi → Temizle, IP67/Ex-proof kutu contasını yenile.",
+        "Vakum hattında hava kaçağı → Flanş contalarını kontrol edip vakum testinden geçir."
+      ],
+      "tags": [
+        "jes",
+        "jeotermal",
+        "h2s",
+        "ncg",
+        "gaz dedektörü",
+        "vakum",
+        "4-20ma",
+        "ex-proof",
+        "kalibrasyon"
+      ],
+      "isCustom": true
+    }
+  ]
+}

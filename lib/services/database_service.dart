@@ -2,6 +2,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import '../data/seed_faults.dart';
+import '../l10n/app_strings.dart';
 import '../models/fault_guide.dart';
 import '../models/troubleshooting_case.dart';
 
@@ -10,7 +11,7 @@ class DatabaseService {
   static final DatabaseService instance = DatabaseService._();
 
   static const String _dbName = 'ariza_tespit_v3.db';
-  static const int _dbVersion = 2;
+  static const int _dbVersion = 3;
 
   Database? _db;
 
@@ -45,6 +46,13 @@ class DatabaseService {
             db,
             'troubleshooting_cases',
             'saved_to_library INTEGER NOT NULL DEFAULT 0',
+          );
+        }
+        if (oldVersion < 3) {
+          await _safeAddColumn(
+            db,
+            'fault_guides',
+            "lang TEXT NOT NULL DEFAULT 'tr'",
           );
         }
       },
@@ -84,7 +92,8 @@ class DatabaseService {
         is_favorite INTEGER NOT NULL DEFAULT 0,
         is_custom INTEGER NOT NULL DEFAULT 0,
         last_viewed_at TEXT,
-        created_at TEXT NOT NULL
+        created_at TEXT NOT NULL,
+        lang TEXT NOT NULL DEFAULT 'tr'
       )
     ''');
     await db.execute(
@@ -126,7 +135,7 @@ class DatabaseService {
 
   Future<int> installCategoryPack(FaultCategory category) async {
     final db = await database;
-    final items = seedFaultGuides.where((g) => g.category == category).toList();
+    final items = getSeedFaultGuidesForLang(AppStrings.current.code).where((g) => g.category == category).toList();
     await db.transaction((txn) async {
       await txn.delete(
         'fault_guides',
@@ -153,8 +162,33 @@ class DatabaseService {
     final db = await database;
     await db.transaction((txn) async {
       await txn.delete('fault_guides', where: 'is_custom = 0');
-      for (final guide in seedFaultGuides) {
+      for (final guide in getSeedFaultGuidesForLang(AppStrings.current.code)) {
         await txn.insert('fault_guides', guide.toDbMap());
+      }
+    });
+  }
+
+
+  /// Automatically syncs installed built-in (non-custom) packs to [langCode].
+  /// Keeps user/team custom guides untouched.
+  Future<void> syncBuiltInPacksForLanguage(String langCode) async {
+    final db = await database;
+    final catRows = await db.rawQuery(
+      'SELECT DISTINCT category FROM fault_guides WHERE is_custom = 0',
+    );
+    if (catRows.isEmpty) return;
+
+    final installedCats = catRows
+        .map((r) => FaultCategory.fromId(r['category'] as String? ?? ''))
+        .toSet();
+    final targetGuides = getSeedFaultGuidesForLang(langCode);
+
+    await db.transaction((txn) async {
+      await txn.delete('fault_guides', where: 'is_custom = 0');
+      for (final guide in targetGuides) {
+        if (installedCats.contains(guide.category)) {
+          await txn.insert('fault_guides', guide.toDbMap());
+        }
       }
     });
   }
@@ -162,7 +196,8 @@ class DatabaseService {
   Future<Map<FaultCategory, int>> getInstalledCategoryCounts() async {
     final db = await database;
     final rows = await db.rawQuery(
-      'SELECT category, COUNT(*) as cnt FROM fault_guides GROUP BY category',
+      'SELECT category, COUNT(*) as cnt FROM fault_guides WHERE is_custom = 1 OR lang = ? GROUP BY category',
+      [AppStrings.current.code],
     );
     final result = <FaultCategory, int>{};
     for (final row in rows) {
@@ -183,7 +218,7 @@ class DatabaseService {
   }
 
   int getAvailablePackCount(FaultCategory category) {
-    return seedFaultGuides.where((g) => g.category == category).length;
+    return getSeedFaultGuidesForLang(AppStrings.current.code).where((g) => g.category == category).length;
   }
 
   Future<bool> hasAnyPackInstalled() async {
@@ -273,7 +308,7 @@ class DatabaseService {
       createdAt: DateTime.now(),
     );
 
-    final id = await db.insert('fault_guides', guide.toDbMap());
+    final id = await db.insert('fault_guides', guide.copyWith(lang: AppStrings.current.code).toDbMap());
     return guide.copyWith(id: id);
   }
 
@@ -290,8 +325,8 @@ class DatabaseService {
         final existing = await txn.query(
           'fault_guides',
           columns: ['id'],
-          where: 'code = ?',
-          whereArgs: [guide.code],
+          where: 'code = ? AND lang = ?',
+          whereArgs: [guide.code, guide.lang],
           limit: 1,
         );
         if (existing.isNotEmpty) {
@@ -391,11 +426,13 @@ class DatabaseService {
 
   // --- Installed Offline Guides ---
 
-  Future<List<FaultGuide>> getAllGuides({bool customOnly = false}) async {
+  Future<List<FaultGuide>> getAllGuides({bool customOnly = false, String? lang}) async {
     final db = await database;
+    final activeLang = lang ?? AppStrings.current.code;
     final rows = await db.query(
       'fault_guides',
-      where: customOnly ? 'is_custom = 1' : null,
+      where: customOnly ? 'is_custom = 1' : '(is_custom = 1 OR lang = ?)',
+      whereArgs: customOnly ? null : [activeLang],
       orderBy: 'is_custom DESC, category ASC, code ASC',
     );
     return rows.map(FaultGuide.fromDbMap).toList();
@@ -408,6 +445,9 @@ class DatabaseService {
     final db = await database;
     final whereParts = <String>[];
     final args = <Object?>[];
+
+    whereParts.add('(is_custom = 1 OR lang = ?)');
+    args.add(AppStrings.current.code);
 
     if (category != null) {
       whereParts.add('category = ?');

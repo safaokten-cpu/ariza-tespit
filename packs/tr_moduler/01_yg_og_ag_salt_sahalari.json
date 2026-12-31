@@ -1,0 +1,735 @@
+{
+  "app": "ariza_tespit",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-31T20:05:11",
+  "packType": "hv_mv_lv_switchyard",
+  "guides": [
+    {
+      "code": "HV-01",
+      "category": "wiring_panel",
+      "title": "Yüksek Gerilim (YG) Hattında İzolatör Arkı / Flashover",
+      "summary": "Hava hattında kirlilik, nem veya mekanik çatlak nedeniyle yüzey atlaması ve hat açması.",
+      "symptoms": [
+        "İzolatörde ark/korona sesi",
+        "Mesafe/aşırı akım rölesi açması",
+        "Gece mavi parıltı veya is izi"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Dürbün / termal kamera",
+        "Korona (UV) kamera",
+        "İzolatör test çubuğu (yetkili ekip)",
+        "SCADA olay kaydı"
+      ],
+      "safetyWarning": "Enerjili YG hattına asla yaklaşmayın. Tüm fiziksel müdahaleler hat enerjisizleştirilip topraklandıktan ve manevra izni alındıktan sonra EKED/LOTO ile yapılmalıdır.",
+      "steps": [
+        {
+          "title": "Röle ve arıza yeri kaydını incele",
+          "instruction": "SCADA ve mesafe koruma rölesinden arıza fazı, empedans ve tahmini km bilgisini çıkar.",
+          "expectedValue": "Tek faz-toprak veya faz-faz atlama noktası daraltılmış olmalı."
+        },
+        {
+          "title": "Hava ve kirlilik koşullarını değerlendir",
+          "instruction": "Sis, çiğ, tuzlu rüzgar, sanayi tozu veya yoğun yağış sonrası geçiş olup olmadığını kontrol et.",
+          "expectedValue": "Kirlilik kaynaklı yüzey atlaması genellikle yüksek nemde tetiklenir."
+        },
+        {
+          "title": "Uzaktan termal ve görsel tarama yap",
+          "instruction": "Güvenli mesafeden dürbün/UV veya termal kamera ile kırık porselen/cam, yanık izi ve gevşek klemens ara.",
+          "expectedValue": "Sağlam izolatörlerde ark izi ve yerel aşırı ısınma olmamalı."
+        },
+        {
+          "title": "Enerjisiz ortamda temizlik veya değişim",
+          "instruction": "Hat açılıp topraklandıktan sonra çatlak/delinmiş izolatör zincirini değiştir, kirli yüzeyleri temizle.",
+          "expectedValue": "Mekanik bütünlük sağlanmalı, izolasyon direnci standartta olmalı.",
+          "warning": "Çift taraflı topraklama yapılmadan direğe çıkılmaz."
+        }
+      ],
+      "causesAndFixes": [
+        "Kirlilik + yüksek nem → İzolatör yıkama veya hidrofobik silikon kaplama (RTV) uygula.",
+        "Çatlak/kırık izolatör diski → Hasarlı izolatörü değiştir, yıldırım/mekanik darbe izini kontrol et.",
+        "Gevşek gergi veya jumper klemensi → Tork değerinde sık, oksitli bağlantıyı yenile."
+      ],
+      "tags": [
+        "yüksek gerilim",
+        "yg",
+        "hv",
+        "flashover",
+        "izolatör",
+        "ark",
+        "korona",
+        "iletim hattı",
+        "mesafe rölesi"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "SWY-01",
+      "category": "wiring_panel",
+      "title": "Şalt Sahası SF6 Gazlı Kesici Düşük Basınç Alarmı",
+      "summary": "SF6 kesicide sızıntı veya ortam sıcaklığı düşüşü nedeniyle 1. kademe alarm / 2. kademe kilitleme.",
+      "symptoms": [
+        "SF6 düşük basınç alarmı",
+        "Kesici açma/kapama kilidi (lockout)",
+        "Manometrede sarı/kırmızı bölge"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "SF6 gaz kaçak dedektörü",
+        "Sıcaklık kompanzasyonlu manometre",
+        "Tork anahtarı",
+        "SF6 KKD/havalandırma"
+      ],
+      "safetyWarning": "SF6 kapalı alanda oksijen yerini alabilir; ark görmüş SF6 gazı toksik yan ürünler içerir. Kesici kilit konumundayken yük altında manevra yapmayın.",
+      "steps": [
+        {
+          "title": "Sıcaklık-basınç eğrisini karşılaştır",
+          "instruction": "Ortam sıcaklığını ölç ve etiket üzerindeki 20 °C referans basınç eğrisiyle kıyasla.",
+          "expectedValue": "Gerçek kaçak değilse basınç ısınmayla normale döner."
+        },
+        {
+          "title": "SCADA kademe durumunu doğrula",
+          "instruction": "Alarm (stage 1) mı yoksa manevra kilidi (stage 2 lockout) mı aktif kontrol et.",
+          "expectedValue": "Stage 2 aktifse kesici açma/kapama engellenmiş kabul edilmeli."
+        },
+        {
+          "title": "Flanş ve bağlantı noktalarında kaçak tara",
+          "instruction": "SF6 dedektörüyle basınç sensörü, valf, boru rakorları ve gövde contalarını tara.",
+          "expectedValue": "Dedektör ppm artışı vermemeli."
+        },
+        {
+          "title": "Onaylı dolum veya bakım planla",
+          "instruction": "Kaçak varsa izole edip contayı onar; yalnızca sertifikalı SF6 gazı ve vakum ekipmanıyla tamamla.",
+          "expectedValue": "Basınç 20 °C referans nominal değerinde sabit kalmalı.",
+          "warning": "Ark sonrası bozunmuş gazı solumayın."
+        }
+      ],
+      "causesAndFixes": [
+        "Soğuk hava kaynaklı basınç düşüşü → Referans eğriye göre doğrula, gereksiz aşırı dolum yapma.",
+        "Valf/manometre rakor kaçağı → Conta/O-ring yenile, sızıntı testi sonrası dolum yap.",
+        "Yoğunluk şalteri (density monitor) arızası → Mekanik manometre ile kıyasla, hatalı şalteri değiştir."
+      ],
+      "tags": [
+        "şalt sahası",
+        "switchyard",
+        "sf6",
+        "kesici",
+        "cb",
+        "düşük basınç",
+        "lockout",
+        "gaz kaçağı",
+        "density monitor"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "SWY-02",
+      "category": "wiring_panel",
+      "title": "Şalt Sahası Ayırıcı veya Topraklayıcı Kilitlenme / Geçiş Yapmama",
+      "summary": "Mekanik sıkışma, elektriksel kilitleme (interlock) veya motor sürücü arızası nedeniyle ayırıcı hareket etmiyor.",
+      "symptoms": [
+        "Uzaktan/yerel komuta rağmen hareket yok",
+        "Ayırıcı yarı açık konumda kalıyor",
+        "Motor aşırı akım / sigorta atması"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Termal kamera",
+        "Multimetre",
+        "Şalt manevra anahtarı",
+        "Gres/temizlik kiti",
+        "Pano şeması"
+      ],
+      "safetyWarning": "Ayırıcılar yük altında açılamaz. Yarı açık konumda ark riski çok yüksektir; elektrikli kilitlemeyi asla körlemesine bypass etmeyin.",
+      "steps": [
+        {
+          "title": "Elektriksel kilitleme (interlock) zincirini kontrol et",
+          "instruction": "Bağlı kesicinin açık, topraklayıcının açık/kapalı koşulunu ve yardımcı kontak sinyallerini doğrula.",
+          "expectedValue": "İnterlock beslemesi (110V/220V DC veya 230V AC) bobine gelmeli."
+        },
+        {
+          "title": "Motor kontrol sigortası ve limit switch kontrolü",
+          "instruction": "Sürücü kutusundaki sigorta, termik ve son konum (limit) anahtarlarını ölç.",
+          "expectedValue": "Limit switchler doğru konumda açık/kapalı olmalı."
+        },
+        {
+          "title": "Mekanik kol ve bıçak hizasını gözle",
+          "instruction": "Enerjisiz/güvenli koşulda paslanma, buzlanma, pim gevşemesi veya bıçak hizasızlığı ara.",
+          "expectedValue": "Bıçaklar kontağa tam ve paralel oturmalı."
+        },
+        {
+          "title": "Kontak direnci ve termal doğrulama",
+          "instruction": "Manevra sonrası bıçak eklemlerini termal kamera ile izle; bakım döneminde mikroohmmetre ölçümü al.",
+          "expectedValue": "Komşu fazlarla ısınma farkı düşük olmalı.",
+          "warning": "Manuel kolla aşırı kuvvet uygulamayın."
+        }
+      ],
+      "causesAndFixes": [
+        "İnterlock kontağı oksitli/arızalı → Yardımcı kontağı temizle veya değiştir.",
+        "Dişli kutusu kuru/paslı veya buzlanmış → Uygun gresle bakım yap, ısıtıcı direnci kontrol et.",
+        "Konum şalteri kaymış → Mekanik kam ayarını düzelt, SCADA pozisyonunu doğrula."
+      ],
+      "tags": [
+        "şalt sahası",
+        "ayırıcı",
+        "topraklayıcı",
+        "disconnector",
+        "interlock",
+        "limit switch",
+        "manevra",
+        "switchyard"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TRF-01",
+      "category": "wiring_panel",
+      "title": "Güç Trafosu Buchholz Rölesi Alarmı veya Açması",
+      "summary": "Trafo tankında gaz birikimi veya ani yağ dalgalanması nedeniyle Buchholz koruma uyarısı/trip.",
+      "symptoms": [
+        "Buchholz gaz alarmı (alarm)",
+        "Buchholz ani yağ akışı açması (trip)",
+        "Gözetleme camında gaz kabarcığı"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Gaz numune şırıngası",
+        "DGA laboratuvar kiti",
+        "Multimetre",
+        "Termal kamera",
+        "Trafo bakım defteri"
+      ],
+      "safetyWarning": "Buchholz TRIP verdiyse trafoyu kesinlikle tekrar enerjilendirmeyin. İç ark veya patlama riski vardır; önce DGA ve izolasyon testleri yapılmalıdır.",
+      "steps": [
+        {
+          "title": "Alarm ve trip ayrımını doğrula",
+          "instruction": "Sadece gaz birikimi (alarm) mi yoksa şamandıra/klape trip mi kayıt altına al.",
+          "expectedValue": "Trip durumunda trafo servis dışı tutulmalı."
+        },
+        {
+          "title": "Gözetleme camından gaz rengini ve seviyesini incele",
+          "instruction": "Gaz rengi (renksiz, sarımsı, dumanlı/siyah) ve yanıcılık için uzman DGA numunesi planla.",
+          "expectedValue": "Hava genellikle renksiz ve kokusuz; ark gazı isli/keskin kokulu olur."
+        },
+        {
+          "title": "Yağ seviyesi ve soğutma durumunu kontrol et",
+          "instruction": "Genleşme tankı yağ seviyesi, OTI/WTI sıcaklıkları ve pompa/fan çalışmasını kontrol et.",
+          "expectedValue": "Yağ seviyesi sıcaklığa uygun bölgede olmalı."
+        },
+        {
+          "title": "İzolasyon ve sargı testleri",
+          "instruction": "Enerjisiz ve topraklı ortamda Megger, TTR (çevirme oranı) ve sargı direnci ölç.",
+          "expectedValue": "Fazlar arası değerler dengeli, izolasyon yüksek olmalı.",
+          "warning": "Gaz numunesi alırken açık alev kullanmayın."
+        }
+      ],
+      "causesAndFixes": [
+        "Bakım/yağ doldurma sonrası hava kalması → Kontrollü hava alma ve yeniden izleme yap.",
+        "İç gevşek bağlantı / kısmi ark → DGA sonucuyla (C2H2/H2 artışı) iç muayene ve onarım planla.",
+        "Düşük yağ seviyesi veya sızıntı → Kaçağı gider, vakumlu yağ tamamlaması yap."
+      ],
+      "tags": [
+        "trafo",
+        "güç trafosu",
+        "buchholz",
+        "dga",
+        "gaz rölesi",
+        "yağlı trafo",
+        "şalt sahası",
+        "trip"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "TRF-02",
+      "category": "wiring_panel",
+      "title": "Güç Trafosu Aşırı Yağ / Sargı Sıcaklığı (OTI / WTI)",
+      "summary": "Aşırı yük, soğutma fan/pompa arızası veya radyatör tıkanıklığı nedeniyle trafo ısınması.",
+      "symptoms": [
+        "OTI/WTI alarmı veya trip",
+        "Fanlar dönmüyor veya ters dönüyor",
+        "Radyatör yüzeyi kirli/dengesiz sıcak"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Termal kamera",
+        "Pens ampermetre",
+        "Multimetre",
+        "Basınçlı hava/su (enerjisiz bakım)"
+      ],
+      "safetyWarning": "Dönen soğutma fanlarına ve sıcak yağ hatlarına yaklaşmayın. Temizlik öncesi ilgili soğutma grubunu enerjisizleştirin.",
+      "steps": [
+        {
+          "title": "Yük ve faz akımlarını kontrol et",
+          "instruction": "Trafo etiket akımı (kVA/A) ile mevcut yükü ve faz dengesizliğini karşılaştır.",
+          "expectedValue": "Yük nominalin altında veya izin verilen geçici sınırda olmalı."
+        },
+        {
+          "title": "Fan ve yağ pompası gruplarını doğrula",
+          "instruction": "Otomatik/manuel kademelerde fan ve pompaların devreye girip akım çektiğini kontrol et.",
+          "expectedValue": "Tüm fanlar doğru yönde hava itmeli, pompa akımları dengeli olmalı."
+        },
+        {
+          "title": "Radyatör kelebek vanaları ve kirlilik",
+          "instruction": "Radyatör giriş/çıkış vanalarının açık olduğundan ve peteklerde yağ/toz/böcek tabakası olmadığından emin ol.",
+          "expectedValue": "Radyatör üstü sıcak, altı belirgin şekilde daha serin olmalı."
+        },
+        {
+          "title": "OTI/WTI sensör doğruluğunu kıyasla",
+          "instruction": "Termometre kuyu yağ sıcaklığını kızılötesi/kontakt termometre ile çapraz kontrol et.",
+          "expectedValue": "Ölçümler birkaç °C tolerans içinde uyumlu olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Fan kontaktörü veya termik atması → Arızalı fan motorunu ayır, sağlıklı grubu devreye al.",
+        "Radyatör petekleri kirli → Enerjisiz bakımda kanatçıkları eğmeden temizle.",
+        "Kademe değiştirici veya iç sargı ısınması → DGA analizi ile iç arızayı dışla."
+      ],
+      "tags": [
+        "trafo",
+        "oti",
+        "wti",
+        "yağ sıcaklığı",
+        "sargı sıcaklığı",
+        "radyatör",
+        "soğutma fanı",
+        "aşırı ısınma"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "MV-01",
+      "category": "wiring_panel",
+      "title": "Orta Gerilim (OG) Hücrede Kısmi Deşarj / Korona / Isınma",
+      "summary": "OG şalt odasında (6–36 kV) kablo başlığı, bara izolatörü veya akım trafosu yüzeyinde kısmi deşarj.",
+      "symptoms": [
+        "Cızırtı, çıtırtı veya ozon kokusu",
+        "Ultrasonik/TEV cihazında yüksek değer",
+        "Hücre kapağında sıcak bölge"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 45,
+      "tools": [
+        "TEV / ultrasonik PD dedektörü",
+        "Termal kamera",
+        "Nem/sıcaklık ölçer",
+        "İzolasyon direnci ölçer (enerjisiz)"
+      ],
+      "safetyWarning": "OG hücresi enerjiliyken kapak açılmaz ve el içeri uzatılmaz. Ark parlaması (arc flash) KKD'si zorunludur.",
+      "steps": [
+        {
+          "title": "Oda nem ve sıcaklık kontrolü",
+          "instruction": "OG odasında yoğuşma, su sızıntısı ve bağıl nemi kontrol et; ısıtıcıların çalıştığını doğrula.",
+          "expectedValue": "Bağıl nem tercihen %60'ın altında olmalı."
+        },
+        {
+          "title": "Dışarıdan ultrasonik ve TEV tarama",
+          "instruction": "Hücre kapakları kapalıyken kablo bölmesi, bara bölmesi ve kesici bölmesinde PD ölç.",
+          "expectedValue": "Arka plan değerine göre belirgin sıçrama olmamalı."
+        },
+        {
+          "title": "Kızılötesi pencere varsa termal kontrol",
+          "instruction": "Gözetleme penceresi olan hücrelerde kablo başlığı ve bara eklemlerinde ΔT farkını kaydet.",
+          "expectedValue": "Fazlar arası sıcaklık farkı düşük olmalı."
+        },
+        {
+          "title": "Enerjisiz temizlik ve kablo başlığı kontrolü",
+          "instruction": "Planlı kesintide yüzey tracking izi, toz, nem ve gevşek pabuç bağlantısını düzelt.",
+          "expectedValue": "İzole yüzeyler pürüzsüz, kuru ve temiz olmalı.",
+          "warning": "Kesici/bara tamamen topraklanmadan hücreye girilmez."
+        }
+      ],
+      "causesAndFixes": [
+        "Yoğuşma ve toz birikimi → Hücre ısıtıcısını onar, oda nem alma cihazı ekle ve temizle.",
+        "Hatalı montajlı kablo başlığı → Başlığı yenile, ekran topraklamasını düzelt.",
+        "Gevşek bara cıvatası → Torkla sık, oksitli yüzeyi temizle."
+      ],
+      "tags": [
+        "orta gerilim",
+        "og",
+        "mv",
+        "hücre",
+        "kısmi deşarj",
+        "pd",
+        "korona",
+        "ozon",
+        "kablo başlığı",
+        "şalt odası"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "MV-02",
+      "category": "wiring_panel",
+      "title": "OG Koruma Rölesi Aşırı Akım (50/51) veya Toprak Hatası (50N/51N) Trip",
+      "summary": "Fider kablosunda kısa devre, toprak kaçağı veya yanlış koordinasyon nedeniyle OG hücre açması.",
+      "symptoms": [
+        "Rölede 50/51 veya 50N/51N LED'i aktif",
+        "Kablo/fider enerjisiz",
+        "Arıza akımı kaydı yüksek"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 50,
+      "tools": [
+        "Koruma rölesi test/okuma yazılımı",
+        "İzolasyon test cihazı (Megger 2.5–5 kV)",
+        "Kablo güzergah dedektörü",
+        "Pano şeması"
+      ],
+      "safetyWarning": "Toprak hatası veya kısa devre nedeni bulunmadan fideri tekrar tekrar enerjilendirmek patlama ve kablo tahribatına yol açar.",
+      "steps": [
+        {
+          "title": "Arıza kayıtlarını (event/oscillography) indir",
+          "instruction": "Hangi fazlarda akım yükseldiğini, sıfır bileşen (Io) değerini ve açma süresini kaydet.",
+          "expectedValue": "Tek faz-toprak mı üç faz kısa devre mi ayrılmalı."
+        },
+        {
+          "title": "Kablo güzergahını ve uçlarını gözle",
+          "instruction": "Enerjisiz ve izole ortamda ek yerleri, kablo başlıkları, fare/nem/kazı hasarını kontrol et.",
+          "expectedValue": "Dış kılıf ve başlıkta yanık/çatlak olmamalı."
+        },
+        {
+          "title": "Megger ile izolasyon direnci ölç",
+          "instruction": "Her faz-toprak ve faz-faz arası yüksek gerilim izolasyon testi uygula.",
+          "expectedValue": "Gerilim sınıfına uygun yüksek GΩ/MΩ değeri görülmeli.",
+          "warning": "Test öncesi ve sonrası kabloyu deşarj et."
+        },
+        {
+          "title": "Röle ayar koordinasyonunu doğrula",
+          "instruction": "Seçicilik (selectivity) ve CT oranının proje değerleriyle uyuştuğunu kontrol et.",
+          "expectedValue": "Üst/alt röleler doğru zaman kademesiyle açmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Kablo başlığı veya yeraltı eki arızası → Hasarlı eki kesip yenile, nemi gider.",
+        "Yüksek başlangıç/kalkış akımı (inrush) → Motor/trafo kalkış eğrisine göre röle ayarını gözden geçir.",
+        "Toroidal akım trafosu ters/gevşek → CT polaritesini ve toprak ekranını kontrol et."
+      ],
+      "tags": [
+        "orta gerilim",
+        "og",
+        "mv",
+        "koruma rölesi",
+        "50/51",
+        "50n/51n",
+        "toprak hatası",
+        "aşırı akım",
+        "trip",
+        "megger"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "LV-01",
+      "category": "wiring_panel",
+      "title": "AG Ana Pano ACB (Açık Tip Kesici) Kurmuyor, Kapanmıyor veya Isınıyor",
+      "summary": "Düşük gerilim (400V) ana dağıtım odasında ACB yay kurma, kapatma bobini veya bara ısınma arızası.",
+      "symptoms": [
+        "ACB uzaktan/butonla kapanmıyor",
+        "Yay kurma motoru sürekli dönüyor veya sessiz",
+        "Bara/terminal bölgesinde koku veya yüksek ısı"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Termal kamera",
+        "Multimetre",
+        "Pens ampermetre",
+        "LOTO kilit seti"
+      ],
+      "safetyWarning": "AG ana baraları yüksek kısa devre enerjisine sahiptir. Çekmeceli kesiciyi rack-out yaparken ark kalkanı ve KKD kullanın.",
+      "steps": [
+        {
+          "title": "Yay kurma ve düşük gerilim bobini (UVR) kontrolü",
+          "instruction": "Yardımcı besleme gerilimini ölç; UVR bobini enerjili mi ve mekanik kurma tamam mı kontrol et.",
+          "expectedValue": "UVR nominal gerilimde çekili, yay göstergesi 'Charged' olmalı."
+        },
+        {
+          "title": "Trip ünitesi ve bayrak reseti",
+          "instruction": "Elektronik trip ünitesinde (Ir/Isd/Ii/Ig) aktif alarm veya mekanik resetlenmemiş trip düğmesi var mı bak.",
+          "expectedValue": "Resetli olmadan ACB kapanmaz."
+        },
+        {
+          "title": "Bara ve bağlantı termal taraması",
+          "instruction": "Yük altında giriş/çıkış baraları ve cıvata noktalarını termal kamera ile ölç.",
+          "expectedValue": "Fazlar arası ΔT düşük ve kablo/bara sınırında olmalı."
+        },
+        {
+          "title": "Yardımcı kontak ve çekmece (rack-in) hizası",
+          "instruction": "Kesici 'TEST' ve 'CONNECTED' konum kontaklarını ve yaylı çene parmaklarını kontrol et.",
+          "expectedValue": "Gevşek/yanık parmak veya aşınmış pim olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "UVR bobini beslemesi yok/yanık → Yardımcı sigortayı ve bobin direncini kontrol edip yenile.",
+        "Yay kurma motoru kömür/limit switch arızası → Motor grubunu veya mikroswitçi değiştir.",
+        "Gevşek bara bağlantısı → Enerjisiz ortamda temizle, gümüş/bakır yüzeyi koruyup torkla."
+      ],
+      "tags": [
+        "düşük gerilim",
+        "ag",
+        "lv",
+        "acb",
+        "şalter",
+        "bara",
+        "uvr",
+        "ana pano",
+        "400v",
+        "ısınma"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "LV-02",
+      "category": "wiring_panel",
+      "title": "AG Odası Kompanzasyon ve Harmonik Kaynaklı Kondansatör Arızası",
+      "summary": "Reaktif güç kontrol panosunda kondansatör şişmesi, sigorta atması veya yüksek harmonik akımı.",
+      "symptoms": [
+        "Ceza/düşük cosφ uyarısı",
+        "Kondansatör sigortaları sık atıyor",
+        "Kontaktör yapışması veya şişmiş tüp"
+      ],
+      "severity": "high",
+      "voltageLevel": "ac_380",
+      "estimatedMinutes": 30,
+      "tools": [
+        "Harmonik/güç analizörü",
+        "Kapasitans ölçer",
+        "Termal kamera",
+        "Pens ampermetre"
+      ],
+      "safetyWarning": "Kondansatörler enerji kesildikten sonra da tehlikeli yük tutabilir. Deşarj dirençlerinin çalıştığını doğrulamadan terminallere dokunmayın.",
+      "steps": [
+        {
+          "title": "Deşarj ve görsel güvenlik kontrolü",
+          "instruction": "Enerjiyi kesip bekledikten sonra şişme, yağ sızıntısı, yanık klemens ve gevşek bara kontrolü yap.",
+          "expectedValue": "Gövde düzgün ve sızıntısız olmalı."
+        },
+        {
+          "title": "Şebeke gerilimi ve harmonik (THD-V / THD-I) ölçümü",
+          "instruction": "Güç analizörü ile gerilim yükselmesi ve 5., 7., 11. harmonik seviyelerini ölç.",
+          "expectedValue": "Filtresiz panoda yüksek harmonik varsa rezonans riski vardır."
+        },
+        {
+          "title": "Kapasitans ve akım dengesi testi",
+          "instruction": "Her kademeyi tek tek devreye alıp faz akımlarını ve kapasitans (µF) değerini etiketle kıyasla.",
+          "expectedValue": "Kapasitans etiketin yaklaşık %5–10 toleransında olmalı."
+        },
+        {
+          "title": "Deşarj direnci ve kontaktör kontrolü",
+          "instruction": "Ön-yüklemeli (deşarj/reaktör) kontaktör yardımcı kontaklarını kontrol et.",
+          "expectedValue": "Yapışmış veya ark izli kontaktör yenilenmeli."
+        }
+      ],
+      "causesAndFixes": [
+        "Kapasitesi düşmüş/şişmiş kondansatör → Grup halinde değiştir.",
+        "Sürücü/UPS kaynaklı harmonik rezonansı → Detuned reaktörlü (%7 veya %14) kompanzasyona geç.",
+        "Standart kontaktör kullanımı → Kondansatör tipi (deşarj dirençli) kontaktör kullan."
+      ],
+      "tags": [
+        "ag",
+        "lv",
+        "kompanzasyon",
+        "kondansatör",
+        "harmonik",
+        "thd",
+        "cos phi",
+        "reaktif güç",
+        "detuned"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "SWY-03",
+      "category": "power_supply",
+      "title": "Şalt / OG Odası 110V veya 220V DC Yardımcı Besleme / Akü Grubu Hatası",
+      "summary": "Kesici ve koruma rölelerini besleyen redresör ve akü grubunda gerilim düşümü veya toprak kaçağı.",
+      "symptoms": [
+        "DC toprak kaçağı alarmı (+/− earth fault)",
+        "Redresör çıkış yok / aşırı şarj",
+        "Akü bloklarında ısınma veya şişme"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 40,
+      "tools": [
+        "Multimetre",
+        "DC pens ampermetre",
+        "Akü iç direnç/yük test cihazı",
+        "Termal kamera"
+      ],
+      "safetyWarning": "DC barada toprak kaçağı varken ikinci bir kaçak istenmeyen kesici açmasına (false trip) yol açar. Akü odasında kıvılcım ve sigara yasaktır.",
+      "steps": [
+        {
+          "title": "Redresör çıkış ve şarj modunu doğrula",
+          "instruction": "Float (tampon) ve boost voltajlarını, şebeke girişini ve soğutma fanını ölç.",
+          "expectedValue": "Gerilim akü dizisinin nominal tampon değerinde kararlı olmalı."
+        },
+        {
+          "title": "Akü blok voltajlarını tek tek ölç",
+          "instruction": "Tüm hücre/blokların voltaj ve gövde sıcaklıklarını kaydet.",
+          "expectedValue": "Bloklar arası fark minimum olmalı; düşük/sıcak blok ayrılmalı."
+        },
+        {
+          "title": "DC toprak kaçağını kademeli izole et",
+          "instruction": "Önce '+' veya '−' kutbun toprağa gerilimini ölç; sonra fider sigortalarını planlı açarak kaçaklı hattı bul.",
+          "expectedValue": "Normalde kutup-toprak gerilimleri simetrik/yakın olmalı.",
+          "warning": "Koruma rölesi beslemesini yetkisiz kesmeyin."
+        },
+        {
+          "title": "Oda havalandırması ve klemens kontrolü",
+          "instruction": "Hidrojen birikimine karşı havalandırmayı, sülfatlaşma ve gevşek bağlantıyı kontrol et.",
+          "expectedValue": "Klemenslerde beyaz oksit ve ısınma olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Redresör modülü/sigorta arızası → Yedek redresörü devreye al, arızalı kartı değiştir.",
+        "Eskimiş/ölü tek akü bloku → İç direnç testiyle tespit edip eşdeğer blokla yenile.",
+        "Dış saha kablosunda su/hasar (DC kaçak) → Kaçaklı fideri izole edip onar."
+      ],
+      "tags": [
+        "110v dc",
+        "220v dc",
+        "redresör",
+        "akü grubu",
+        "dc bara",
+        "toprak kaçağı",
+        "yardımcı besleme",
+        "şalt",
+        "og odası"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "HV-02",
+      "category": "wiring_panel",
+      "title": "Nötr Topraklama Direnci (NGR) veya Parafudr (Surge Arrester) Arızası",
+      "summary": "Yıldırım/anahtarlama darbesi sonrası parafudr bozulması veya NGR aşırı akım/sıcaklık alarmı.",
+      "symptoms": [
+        "Parafudr sayaç/kaçak akım artışı",
+        "Parafudr diski kırık veya isli",
+        "NGR direnç elemanı aşırı ısınmış/açık"
+      ],
+      "severity": "high",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 35,
+      "tools": [
+        "Kaçak akım ölçer (enerjili)",
+        "Termal kamera",
+        "Multimetre / düşük direnç ölçer (enerjisiz)",
+        "Topraklama megeri"
+      ],
+      "safetyWarning": "NGR arızalıyken toprak hatası koruma koordinasyonu kaybolur. Parafudr bağlantılarına yalnızca sistem topraklıyken yaklaşılır.",
+      "steps": [
+        {
+          "title": "Parafudr kaçak akım ve sayaç verisini oku",
+          "instruction": "Önceki kayıtlarla darbe sayısını ve toplam/rezistif kaçak akımı karşılaştır.",
+          "expectedValue": "Sürekli yükselen rezistif akım ve ısınma bozulma işaretidir."
+        },
+        {
+          "title": "Termal tarama yap",
+          "instruction": "Enerjiliyken güvenli mesafeden parafudr gövdelerini diğer fazlarla kıyasla.",
+          "expectedValue": "Sağlıklı fazlar benzer sıcaklıkta olmalı."
+        },
+        {
+          "title": "NGR direnç ve izolasyon testi (enerjisiz)",
+          "instruction": "NGR elemanlarının toplam direncini etiket değeriyle karşılaştır; şase izolasyonunu ölç.",
+          "expectedValue": "Direnç nominal Ω değerinde, şase izolasyonu yüksek olmalı."
+        },
+        {
+          "title": "Topraklama bağlantısını ve CT'yi doğrula",
+          "instruction": "NGR üzerindeki topraklama akım trafosu (CT) ve toprak şeritlerini kontrol et.",
+          "expectedValue": "Korozyon ve gevşek cıvata olmamalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Yaşlanmış/darbe görmüş parafudr → Fazı veya seti yenile, toprak bağlantı boyunu kısa tut.",
+        "Uzun süreli toprak arızasında aşırı ısınmış NGR → Yanmış rezistans dilimini değiştir, röle açma süresini doğrula.",
+        "Korozyonlu topraklama şeridi → Temizle, bağlantıyı yenile ve toprak geçiş direncini ölç."
+      ],
+      "tags": [
+        "parafudr",
+        "surge arrester",
+        "ngr",
+        "nötr topraklama direnci",
+        "yıldırım",
+        "topraklama",
+        "yg",
+        "şalt sahası"
+      ],
+      "isCustom": true
+    },
+    {
+      "code": "MV-03",
+      "category": "wiring_panel",
+      "title": "YG/OG Yeraltı Kablosu Ek veya Başlık Arızası (Sıcaklık / Nem)",
+      "summary": "Kablo galerisi veya OG hücre altında su girişi, yanlış ekranlama veya gevşek sıkma kaynaklı arıza.",
+      "symptoms": [
+        "Kablo başlığında iz/duman veya ısınma",
+        "Sürekli toprak alarmı",
+        "Kablo kılıfında su/terleme"
+      ],
+      "severity": "critical",
+      "voltageLevel": "mixed",
+      "estimatedMinutes": 60,
+      "tools": [
+        "Termal kamera",
+        "PD dedektörü",
+        "Megger / Tan Delta (uzman)",
+        "Sıkma pabuç/hidrolik pense"
+      ],
+      "safetyWarning": "Kablo arıza yeri tespitinde yüksek gerilim test cihazları yalnızca yetkili ekipçe kullanılır. Testten önce ve sonra mutlaka deşarj ve topraklama yapılır.",
+      "steps": [
+        {
+          "title": "Görsel ve termal başlık kontrolü",
+          "instruction": "Enerjili sistemde dışarıdan, kesintide içeriden başlık etiği, silikon etek ve toprak örgüsünü incele.",
+          "expectedValue": "Erimiş bant, karbon izi veya gevşek pabuç olmamalı."
+        },
+        {
+          "title": "Ekran (screen) topraklamasını doğrula",
+          "instruction": "Tek taraflı / çift taraflı ekran topraklama tasarımına göre bağlantı ve sirkülasyon akımını kontrol et.",
+          "expectedValue": "Uygunsuz topraklama kılıf ısınmasına yol açar."
+        },
+        {
+          "title": "İzolasyon direnci ve faz karşılaştırması",
+          "instruction": "Enerjisiz ortamda üç fazın izolasyon değerini ölçüp karşılaştır.",
+          "expectedValue": "Fazlar arası belirgin uçurum olmamalı."
+        },
+        {
+          "title": "Kablo galerisi drenaj ve nem önlemi",
+          "instruction": "Su birikintisi, keskin bükülme yarıçapı ve kemirgen hasarı varsa gider.",
+          "expectedValue": "Kablo tavaları kuru ve havalandırmalı olmalı."
+        }
+      ],
+      "causesAndFixes": [
+        "Nemli/hatalı başlık → Uygun gerilim sınıfında yeni başlık yap.",
+        "Yetersiz pabuç sıkması → Doğru matrisli hidrolik penseyle yeniden sık.",
+        "Kablo kılıf hasarı → Kılıf testi ve su geçirmez tamir manşonu uygula."
+      ],
+      "tags": [
+        "yg kablo",
+        "og kablo",
+        "kablo başlığı",
+        "kablo eki",
+        "ekran topraklama",
+        "galeri",
+        "tan delta",
+        "megger"
+      ],
+      "isCustom": true
+    }
+  ]
+}
