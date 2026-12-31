@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -41,7 +44,7 @@ jobs:
         run: flutter test
 
       - name: Debug APK derle
-        run: flutter build apk --debug --dart-define=GEMINI_API_KEY="${{ secrets.GEMINI_API_KEY }}"
+        run: flutter build apk --debug
 
       - name: APK dosyasını yükle
         uses: actions/upload-artifact@v4
@@ -49,3 +52,13 @@ jobs:
           name: ariza-tespit-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 30
+
+      - name: APK adını düzenle
+        run: cp build/app/outputs/flutter-apk/app-debug.apk ariza-tespit.apk
+
+      - name: Release oluştur
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Arıza Tespit v1.0.${{ github.run_number }}
+          files: ariza-tespit.apk
