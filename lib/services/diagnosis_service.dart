@@ -96,7 +96,7 @@ class DiagnosisService {
     throw AuthOrPackRequiredException(
       onlineError != null
           ? '$onlineError\nÇevrimdışı analiz için de yüklü veri paketi bulunamadı.'
-          : 'Telefonda yüklü çevrimdışı arıza veri paketi yok. Çevrimiçi Gemini AI yardımı için Google hesabınızla giriş yapın veya önce bir kategori veri paketi yükleyin.',
+          : 'Telefonda yüklü çevrimdışı arıza veri paketi yok. Çevrimiçi Gemini AI yardımı için Ayarlar’dan API anahtarı ekleyin veya önce bir kategori veri paketi yükleyin.',
     );
   }
 
